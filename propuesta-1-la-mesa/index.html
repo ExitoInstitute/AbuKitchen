@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABU · Propuesta 1: La mesa de Abu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --barro:#C0593A; --barro-osc:#9E4429; --turquesa:#8DB9B1; --turquesa-cl:#D7E9E5;
+  --verde:#37472C; --maiz:#F2B632; --marmol:#F8F8F6; --tinta:#26261F;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--marmol)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:3px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;color:var(--verde)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* cabecera */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+header img{width:62px}
+nav{display:flex;gap:22px;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{color:var(--barro)}
+.btn{display:inline-block;padding:.8em 1.4em;border-radius:999px;background:var(--barro);color:#fff;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--barro-osc)}
+.btn.claro{background:#fff;color:var(--verde)}
+
+/* hero: el camino de mesa turquesa cruza la página, como en la foto */
+.hero{position:relative;overflow:hidden;padding:40px 0 90px}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:150px;background:var(--turquesa);transform:rotate(-12deg);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+.hero p{font-size:1.2rem;max-width:30ch;margin:20px 0 28px}
+.hero .foto{border-radius:10px;box-shadow:0 30px 60px -30px rgba(55,71,44,.6);transform:rotate(2deg)}
+.horario{margin-top:18px;font-weight:600;color:var(--verde)}
+
+/* cómo funciona */
+.pasos{padding:80px 0}
+.pasos h2{font-size:clamp(2rem,4vw,3rem);max-width:18ch}
+.pasos ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;counter-reset:p}
+.pasos li{counter-increment:p;border-top:4px solid var(--barro);padding-top:18px}
+.pasos li::before{content:counter(p);font:2.4rem "Young Serif",serif;color:var(--barro)}
+.pasos h3{font-size:1.4rem;margin:6px 0 8px}
+
+/* menú sobre mantel de barro (textura waffle) */
+.menu{background-color:var(--barro);background-image:repeating-linear-gradient(0deg,transparent 0 6px,rgba(0,0,0,.07) 6px 8px),repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.07) 6px 8px);padding:80px 0}
+.menu h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.menu .intro{color:#fff;max-width:52ch;margin:12px 0 40px}
+.platos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plato{background:#fff;border-radius:22px;padding:26px}
+.plato h3{font-size:1.35rem;margin-bottom:10px}
+.plato ul{padding-left:1.1em}
+.plato small{display:block;margin-top:10px;color:#6b6b5f}
+.pronto{background:var(--maiz);color:var(--tinta);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:800}
+
+/* bebidas */
+.bebidas{padding:80px 0}
+.bebidas .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.bebidas h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+.jugos{display:grid;gap:14px}
+.jugo{display:grid;grid-template-columns:14px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #ddd}
+.jugo span{border-radius:7px}
+.jugo b{font-size:1.15rem}
+
+/* historia */
+.historia{background:var(--turquesa-cl);padding:80px 0}
+.historia .wrap{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
+.historia h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.historia p{max-width:60ch;margin-bottom:14px}
+
+/* club */
+.club{background:var(--verde);color:#fff;padding:70px 0}
+.club .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.club h2{color:#fff;font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.club form{display:flex;gap:10px;flex-wrap:wrap}
+.club input{padding:.8em 1.1em;border-radius:999px;border:0;font:inherit;min-width:240px}
+.club output{flex-basis:100%;color:var(--maiz);font-weight:600}
+footer{padding:30px 0;font-size:.95rem;color:#55554b}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:820px){
+  nav{display:none}
+  .hero .wrap,.bebidas .wrap,.historia .wrap{grid-template-columns:1fr}
+  .pasos ol,.platos{grid-template-columns:1fr}
+  .historia img{width:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
+    <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#bebidas">Bebidas</a><a href="#historia">Nuestra historia</a><a href="#club">Club Abu</a></nav>
+    <a class="btn" href="#pedir">Pedir ahora</a>
+  </header>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>El sabor de la abuela, para llevar.</h1>
+      <p>Comida mexicana de todos los días, cocinada de forma saludable. Desayuno y lonche al momento, y tu cena lista para calentar.</p>
+      <a class="btn" href="#pedir" id="pedir">Pedir ahora</a>
+      <p class="horario">Lunes a domingo, de 6 am a 3 pm</p>
+    </div>
+    <img class="foto" src="../assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada">
+  </div>
+</section>
+
+<section class="pasos" aria-labelledby="t-pasos">
+  <div class="wrap">
+    <h2 id="t-pasos">Resuelve el día entero en una sola parada</h2>
+    <ol>
+      <li><h3>Pide tu desayuno o tu lonche</h3><p>Lo preparamos al momento, como en casa.</p></li>
+      <li><h3>Llévate la cena</h3><p>Agrega otro platillo para la noche y te damos descuento.</p></li>
+      <li><h3>En casa, solo caliéntala</h3><p>Llegas cansado y la cena ya está hecha. Más tiempo para la familia.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap">
+    <h2 id="t-menu">Arma tu platillo</h2>
+    <p class="intro">Escoge el platillo, la proteína, el arroz y los frijoles. Luego ponle lo que más te guste.</p>
+    <div class="platos">
+      <div class="plato"><h3>Platillo</h3><ul><li>Tacos</li><li>Burrito</li><li>Omelet roll</li><li>Bowl</li><li>Plato</li><li>Torta</li></ul></div>
+      <div class="plato"><h3>Proteína</h3><ul><li>Asada</li><li>Pollo</li><li>Pastor</li><li>Pescado</li><li>Camarón</li><li>Barbacoa</li><li>Vegetales</li></ul></div>
+      <div class="plato"><h3>Arroz y frijoles</h3><ul><li>Arroz blanco, integral o rojo</li><li>Frijoles pintos o negros, enteros o refritos</li></ul><small>Toppings: cebolla, cilantro, lechuga, queso, guacamole, pico de gallo, pico de nopal, elote, crema y salsa sin picante, media o muy picante.</small></div>
+      <div class="plato"><h3>Sopas caseras</h3><ul><li>Caldo de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
+      <div class="plato"><h3>Postres</h3><ul><li>Flan</li><li>Arroz con leche</li><li>Barras de proteína</li></ul></div>
+      <div class="plato"><h3>Tamales <span class="pronto">Muy pronto</span></h3><p>Pollo en salsa verde, res en salsa roja, rajas con queso, de desayuno, dulces y de vegetales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bebidas" id="bebidas" aria-labelledby="t-beb">
+  <div class="wrap">
+    <div>
+      <h2 id="t-beb">Bebidas sin azúcar añadida</h2>
+      <p>Nuestras aguas frescas van bajas en azúcar. Si la quieres más dulce, te damos el azúcar aparte y tú decides.</p>
+    </div>
+    <div class="jugos">
+      <div class="jugo"><span style="background:#7FA650"></span><div><b>Green Balance</b><br>Jugo verde de vegetales.</div></div>
+      <div class="jugo"><span style="background:#B3263E"></span><div><b>Ruby Heart</b><br>Betabel y frutas rojas.</div></div>
+      <div class="jugo"><span style="background:#7B4F8E"></span><div><b>Oat &amp; Berry Heart</b><br>Avena y moras, con fibra.</div></div>
+      <div class="jugo"><span style="background:#E8B64B"></span><div><b>Calm &amp; Bloom</b><br>Sin cafeína, para un momento de calma.</div></div>
+      <div class="jugo"><span style="background:#8a5a3c"></span><div><b>Para la mañana</b><br>Café de olla, café regular o descafeinado y chocolate caliente.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia" aria-labelledby="t-hist">
+  <div class="wrap">
+    <img src="../assets/logo.png" alt="">
+    <div>
+      <h2 id="t-hist">Abu cocina como cocina una abuela: con amor y sin prisa</h2>
+      <p>ABU nació en una familia como la tuya. Trabajo, escuela, tráfico y nunca el tiempo para cocinar sano. Un día decidimos que comer rápido no tenía por qué ser comer mal.</p>
+      <p>La que cocina es Abu, la abuela de la casa. Las recetas son las de siempre, con mejores ingredientes, menos azúcar y porciones que llenan.</p>
+      <p><b>More Life. Más Vida.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="club" id="club" aria-labelledby="t-club">
+  <div class="wrap">
+    <div>
+      <h2 id="t-club">Únete al Club Abu</h2>
+      <p>Acumula visitas, recibe promociones y entérate primero del menú de temporada.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('output').textContent='¡Listo! Te avisaremos por mensaje.'">
+      <label for="tel1" class="sr">Tu teléfono</label>
+      <input id="tel1" type="tel" placeholder="Tu número de teléfono" required autocomplete="tel">
+      <button class="btn claro">Unirme</button>
+      <output aria-live="polite"></output>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span>
+    <span>Pide en línea, DoorDash o Uber Eats</span>
+  </div>
+</footer>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</body>
+</html>
