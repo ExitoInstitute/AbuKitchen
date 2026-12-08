@@ -164,6 +164,28 @@ legend{font-weight:800;margin-bottom:10px}
 @keyframes entra{from{transform:scale(.3) translateY(-12px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.mi-plato .nuevo{animation:none}}
 
+/* armador compacto */
+.armador{padding:56px 0}
+.armador .lead{margin:8px 0 22px}
+.armador .grid{grid-template-columns:1fr 340px;gap:32px}
+.armador fieldset{margin:0 0 12px}
+.armador legend{margin-bottom:6px;font-size:.95rem}
+.armador .ops{gap:6px}
+.armador .ops span{padding:.32em .8em;font-size:.9rem}
+.ticket{padding:18px}
+.foto-plato{aspect-ratio:16/10;margin-bottom:12px}
+.mi-plato{gap:10px 4px;padding:10px 8px;margin-bottom:12px}
+.mi-plato svg{width:36px;height:36px}
+.mi-plato figure{font-size:.68rem}
+.ticket h3{font-size:1.25rem;margin-bottom:6px}
+.ticket dl{margin-bottom:10px;font-size:.92rem}
+.ticket dl:empty{display:none}
+.nutri{margin-bottom:12px}
+.nutri div{padding:6px 4px;font-size:.88rem}
+.nutri b{font-size:1.1rem}
+.combo{padding:10px 12px;margin-bottom:12px;font-size:.92rem}
+.precio{font-size:1.05rem;margin-bottom:10px}
+
 /* club */
 .club{text-align:center}
 .club ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 26px;font-weight:600}
@@ -247,8 +269,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </form>
       <aside class="ticket" aria-live="polite">
         <img id="foto-plato" class="foto-plato" src="assets/menu/tacos.jpg" alt="Tacos" width="640" height="640">
-        <div class="mi-plato" aria-hidden="true"></div>
         <h3 data-en="Your order">Tu pedido</h3>
+        <div class="mi-plato" aria-hidden="true"></div>
         <dl id="resumen"></dl>
         <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
           <div data-en="&lt;b&gt;—&lt;/b&gt;calories"><b>—</b>calorías</div><div data-en="&lt;b&gt;—&lt;/b&gt;protein"><b>—</b>proteína</div><div data-en="&lt;b&gt;—&lt;/b&gt;sugar"><b>—</b>azúcar</div>
@@ -442,7 +464,7 @@ for (const [g, lista] of Object.entries(BEBIDAS))
 const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.textContent.replace("+ ", ""));
 const pintar = () => {
   const t = TXT[lang];
-  $("#resumen").innerHTML = Object.keys(menu).map(g => {
+  $("#resumen").innerHTML = ["extra"].map(g => {
     const v = elegido(g);
     return v.length ? `<dt>${t[g]}</dt><dd>${v.join(", ")}</dd>` : "";
   }).join("") + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
