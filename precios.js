@@ -34,11 +34,18 @@ function precioPlato(platillo, proteina, toppings = [], p = PRECIOS) {
   return p.platillo[platillo] + (p.proteina[proteina] || 0) + toppings.reduce((s, t) => s + (p.topping[t] || 0), 0);
 }
 
-// Total del pedido: platillos (por cantidad) + una cena con descuento (otro igual) + extras (un nombre por unidad)
-function totalPedido({ platillo, proteina, toppings = [], extras = [], cena = false, cantidad = 1 }, p = PRECIOS) {
-  const plato = precioPlato(platillo, proteina, toppings, p);
-  const total = plato * cantidad + (cena ? plato * (1 - p.descuentoCena) : 0) + extras.reduce((s, n) => s + (p.extra[n] || 0), 0);
+// Una línea del pedido: platillo × cantidad; si es "para la cena" y el pedido trae al menos
+// un platillo para ahora (desayuno o lonche), lleva el descuento de la cena
+function precioLinea(x, hayAhora, p = PRECIOS) {
+  const unidad = precioPlato(x.platillo, x.proteina, x.toppings || [], p);
+  return unidad * (x.cant || 1) * (x.cena && hayAhora ? 1 - p.descuentoCena : 1);
+}
+
+// Total del pedido: todas las líneas de platillos + extras (un nombre por unidad)
+function totalPedido({ platos = [], extras = [] }, p = PRECIOS) {
+  const hayAhora = platos.some(x => !x.cena);
+  const total = platos.reduce((s, x) => s + precioLinea(x, hayAhora, p), 0) + extras.reduce((s, n) => s + (p.extra[n] || 0), 0);
   return Math.round(total * 100) / 100;
 }
 
-if (typeof module !== "undefined") module.exports = { PRECIOS, precioPlato, totalPedido, dinero };
+if (typeof module !== "undefined") module.exports = { PRECIOS, precioPlato, precioLinea, totalPedido, dinero };

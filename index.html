@@ -273,6 +273,29 @@ legend{font-weight:800;margin-bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){.barra-pedido{transition:none}}
 
+/* pedido con varios platillos distintos */
+.para{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.para label{position:relative}
+.para input{position:absolute;opacity:0;inset:0}
+.para span{display:block;text-align:center;padding:.5em .3em;border-radius:12px;border:2px solid #e4e4dc;font-weight:700;font-size:.82rem;white-space:nowrap;cursor:pointer}
+.para input:checked+span{border-color:var(--verde);background:var(--turquesa-cl);color:var(--verde)}
+.para input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
+.agregar-plato{width:100%;text-align:center;margin-bottom:16px;background:var(--verde);color:#fff}
+.agregar-plato:hover{background:#2f3b26}
+.lista-pedido{border-top:2px dashed #e4e4dc;padding-top:12px;margin-bottom:12px}
+.lista-pedido h3{margin-bottom:8px}
+#lista{list-style:none;padding:0;display:grid;gap:10px}
+#lista li{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"ico txt precio" "ico txt paso";gap:2px 10px;align-items:center}
+#lista .li-ico{grid-area:ico}
+#lista .li-ico svg{width:34px;height:34px;display:block}
+#lista .li-txt{grid-area:txt;line-height:1.25}
+#lista .li-txt b{display:block;font-size:.92rem}
+#lista .li-txt small{color:#6a705f;font-size:.76rem}
+#lista .li-precio{grid-area:precio;justify-self:end;font-weight:800}
+#lista .paso{grid-area:paso;justify-self:end}
+#lista .paso button{width:26px;height:26px;font-size:.9rem}
+.vacio{text-align:center}
+
 /* club */
 .club{text-align:center}
 .club ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 26px;font-weight:600}
@@ -387,7 +410,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <section class="armador" id="arma" aria-labelledby="t-arma">
   <div class="wrap">
     <h2 id="t-arma" data-en="Build your plate">Arma tu plato</h2>
-    <p class="lead" data-en="Choose in seven steps. &quot;Your order&quot; shows what's in it and what it costs. &lt;a href=&quot;#plato&quot;&gt;How do we build your plate?&lt;/a&gt;">Escoge en siete pasos. En "Tu pedido" ves qué lleva y cuánto cuesta. <a href="#plato">¿Cómo armamos tu plato?</a></p>
+    <p class="lead" data-en="Build a dish and add it to your order. Add as many as you want, each one different. &lt;a href=&quot;#plato&quot;&gt;How do we build your plate?&lt;/a&gt;">Arma un platillo y agrégalo a tu pedido. Puedes agregar todos los que quieras, cada uno distinto. <a href="#plato">¿Cómo armamos tu plato?</a></p>
     <p class="ya-elegido" data-en="✓ We picked the most popular options. Change anything you like.">✓ Ya elegimos lo más pedido. Cámbialo si quieres.</p>
     <div class="grid">
       <form id="arma-form" aria-label="Opciones del platillo" data-en-aria="Dish options">
@@ -402,15 +425,22 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       </form>
       <aside class="ticket" id="pedido" aria-live="polite">
         <img id="foto-plato" class="foto-plato" src="assets/menu/tacos.jpg" alt="Tacos" width="640" height="640">
-        <h3 data-en="Your order">Tu pedido</h3>
+        <h3 data-en="This dish">Este platillo</h3>
         <div class="mi-plato" aria-hidden="true"></div>
-        <dl id="resumen"></dl>
-        <div class="cant"><span data-en="How many dishes">Cuántos platillos</span><span class="paso"><button type="button" id="plato-menos" aria-label="Un platillo menos" data-en-aria="One less dish">−</button><b id="plato-n">1</b><button type="button" id="plato-mas" aria-label="Un platillo más" data-en-aria="One more dish">+</button></span></div>
         <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
           <div data-en="&lt;b&gt;—&lt;/b&gt;calories"><b>—</b>calorías</div><div data-en="&lt;b&gt;—&lt;/b&gt;protein"><b>—</b>proteína</div><div data-en="&lt;b&gt;—&lt;/b&gt;sugar"><b>—</b>azúcar</div>
         </div>
-        <p class="nota nutri-nota" data-en="For one dish, with your extras">Por un platillo, con tus extras</p>
-        <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, with 15% off."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, con 15 % de descuento.</span></label>
+        <p class="nota nutri-nota" data-en="For this dish, with your extras">Para este platillo, con tus extras</p>
+        <div class="para" role="radiogroup" aria-label="¿Para cuándo es?" data-en-aria="When is it for?">
+          <label><input type="radio" name="para" value="ahora" checked><span data-en="For now">Para ahora</span></label>
+          <label><input type="radio" name="para" value="cena"><span data-en="For dinner (−15%)">Para la cena (−15 %)</span></label>
+        </div>
+        <button type="button" class="btn agregar-plato" id="agregar-plato"></button>
+        <div class="lista-pedido">
+          <h3 data-en="Your order">Tu pedido</h3>
+          <ul id="lista"></ul>
+          <p class="nota vacio" id="vacio" data-en="Add your first dish. You can add as many as you want, each one different.">Agrega tu primer platillo. Puedes agregar todos los que quieras, cada uno distinto.</p>
+        </div>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <p class="envio" data-en="We deliver in Hayward and the Bay Area. The delivery fee depends on your area; you'll see it before you confirm.">Entregamos en Hayward y el Área de la Bahía. El envío depende de tu zona y lo ves antes de confirmar.</p>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
@@ -549,7 +579,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
 <script src="nutricion.js?v=6"></script>
-<script src="precios.js?v=3"></script>
+<script src="precios.js?v=4"></script>
 <script src="iconos.js?v=5"></script>
 <script>
 // Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
@@ -565,9 +595,9 @@ const menu = {
 };
 const MULTI = ["topping"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregarPlato:"Agregar al pedido",paraCena:"Para la cena (−15 %)",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregarPlato:"Add to order",paraCena:"For dinner (−15%)",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
 };
 // Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
@@ -593,7 +623,7 @@ const BEBIDAS = {
 };
 let lang = "es", tip = 0;
 const $ = s => document.querySelector(s);
-const form = $("#arma-form"), combo = $("#combo");
+const form = $("#arma-form");
 const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 // "Oat & Berry Heart" -> "oat-berry-heart", "Chía Vida" -> "chia-vida": nombre del archivo en assets/menu
 const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -619,13 +649,11 @@ for (const [g, lista] of Object.entries(BEBIDAS))
 const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.querySelector(".n").textContent.replace("+ ", ""));
 const pintar = () => {
   const t = TXT[lang];
-  $("#resumen").innerHTML = combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "";
-  const valor = g => form.querySelector(`[name="${g}"]:checked`).value;
-  $("#total").textContent = dinero(totalPedido({
-    platillo: valor("platillo"), proteina: valor("proteína"),
-    toppings: [...form.querySelectorAll('[name="topping"]:checked')].map(i => i.value),
-    extras: listaExtras(), cena: combo.checked, cantidad: platos,
-  }));
+  // Precio del platillo que se está armando, en el botón
+  const a = actual(), hayAhora = pedido.some(x => !x.cena);
+  $("#agregar-plato").textContent = `${t.agregarPlato} · ${dinero(precioLinea({ ...a, cant: 1 }, hayAhora || !a.cena))}`;
+  pintarLista();
+  $("#total").textContent = dinero(totalPedido({ platos: pedido, extras: listaExtras() }));
   $("#barra-total").textContent = $("#total").textContent;
   // Nutrición de todo el pedido: el plato más los extras agregados desde el menú; "—" si falta algún dato
   const claves = [...form.querySelectorAll("input:checked")].map(i => `${i.name}:${i.value}`)
@@ -640,7 +668,6 @@ const pintar = () => {
 // Extras (sopas, postres y bebidas) que el cliente agrega desde el menú
 // Extras con cantidad: nombre -> cuántos
 const extras = new Map();
-let platos = 1;
 const listaExtras = () => [...extras].flatMap(([n, c]) => Array(c).fill(n));
 const pintarControles = () => document.querySelectorAll("[data-ctl]").forEach(el => {
   const n = el.dataset.ctl, c = extras.get(n) || 0, a = esc(n), en = lang === "en";
@@ -667,10 +694,50 @@ document.addEventListener("click", e => {
   pintar();
   if (mas) avisar(n);
 });
-// Cantidad de platillos (1 a 20)
-const cambiarPlatos = d => { platos = Math.min(20, Math.max(1, platos + d)); $("#plato-n").textContent = platos; pintar(); };
-$("#plato-mas").onclick = () => cambiarPlatos(1);
-$("#plato-menos").onclick = () => cambiarPlatos(-1);
+// Pedido: lista de platillos, cada uno con lo que se eligió, si es para la cena y cuántos
+const pedido = [];
+const valor = g => form.querySelector(`[name="${g}"]:checked`).value;
+const actual = () => ({
+  platillo: valor("platillo"), proteina: valor("proteína"), arroz: valor("arroz"), frijoles: valor("frijoles"),
+  salsa: valor("salsa"), acomp: valor("acomp"),
+  toppings: [...form.querySelectorAll('[name="topping"]:checked')].map(i => i.value),
+  cena: document.querySelector('[name="para"]:checked').value === "cena",
+});
+// Nombre de una opción en el idioma actual (los platillos se quedan en español)
+const etiqueta = (g, v) => form.querySelector(`[name="${g}"][value="${CSS.escape(v)}"]`).nextElementSibling.querySelector(".n").textContent.replace("+ ", "");
+const pintarLista = () => {
+  const t = TXT[lang], hayAhora = pedido.some(x => !x.cena);
+  const filaPaso = (menos, mas, c) => `<span class="paso"><button type="button" ${menos}>−</button><b>${c}</b><button type="button" ${mas}>+</button></span>`;
+  const platosHtml = pedido.map((x, i) => {
+    const detalle = [x.arroz, x.frijoles, x.salsa, x.acomp, ...x.toppings].map((v, k) => etiqueta(["arroz", "frijoles", "salsa", "acomp"][k] || "topping", v)).join(", ");
+    return `<li><span class="li-ico" aria-hidden="true">${ICONOS["platillo:" + x.platillo] || ""}</span>
+      <div class="li-txt"><b>${x.platillo} · ${etiqueta("proteína", x.proteina)}</b><small>${detalle}${x.cena ? ` · ${t.paraCena}` : ""}</small></div>
+      <span class="li-precio">${dinero(precioLinea(x, hayAhora))}</span>
+      ${filaPaso(`data-pmenos="${i}" aria-label="${lang === "en" ? "One less" : "Uno menos"}"`, `data-pmas="${i}" aria-label="${lang === "en" ? "One more" : "Uno más"}"`, x.cant)}</li>`;
+  });
+  const extrasHtml = [...extras].map(([n, c]) => `<li><span class="li-ico" aria-hidden="true">${ICONOS["extra:" + n] || ""}</span>
+      <div class="li-txt"><b>${n}</b></div><span class="li-precio">${dinero((PRECIOS.extra[n] || 0) * c)}</span>
+      ${filaPaso(`data-menos="${esc(n)}" aria-label="${lang === "en" ? "Remove one" : "Quitar uno"} ${esc(n)}"`, `data-mas="${esc(n)}" aria-label="${lang === "en" ? "Add one more" : "Agregar otro"} ${esc(n)}"`, c)}</li>`);
+  $("#lista").innerHTML = platosHtml.concat(extrasHtml).join("");
+  $("#vacio").hidden = pedido.length + extras.size > 0;
+};
+$("#agregar-plato").onclick = () => {
+  const a = actual(), clave = JSON.stringify(a), igual = pedido.find(x => JSON.stringify({ ...x, cant: undefined }) === JSON.stringify({ ...a, cant: undefined }));
+  igual ? igual.cant++ : pedido.push({ ...a, cant: 1 });
+  form.reset();
+  document.querySelector('[name="para"][value="ahora"]').checked = true;
+  pintar();
+  avisar(a.platillo);
+};
+document.addEventListener("click", e => {
+  const mas = e.target.closest("[data-pmas]"), menos = e.target.closest("[data-pmenos]");
+  if (!mas && !menos) return;
+  const i = +(mas || menos).dataset[mas ? "pmas" : "pmenos"];
+  pedido[i].cant += mas ? 1 : -1;
+  if (pedido[i].cant < 1) pedido.splice(i, 1);
+  pintar();
+});
+document.querySelectorAll('[name="para"]').forEach(r => r.addEventListener("change", pintar));
 // Barra del celular: se esconde cuando "Tu pedido" está a la vista
 // Aparece desde que la persona llega al armador y se esconde mientras ve "Tu pedido"
 let llegoAlArmador = false, veElPedido = false;
@@ -692,9 +759,9 @@ const pintarIconos = () => {
   const fig = x => `<figure class="${!yaVistos || yaVistos.has(x.k) ? "" : "nuevo"}">${ICONOS[x.k] || ""}<figcaption>${x.nombre}</figcaption></figure>`;
   const base = ["platillo", "proteína", "arroz", "frijoles", "salsa", "acomp"].flatMap(sel);
   const grupo = (titulo, lista) => lista.length ? `<p>${titulo}</p><div class="chicos">${lista.map(fig).join("")}</div>` : "";
-  const tops = sel("topping"), ext = [...extras].map(([n, c]) => ({ k: `extra:${n}`, nombre: c > 1 ? `${n} ×${c}` : n }));
-  $(".mi-plato").innerHTML = `<div class="base">${base.map(fig).join("")}</div>` + grupo(t.topping, tops) + grupo(t.extra, ext);
-  yaVistos = new Set([...base, ...tops, ...ext].map(x => x.k));
+  const tops = sel("topping");
+  $(".mi-plato").innerHTML = `<div class="base">${base.map(fig).join("")}</div>` + grupo(t.topping, tops);
+  yaVistos = new Set([...base, ...tops].map(x => x.k));
 };
 
 const ponerIdioma = l => {
@@ -719,7 +786,6 @@ const ponerIdioma = l => {
 };
 
 form.addEventListener("change", pintar);
-combo.addEventListener("change", pintar);
 document.querySelectorAll(".idioma button").forEach(b => b.onclick = () => ponerIdioma(b.dataset.lang));
 $("#otro").onclick = () => $("#tip").textContent = TXT[lang].tips[tip = (tip + 1) % TXT[lang].tips.length];
 $("#club-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("output").textContent = TXT[lang].listo; };
