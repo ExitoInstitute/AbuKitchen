@@ -256,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, and get a discount."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
-        <p class="nota" data-en="Prices and nutrition facts coming soon. Online ordering opens in January.">Precios y datos nutricionales muy pronto. Pedidos en línea al abrir en enero.</p>
+        <p class="nota" data-en="Prices coming soon. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens in January.">Precios muy pronto. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea al abrir en enero.</p>
       </aside>
     </div>
   </div>
@@ -450,7 +450,7 @@ const pintar = () => {
   // Nutrición del plato (sin los extras, que son productos aparte); "—" mientras falten datos
   const claves = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra").map(i => `${i.name}:${i.value}`);
   const n = totalNutri(claves), b = document.querySelectorAll(".nutri b");
-  [n && Math.round(n.kcal), n && `${Math.round(n.prot)} g`, n && `${Math.round(n.azucar)} g`].forEach((v, k) => b[k].textContent = n ? v : "—");
+  [n && `≈${Math.round(n.kcal)}`, n && `≈${Math.round(n.prot)} g`, n && `≈${Math.round(n.azucar)} g`].forEach((v, k) => b[k].textContent = n ? v : "—");
   pintarIconos();
   const plato = form.querySelector('[name="platillo"]:checked').value;
   Object.assign($("#foto-plato"), { src: `assets/menu/${slug(plato)}.jpg`, alt: plato });
