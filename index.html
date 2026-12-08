@@ -145,13 +145,13 @@ legend{font-weight:800;margin-bottom:10px}
 .bebida li::before{content:"✓ ";color:var(--verde);font-weight:800}
 .avisos{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.88rem;color:#55554b}
 .mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem "Nunito Sans",sans-serif;vertical-align:middle}
-.mas .cols{grid-template-columns:repeat(4,1fr)}
+.mas .cols{grid-template-columns:repeat(2,1fr);max-width:980px;margin-left:auto;margin-right:auto;gap:44px 56px}
 
 /* imágenes del menú */
 .foto-plato{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:16px;background:var(--hoja)}
 .mas ul li{display:flex;align-items:center;gap:12px}
 .mas ul li img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
-.mas .portada{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:14px}
+.mas .portada{width:100%;height:auto;aspect-ratio:16/9;max-height:200px;object-fit:cover;border-radius:16px;margin-bottom:14px}
 .bebida img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:12px}
 
 /* íconos de lo que va eligiendo (iconos.js) */
@@ -179,7 +179,7 @@ legend{font-weight:800;margin-bottom:10px}
 .armador fieldset{margin:0 0 12px}
 .armador legend{margin-bottom:6px;font-size:.95rem}
 /* opciones en cuadrícula: mismo ancho y columnas alineadas entre pasos */
-.armador .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.armador .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
 .armador .ops span{display:flex;align-items:center;justify-content:center;height:100%;padding:.35em .6em;font-size:.88rem;line-height:1.2;text-align:center;white-space:nowrap}
 .ticket{padding:18px}
 .foto-plato{aspect-ratio:16/10;margin-bottom:12px}
@@ -224,6 +224,14 @@ legend{font-weight:800;margin-bottom:10px}
 /* formulario de la Familia Fundadora */
 .club form{max-width:720px;margin:0 auto}
 .club input,.club select{padding:.85em 1.1em;border-radius:999px;border:2px solid #cfd6c0;font:inherit;background:#fff;min-width:200px}
+
+/* precios */
+.ops span .n{font-style:normal}
+.ops span small{margin-left:6px;font-weight:600;opacity:.85}
+.precio-item{font-weight:800;color:var(--verde)}
+.mas ul li .precio-item{margin-left:auto;padding-left:10px}
+.mas ul li .mas-add{margin-left:10px}
+.bebida .precio-item{margin:-2px 0 8px}
 
 /* club */
 .club{text-align:center}
@@ -329,7 +337,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
     <h2 id="t-plan" class="sr" data-en="How it works">Cómo funciona</h2>
     <ol>
       <li><h3 data-en="Build your plate">Arma tu plato</h3><p data-en="Breakfast or lunch, made to order.">Desayuno o lonche, preparado al momento.</p></li>
-      <li><h3 data-en="Take your dinner home">Llévate tu cena</h3><p data-en="Add another dish for tonight, ready to heat, and get a discount.">Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</p></li>
+      <li><h3 data-en="Take your dinner home">Llévate tu cena</h3><p data-en="Add another dish for tonight, ready to heat, with 15% off.">Agrega otro platillo para la noche, listo para calentar, con 15 % de descuento.</p></li>
       <li><h3 data-en="Get home to dinner already made">Llega a casa con la cena hecha</h3><p data-en="Just heat it up and sit down with your family.">Solo caliéntala y siéntate a la mesa con tu familia.</p></li>
     </ol>
   </div>
@@ -358,10 +366,10 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
         <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
           <div data-en="&lt;b&gt;—&lt;/b&gt;calories"><b>—</b>calorías</div><div data-en="&lt;b&gt;—&lt;/b&gt;protein"><b>—</b>proteína</div><div data-en="&lt;b&gt;—&lt;/b&gt;sugar"><b>—</b>azúcar</div>
         </div>
-        <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, and get a discount."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</span></label>
+        <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, with 15% off."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, con 15 % de descuento.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
-        <p class="nota" data-en="Prices coming soon. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens January 1.">Precios muy pronto. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea desde el 1 de enero.</p>
+        <p class="nota" data-en="Direct-order prices; delivery apps may cost more. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens January 1.">Precios de pedido directo; en apps de reparto pueden ser mayores. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea desde el 1 de enero.</p>
       </aside>
     </div>
   </div>
@@ -371,10 +379,10 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
   <div class="wrap">
     <h2 id="t-mas" data-en="More on the menu">Más del menú</h2>
     <div class="cols">
-      <div><h3><span data-en="Healthy tamales">Tamales saludables</span><span class="pronto-tag" data-en="Coming soon">Muy pronto</span></h3><img class="portada" src="assets/menu/tamales.jpg" alt="Tamales" width="640" height="427" loading="lazy"><ul><li><span class="ico" data-ico="extra:Tamal de pollo" aria-hidden="true"></span>Pollo<button type="button" class="mas-add" data-add="Tamal de pollo" aria-label="Agregar Tamal de pollo" data-en-aria="Add Tamal de pollo" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de res" aria-hidden="true"></span>Res<button type="button" class="mas-add" data-add="Tamal de res" aria-label="Agregar Tamal de res" data-en-aria="Add Tamal de res" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de queso con jalapeños" aria-hidden="true"></span>Queso con jalapeños<button type="button" class="mas-add" data-add="Tamal de queso con jalapeños" aria-label="Agregar Tamal de queso con jalapeños" data-en-aria="Add Tamal de queso con jalapeños" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de desayuno" aria-hidden="true"></span><span data-en="De desayuno (egg, chorizo or ham)">De desayuno (huevo, chorizo o jamón)</span><button type="button" class="mas-add" data-add="Tamal de desayuno" aria-label="Agregar Tamal de desayuno" data-en-aria="Add Tamal de desayuno" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal dulce" aria-hidden="true"></span>Dulce<button type="button" class="mas-add" data-add="Tamal dulce" aria-label="Agregar Tamal dulce" data-en-aria="Add Tamal dulce" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de verduras" aria-hidden="true"></span>Verduras<button type="button" class="mas-add" data-add="Tamal de verduras" aria-label="Agregar Tamal de verduras" data-en-aria="Add Tamal de verduras" hidden>+</button></li></ul><p class="nota"><a href="#club" data-en="Text me when tamales are available">Avísame por mensaje cuando haya tamales</a></p></div>
-      <div><h3 data-en="Soups">Sopas</h3><ul><li><img src="assets/menu/sopa-de-pollo.jpg" alt="Sopa de pollo" width="64" height="64" loading="lazy">Sopa de pollo<button type="button" class="mas-add" data-add="Sopa de pollo" aria-label="Agregar Sopa de pollo" data-en-aria="Add Sopa de pollo">+</button></li><li><img src="assets/menu/albondigas.jpg" alt="Albóndigas" width="64" height="64" loading="lazy">Albóndigas<button type="button" class="mas-add" data-add="Albóndigas" aria-label="Agregar Albóndigas" data-en-aria="Add Albóndigas">+</button></li><li><img src="assets/menu/barbacoa.jpg" alt="Barbacoa" width="64" height="64" loading="lazy">Barbacoa<button type="button" class="mas-add" data-add="Barbacoa" aria-label="Agregar Barbacoa" data-en-aria="Add Barbacoa">+</button></li><li><img src="assets/menu/mariscos.jpg" alt="Mariscos" width="64" height="64" loading="lazy">Mariscos<button type="button" class="mas-add" data-add="Mariscos" aria-label="Agregar Mariscos" data-en-aria="Add Mariscos">+</button></li></ul></div>
-      <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li><img src="assets/menu/barra-de-proteina.jpg" alt="Barra de proteína" width="64" height="64" loading="lazy">Barra de proteína<button type="button" class="mas-add" data-add="Barra de proteína" aria-label="Agregar Barra de proteína" data-en-aria="Add Barra de proteína">+</button></li><li><img src="assets/menu/flan.jpg" alt="Flan" width="64" height="64" loading="lazy">Flan<button type="button" class="mas-add" data-add="Flan" aria-label="Agregar Flan" data-en-aria="Add Flan">+</button></li><li><img src="assets/menu/arroz-con-leche.jpg" alt="Arroz con leche" width="64" height="64" loading="lazy">Arroz con leche<button type="button" class="mas-add" data-add="Arroz con leche" aria-label="Agregar Arroz con leche" data-en-aria="Add Arroz con leche">+</button></li></ul></div>
-      <div><h3 data-en="Hot drinks">Bebidas calientes</h3><img class="portada" src="assets/menu/bebidas-calientes.jpg" alt="Café de olla y chocolate caliente" data-en-alt="Café de olla and chocolate caliente" width="640" height="427" loading="lazy"><ul><li><span class="ico" data-ico="extra:Café de olla" aria-hidden="true"></span>Café de olla<button type="button" class="mas-add" data-add="Café de olla" aria-label="Agregar Café de olla" data-en-aria="Add Café de olla">+</button></li><li><span class="ico" data-ico="extra:Café regular" aria-hidden="true"></span>Café regular<button type="button" class="mas-add" data-add="Café regular" aria-label="Agregar Café regular" data-en-aria="Add Café regular">+</button></li><li><span class="ico" data-ico="extra:Café descafeinado" aria-hidden="true"></span>Café descafeinado<button type="button" class="mas-add" data-add="Café descafeinado" aria-label="Agregar Café descafeinado" data-en-aria="Add Café descafeinado">+</button></li><li><span class="ico" data-ico="extra:Chocolate caliente" aria-hidden="true"></span>Chocolate caliente<button type="button" class="mas-add" data-add="Chocolate caliente" aria-label="Agregar Chocolate caliente" data-en-aria="Add Chocolate caliente">+</button></li></ul></div>
+      <div><h3><span data-en="Healthy tamales">Tamales saludables</span><span class="pronto-tag" data-en="Coming soon">Muy pronto</span></h3><img class="portada" src="assets/menu/tamales.jpg" alt="Tamales" width="640" height="427" loading="lazy"><ul><li><span class="ico" data-ico="extra:Tamal de pollo" aria-hidden="true"></span>Pollo<span class="precio-item" data-precio="Tamal de pollo"></span><button type="button" class="mas-add" data-add="Tamal de pollo" aria-label="Agregar Tamal de pollo" data-en-aria="Add Tamal de pollo" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de res" aria-hidden="true"></span>Res<span class="precio-item" data-precio="Tamal de res"></span><button type="button" class="mas-add" data-add="Tamal de res" aria-label="Agregar Tamal de res" data-en-aria="Add Tamal de res" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de queso con jalapeños" aria-hidden="true"></span>Queso con jalapeños<span class="precio-item" data-precio="Tamal de queso con jalapeños"></span><button type="button" class="mas-add" data-add="Tamal de queso con jalapeños" aria-label="Agregar Tamal de queso con jalapeños" data-en-aria="Add Tamal de queso con jalapeños" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de desayuno" aria-hidden="true"></span><span data-en="De desayuno (egg, chorizo or ham)">De desayuno (huevo, chorizo o jamón)</span><span class="precio-item" data-precio="Tamal de desayuno"></span><button type="button" class="mas-add" data-add="Tamal de desayuno" aria-label="Agregar Tamal de desayuno" data-en-aria="Add Tamal de desayuno" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal dulce" aria-hidden="true"></span>Dulce<span class="precio-item" data-precio="Tamal dulce"></span><button type="button" class="mas-add" data-add="Tamal dulce" aria-label="Agregar Tamal dulce" data-en-aria="Add Tamal dulce" hidden>+</button></li><li><span class="ico" data-ico="extra:Tamal de verduras" aria-hidden="true"></span>Verduras<span class="precio-item" data-precio="Tamal de verduras"></span><button type="button" class="mas-add" data-add="Tamal de verduras" aria-label="Agregar Tamal de verduras" data-en-aria="Add Tamal de verduras" hidden>+</button></li></ul><p class="nota"><span data-en="Dozen:">Docena:</span> <span data-precio="docenaTamales"></span><br><a href="#club" data-en="Text me when tamales are available">Avísame por mensaje cuando haya tamales</a></p></div>
+      <div><h3 data-en="Soups">Sopas</h3><ul><li><img src="assets/menu/sopa-de-pollo.jpg" alt="Sopa de pollo" width="64" height="64" loading="lazy">Sopa de pollo<span class="precio-item" data-precio="Sopa de pollo"></span><button type="button" class="mas-add" data-add="Sopa de pollo" aria-label="Agregar Sopa de pollo" data-en-aria="Add Sopa de pollo">+</button></li><li><img src="assets/menu/albondigas.jpg" alt="Albóndigas" width="64" height="64" loading="lazy">Albóndigas<span class="precio-item" data-precio="Albóndigas"></span><button type="button" class="mas-add" data-add="Albóndigas" aria-label="Agregar Albóndigas" data-en-aria="Add Albóndigas">+</button></li><li><img src="assets/menu/barbacoa.jpg" alt="Barbacoa" width="64" height="64" loading="lazy">Barbacoa<span class="precio-item" data-precio="Barbacoa"></span><button type="button" class="mas-add" data-add="Barbacoa" aria-label="Agregar Barbacoa" data-en-aria="Add Barbacoa">+</button></li><li><img src="assets/menu/mariscos.jpg" alt="Mariscos" width="64" height="64" loading="lazy">Mariscos<span class="precio-item" data-precio="Mariscos"></span><button type="button" class="mas-add" data-add="Mariscos" aria-label="Agregar Mariscos" data-en-aria="Add Mariscos">+</button></li></ul></div>
+      <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li><img src="assets/menu/barra-de-proteina.jpg" alt="Barra de proteína" width="64" height="64" loading="lazy">Barra de proteína<span class="precio-item" data-precio="Barra de proteína"></span><button type="button" class="mas-add" data-add="Barra de proteína" aria-label="Agregar Barra de proteína" data-en-aria="Add Barra de proteína">+</button></li><li><img src="assets/menu/flan.jpg" alt="Flan" width="64" height="64" loading="lazy">Flan<span class="precio-item" data-precio="Flan"></span><button type="button" class="mas-add" data-add="Flan" aria-label="Agregar Flan" data-en-aria="Add Flan">+</button></li><li><img src="assets/menu/arroz-con-leche.jpg" alt="Arroz con leche" width="64" height="64" loading="lazy">Arroz con leche<span class="precio-item" data-precio="Arroz con leche"></span><button type="button" class="mas-add" data-add="Arroz con leche" aria-label="Agregar Arroz con leche" data-en-aria="Add Arroz con leche">+</button></li></ul></div>
+      <div><h3 data-en="Hot drinks">Bebidas calientes</h3><img class="portada" src="assets/menu/bebidas-calientes.jpg" alt="Café de olla y chocolate caliente" data-en-alt="Café de olla and chocolate caliente" width="640" height="427" loading="lazy"><ul><li><span class="ico" data-ico="extra:Café de olla" aria-hidden="true"></span>Café de olla<span class="precio-item" data-precio="Café de olla"></span><button type="button" class="mas-add" data-add="Café de olla" aria-label="Agregar Café de olla" data-en-aria="Add Café de olla">+</button></li><li><span class="ico" data-ico="extra:Café regular" aria-hidden="true"></span>Café regular<span class="precio-item" data-precio="Café regular"></span><button type="button" class="mas-add" data-add="Café regular" aria-label="Agregar Café regular" data-en-aria="Add Café regular">+</button></li><li><span class="ico" data-ico="extra:Café descafeinado" aria-hidden="true"></span>Café descafeinado<span class="precio-item" data-precio="Café descafeinado"></span><button type="button" class="mas-add" data-add="Café descafeinado" aria-label="Agregar Café descafeinado" data-en-aria="Add Café descafeinado">+</button></li><li><span class="ico" data-ico="extra:Chocolate caliente" aria-hidden="true"></span>Chocolate caliente<span class="precio-item" data-precio="Chocolate caliente"></span><button type="button" class="mas-add" data-add="Chocolate caliente" aria-label="Agregar Chocolate caliente" data-en-aria="Add Chocolate caliente">+</button></li></ul></div>
     </div>
   </div>
 </section>
@@ -397,9 +405,9 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
     <h2 id="t-paq" data-en="For the family and the office">Para la familia y la oficina</h2>
     <p class="lead" data-en="Take care of more meals at once. Every direct order counts in your ABU program.">Resuelve más comidas de una vez. Cada pedido directo suma en tu programa ABU.</p>
     <div class="cols">
-      <div class="paquete"><h3 data-en="Family dinner">Cena familiar</h3><p data-en="Four complete meals ready to heat, with rice, beans and salsas.">Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#club" data-en="Let me know">Avísame</a></div>
-      <div class="paquete"><h3 data-en="Breakfast + dinner">Desayuno + cena</h3><p data-en="Your breakfast or lunch made to order, and your dinner ready for tonight, with a discount.">Tu desayuno o lonche al momento y tu cena lista para la noche, con descuento.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#arma" data-en="Build mine">Armar el mío</a></div>
-      <div class="paquete"><h3 data-en="Office lunch">Lonche de oficina</h3><p data-en="From 10 people. Everyone picks their plate and it arrives labeled with their name.">Desde 10 personas. Cada quien escoge su plato y llega etiquetado con su nombre.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#club" data-en="Get a quote">Cotizar</a></div>
+      <div class="paquete"><h3 data-en="Family dinner">Cena familiar</h3><p data-en="Four complete meals ready to heat, with rice, beans and salsas.">Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde"><span data-precio="cenaFamiliar"></span></p><a class="btn" href="#club" data-en="Let me know">Avísame</a></div>
+      <div class="paquete"><h3 data-en="Breakfast + dinner">Desayuno + cena</h3><p data-en="Your breakfast or lunch made to order, and your dinner ready for tonight, with a discount.">Tu desayuno o lonche al momento y tu cena lista para la noche, con descuento.</p><p class="desde" data-en="15% off your dinner">15 % de descuento en la cena</p><a class="btn" href="#arma" data-en="Build mine">Armar el mío</a></div>
+      <div class="paquete"><h3 data-en="Office lunch">Lonche de oficina</h3><p data-en="From 10 people. Everyone picks their plate and it arrives labeled with their name.">Desde 10 personas. Cada quien escoge su plato y llega etiquetado con su nombre.</p><p class="desde"><span data-precio="oficinaPorPersona"></span> <span data-en="per person">por persona</span></p><a class="btn" href="#club" data-en="Get a quote">Cotizar</a></div>
     </div>
   </div>
 </section>
@@ -495,6 +503,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
 <script src="nutricion.js?v=6"></script>
+<script src="precios.js?v=2"></script>
 <script src="iconos.js?v=5"></script>
 <script>
 // Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
@@ -510,9 +519,9 @@ const menu = {
 };
 const MULTI = ["topping"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, discounted",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
 };
 // Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
@@ -547,21 +556,30 @@ for (const [g, ops] of Object.entries(menu)) {
   const tipo = MULTI.includes(g) ? "checkbox" : "radio", mas = g === "extra" ? "+ " : "";
   form.querySelector(`[data-g="${g}"]`).innerHTML = ops.map((o, i) => {
     const [es, en] = [].concat(o);
-    return `<label><input type="${tipo}" name="${g}" value="${esc(es)}" ${i || tipo === "checkbox" ? "" : "checked"}><span${en ? ` data-en="${esc(mas + en)}"` : ""}>${mas}${es}</span></label>`;
+    const p = g === "platillo" ? PRECIOS.platillo[es] : g === "proteína" ? PRECIOS.proteina[es] : g === "topping" ? PRECIOS.topping[es] : 0;
+    const suf = p ? `<small>${g === "platillo" ? "" : "+"}${dinero(p)}</small>` : "";
+    // Por defecto: la primera opción, salvo la proteína, que empieza en Pollo (incluido en el precio)
+    const marcar = tipo === "radio" && (g === "proteína" ? es === "Pollo" : i === 0);
+    return `<label><input type="${tipo}" name="${g}" value="${esc(es)}" ${marcar ? "checked" : ""}><span${en ? ` data-en="${esc(`<i class="n">${mas}${en}</i>${suf}`)}"` : ""}><i class="n">${mas}${es}</i>${suf}</span></label>`;
   }).join("");
 }
 for (const [g, lista] of Object.entries(BEBIDAS))
   $(`[data-bebidas="${g}"]`).innerHTML = lista.map(([n, ies, ien, apoya]) =>
-    `<article class="bebida"><img src="assets/menu/${slug(n)}.jpg" alt="${esc(n)}" width="640" height="640" loading="lazy"><h4>${esc(n)}</h4>
+    `<article class="bebida"><img src="assets/menu/${slug(n)}.jpg" alt="${esc(n)}" width="640" height="640" loading="lazy"><h4>${esc(n)}</h4><p class="precio-item" data-precio="${esc(n)}"></p>
       <p class="ing"><b data-en="Ingredients:">Ingredientes:</b> <span data-en="${esc(ien)}">${ies}</span></p>
       <ul>${apoya.map(([a, b]) => `<li data-en="${esc(b)}">${a}</li>`).join("")}</ul>
       <button type="button" class="add-btn" data-add="${esc(n)}"></button></article>`).join("");
 
-const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.textContent.replace("+ ", ""));
+const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.querySelector(".n").textContent.replace("+ ", ""));
 const pintar = () => {
   const t = TXT[lang];
   $("#resumen").innerHTML = combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "";
-  $("#total").textContent = t.precio;
+  const valor = g => form.querySelector(`[name="${g}"]:checked`).value;
+  $("#total").textContent = dinero(totalPedido({
+    platillo: valor("platillo"), proteina: valor("proteína"),
+    toppings: [...form.querySelectorAll('[name="topping"]:checked')].map(i => i.value),
+    extras: [...extras], cena: combo.checked,
+  }));
   // Nutrición de todo el pedido: el plato más los extras agregados desde el menú; "—" si falta algún dato
   const claves = [...form.querySelectorAll("input:checked")].map(i => `${i.name}:${i.value}`)
     .concat([...extras].map(n => `extra:${n}`));
@@ -598,6 +616,7 @@ document.addEventListener("click", e => {
   if (agregar) avisar(n);
 });
 document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ICONOS[el.dataset.ico] || "");
+document.querySelectorAll("[data-precio]").forEach(el => { const k = el.dataset.precio; el.textContent = dinero(PRECIOS.extra[k] ?? PRECIOS[k]); });
 // Tamales: ya tienen ícono, nutrición y botón; cambiar a true cuando estén a la venta
 const TAMALES_DISPONIBLES = false;
 if (TAMALES_DISPONIBLES) document.querySelectorAll('[data-add^="Tamal"]').forEach(b => b.hidden = false);
@@ -607,7 +626,7 @@ let yaVistos = null;
 const pintarIconos = () => {
   const t = TXT[lang];
   const sel = g => [...form.querySelectorAll(`[name="${g}"]:checked`)]
-    .map(i => ({ k: `${g}:${i.value}`, nombre: i.nextElementSibling.textContent.replace("+ ", "") }));
+    .map(i => ({ k: `${g}:${i.value}`, nombre: i.nextElementSibling.querySelector(".n").textContent.replace("+ ", "") }));
   const fig = x => `<figure class="${!yaVistos || yaVistos.has(x.k) ? "" : "nuevo"}">${ICONOS[x.k] || ""}<figcaption>${x.nombre}</figcaption></figure>`;
   const base = ["platillo", "proteína", "arroz", "frijoles", "salsa", "acomp"].flatMap(sel);
   const grupo = (titulo, lista) => lista.length ? `<p>${titulo}</p><div class="chicos">${lista.map(fig).join("")}</div>` : "";
