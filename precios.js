@@ -7,7 +7,7 @@ const PRECIOS = {
   platillo: { "Tacos": 12.99, "Burrito": 13.99, "Omelet enrollado": 11.99, "Bowl": 13.99, "Plato": 14.99, "Torta": 12.99 },
   // Lo que se suma al platillo
   proteina: { "Bistec (asada)": 2, "Pescado": 2.5, "Camarón": 3 },
-  topping: { "Guacamole": 2 },
+  topping: { "Guacamole": 3 },
   // "Llévate tu cena": el segundo platillo, para la noche, con descuento
   descuentoCena: 0.15,
   // Sopas (12 oz), postres, bebidas y tamales

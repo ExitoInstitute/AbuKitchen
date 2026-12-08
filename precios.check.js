@@ -5,7 +5,7 @@ const { PRECIOS, precioPlato, totalPedido, dinero } = require("./precios.js");
 // Platillo base con proteína incluida
 assert.strictEqual(precioPlato("Bowl", "Pollo"), 13.99);
 // Proteína y guacamole que se suman
-assert.strictEqual(Math.round(precioPlato("Tacos", "Camarón", ["Guacamole", "Cebolla"]) * 100) / 100, 17.99);
+assert.strictEqual(Math.round(precioPlato("Tacos", "Camarón", ["Guacamole", "Cebolla"]) * 100) / 100, 18.99);
 // Bowl para ahora + tacos para la cena (−15 %) + agua: la cena distinta lleva descuento
 assert.strictEqual(totalPedido({ platos: [
   { platillo: "Bowl", proteina: "Pollo", cena: false, cant: 1 },
