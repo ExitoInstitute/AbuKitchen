@@ -170,8 +170,9 @@ legend{font-weight:800;margin-bottom:10px}
 .armador .grid{grid-template-columns:1fr 340px;gap:32px}
 .armador fieldset{margin:0 0 12px}
 .armador legend{margin-bottom:6px;font-size:.95rem}
-.armador .ops{gap:6px}
-.armador .ops span{padding:.32em .8em;font-size:.9rem}
+/* opciones en cuadrícula: mismo ancho y columnas alineadas entre pasos */
+.armador .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.armador .ops span{display:flex;align-items:center;justify-content:center;height:100%;padding:.35em .6em;font-size:.88rem;line-height:1.2;text-align:center;white-space:nowrap}
 .ticket{padding:18px}
 .foto-plato{aspect-ratio:16/10;margin-bottom:12px}
 .mi-plato{gap:10px 4px;padding:10px 8px;margin-bottom:12px}
@@ -205,6 +206,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .retrato{max-width:300px}
   .secundario{display:block;margin:14px 0 0}
 }
+/* celular: fotos de portada del menú más bajas y pasos del plan alineados */
+@media (max-width:900px){ .mas .portada{aspect-ratio:16/9;max-height:200px} }
+.plan h3{min-height:2.3em}
+@media (max-width:900px){ .plan h3{min-height:0} }
 /* en celulares chicos el botón de la cabecera repite el del inicio; dejamos solo ES/EN */
 @media (max-width:520px){ .der .btn{display:none} }
 </style>
