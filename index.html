@@ -225,6 +225,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mas ul:has(img) li{justify-content:flex-start}
 .mas .portada{margin-inline:auto}
 
+/* toda la página centrada y ordenada */
+main section h2{text-align:center}
+main section .lead{text-align:center;margin-left:auto;margin-right:auto}
+/* paquetes: texto centrado y botones a la misma altura */
+.paquete{display:flex;flex-direction:column;align-items:center;text-align:center}
+.paquete .btn{margin-top:auto}
+/* consejos: tarjetas centradas; la última fila incompleta queda al centro */
+.aprende .cols{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.aprende article{flex:0 1 calc((100% - 64px) / 3);text-align:center;border-left:0;border-top:3px solid var(--turquesa);padding:16px 8px 0}
+/* plato que nutre, Abu, bebidas y avisos */
+.plato-sec>div:last-child,.abu .wrap>div:last-child{text-align:center}
+.abu p{margin-left:auto;margin-right:auto}
+.leyenda{justify-items:center}
+.bebidas .grupo>h3,.bebidas .grupo>p{text-align:center}
+.bebida{text-align:center}
+.bebida ul{justify-items:center}
+.avisos{justify-content:center}
+.regalo{flex-direction:column;text-align:center;justify-content:center}
+footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
+@media (max-width:900px){ .aprende article{flex-basis:100%} .retrato{margin-inline:auto} .plato{margin-inline:auto} }
+
 /* celular: fotos de portada del menú más bajas y pasos del plan alineados */
 @media (max-width:900px){ .mas .portada{aspect-ratio:16/9;max-height:200px} }
 .plan h3{min-height:2.3em}
