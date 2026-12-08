@@ -36,6 +36,10 @@ header img{width:60px}
 header nav{display:flex;gap:22px;font-weight:600}
 header nav a{text-decoration:none}
 header nav a:hover{color:var(--barro)}
+.der{display:flex;align-items:center;gap:14px}
+.idioma{display:flex;border:2px solid var(--verde);border-radius:999px;overflow:hidden}
+.idioma button{background:none;border:0;padding:.4em .8em;font:800 .9rem Figtree,sans-serif;color:var(--verde);cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--verde);color:#fff}
 
 /* hero: foto girada y camino de mesa turquesa (alma de la propuesta 1) */
 .hero{position:relative;overflow:hidden;padding:30px 0 90px}
@@ -144,15 +148,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .retrato{max-width:300px}
   .secundario{display:block;margin:14px 0 0}
 }
+/* en celulares chicos el botón de la cabecera repite el del inicio; dejamos solo ES/EN */
+@media (max-width:520px){ .der .btn{display:none} }
 </style>
 </head>
 <body>
-<p class="apertura">Gran apertura en enero de 2027. <a href="#club">Únete gratis al Club Abu</a> y recibe la oferta de apertura.</p>
+<!-- Bilingüe: cada texto en español lleva su versión en inglés en data-en (o data-en-alt / data-en-ph / data-en-aria).
+     Los nombres de los platillos no llevan data-en: se quedan igual en los dos idiomas. -->
+<p class="apertura" data-en="Grand opening in January 2027. &lt;a href=&quot;#club&quot;&gt;Join the Club Abu for free&lt;/a&gt; and get the opening offer.">Gran apertura en enero de 2027. <a href="#club">Únete gratis al Club Abu</a> y recibe la oferta de apertura.</p>
 <div class="wrap">
   <header>
     <img src="assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
-    <nav aria-label="Principal"><a href="#arma">Arma tu plato</a><a href="#menu">Menú</a><a href="#paquetes">Paquetes</a><a href="#abu">Conoce a Abu</a><a href="#aprende">Consejos</a></nav>
-    <a class="btn" href="#arma">Arma tu plato</a>
+    <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
+    <div class="der">
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
+    </div>
   </header>
 </div>
 
@@ -160,50 +174,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
     <div>
-      <h1 id="t-hero">Desayuno hoy, cena resuelta.</h1>
-      <p>Comida mexicana saludable para padres que trabajan. Hecha al momento por Abu, de 6 am a 3 pm.</p>
-      <a class="btn" href="#arma">Arma tu plato</a>
-      <a class="secundario" href="#club">o únete gratis al Club Abu</a>
+      <h1 id="t-hero" data-en="Breakfast today, dinner handled.">Desayuno hoy, cena resuelta.</h1>
+      <p data-en="Healthy Mexican food for working parents. Made to order by Abu, 6 am to 3 pm.">Comida mexicana saludable para padres que trabajan. Hecha al momento por Abu, de 6 am a 3 pm.</p>
+      <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
+      <a class="secundario" href="#club" data-en="or join the Club Abu for free">o únete gratis al Club Abu</a>
     </div>
-    <img class="foto" src="assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada">
+    <img class="foto" src="assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada" data-en-alt="Table with tacos de asada, burritos, sopa de albóndigas, black beans, agua de jamaica and lemonade">
   </div>
 </section>
 
 <section class="plan" aria-labelledby="t-plan">
   <div class="wrap">
-    <h2 id="t-plan" class="sr">Cómo funciona</h2>
+    <h2 id="t-plan" class="sr" data-en="How it works">Cómo funciona</h2>
     <ol>
-      <li><h3>Arma tu plato</h3><p>Desayuno o lonche, preparado al momento.</p></li>
-      <li><h3>Agrega tu cena</h3><p>Con el Combo Día Resuelto te llevas la cena lista para calentar.</p></li>
-      <li><h3>Llega a casa con la cena hecha</h3><p>Solo caliéntala y siéntate a la mesa con tu familia.</p></li>
+      <li><h3 data-en="Build your plate">Arma tu plato</h3><p data-en="Breakfast or lunch, made to order.">Desayuno o lonche, preparado al momento.</p></li>
+      <li><h3 data-en="Add your dinner">Agrega tu cena</h3><p data-en="With the Combo Día Resuelto you take dinner home, ready to heat.">Con el Combo Día Resuelto te llevas la cena lista para calentar.</p></li>
+      <li><h3 data-en="Get home to dinner already made">Llega a casa con la cena hecha</h3><p data-en="Just heat it up and sit down with your family.">Solo caliéntala y siéntate a la mesa con tu familia.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="armador" id="arma" aria-labelledby="t-arma">
   <div class="wrap">
-    <h2 id="t-arma">Arma tu plato</h2>
-    <p class="lead">Escoge en cinco pasos. En "Tu pedido" ves qué lleva y cuánto cuesta. <a href="#plato">¿Cómo armamos tu plato?</a></p>
+    <h2 id="t-arma" data-en="Build your plate">Arma tu plato</h2>
+    <p class="lead" data-en="Choose in five steps. &quot;Your order&quot; shows what's in it and what it costs. &lt;a href=&quot;#plato&quot;&gt;How do we build your plate?&lt;/a&gt;">Escoge en cinco pasos. En "Tu pedido" ves qué lleva y cuánto cuesta. <a href="#plato">¿Cómo armamos tu plato?</a></p>
     <div class="grid">
-      <form id="arma-form" aria-label="Opciones del platillo">
-        <fieldset><legend>1. Platillo</legend><div class="ops" data-g="platillo"></div></fieldset>
-        <fieldset><legend>2. Proteína</legend><div class="ops" data-g="proteína"></div></fieldset>
-        <fieldset><legend>3. Arroz</legend><div class="ops" data-g="arroz"></div></fieldset>
-        <fieldset><legend>4. Frijoles</legend><div class="ops" data-g="frijoles"></div></fieldset>
-        <fieldset><legend>5. Salsa</legend><div class="ops" data-g="salsa"></div></fieldset>
-        <fieldset><legend>¿Algo más?</legend><div class="ops" data-extra></div></fieldset>
+      <form id="arma-form" aria-label="Opciones del platillo" data-en-aria="Dish options">
+        <fieldset><legend data-en="1. Dish">1. Platillo</legend><div class="ops" data-g="platillo"></div></fieldset>
+        <fieldset><legend data-en="2. Protein">2. Proteína</legend><div class="ops" data-g="proteína"></div></fieldset>
+        <fieldset><legend data-en="3. Rice">3. Arroz</legend><div class="ops" data-g="arroz"></div></fieldset>
+        <fieldset><legend data-en="4. Beans">4. Frijoles</legend><div class="ops" data-g="frijoles"></div></fieldset>
+        <fieldset><legend data-en="5. Salsa">5. Salsa</legend><div class="ops" data-g="salsa"></div></fieldset>
+        <fieldset><legend data-en="Anything else?">¿Algo más?</legend><div class="ops" data-g="extra"></div></fieldset>
       </form>
       <aside class="ticket" aria-live="polite">
-        <h3>Tu pedido</h3>
+        <h3 data-en="Your order">Tu pedido</h3>
         <dl id="resumen"></dl>
-        <div class="nutri" aria-label="Información nutricional">
-          <div><b>—</b>calorías</div><div><b>—</b>proteína</div><div><b>—</b>azúcar</div>
+        <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
+          <div data-en="&lt;b&gt;—&lt;/b&gt;calories"><b>—</b>calorías</div><div data-en="&lt;b&gt;—&lt;/b&gt;protein"><b>—</b>proteína</div><div data-en="&lt;b&gt;—&lt;/b&gt;sugar"><b>—</b>azúcar</div>
         </div>
-        <label class="combo"><input type="checkbox" id="combo"><span><b>Combo Día Resuelto</b><br>Agrega tu cena lista para calentar y llega a casa sin cocinar.</span></label>
+        <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Combo Día Resuelto&lt;/b&gt;&lt;br&gt;Add your dinner, ready to heat, and get home without cooking."><b>Combo Día Resuelto</b><br>Agrega tu cena lista para calentar y llega a casa sin cocinar.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
-        <a class="btn" href="#arma">Pedir ahora</a>
-        <p class="garantia"><b>Garantía Abu:</b> si tu pedido no llega bien, el siguiente va por nuestra cuenta.</p>
-        <p class="nota">Precio de referencia y datos nutricionales por confirmar con las recetas finales. Pedidos en línea al abrir en enero.</p>
+        <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
+        <p class="garantia" data-en="&lt;b&gt;Abu's guarantee:&lt;/b&gt; if your order doesn't arrive right, the next one is on us."><b>Garantía Abu:</b> si tu pedido no llega bien, el siguiente va por nuestra cuenta.</p>
+        <p class="nota" data-en="Reference price and nutrition facts to be confirmed with the final recipes. Online ordering opens in January.">Precio de referencia y datos nutricionales por confirmar con las recetas finales. Pedidos en línea al abrir en enero.</p>
       </aside>
     </div>
   </div>
@@ -211,42 +225,42 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="mas" id="menu" aria-labelledby="t-mas">
   <div class="wrap">
-    <h2 id="t-mas">Más del menú</h2>
+    <h2 id="t-mas" data-en="More on the menu">Más del menú</h2>
     <div class="cols">
-      <div><h3>Sopas caseras</h3><ul><li>Caldo de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
-      <div><h3>Postres</h3><ul><li>Flan</li><li>Arroz con leche</li><li>Barras de proteína</li></ul></div>
-      <div><h3>Bebidas</h3><ul>
-        <li><b>Green Balance</b>Jugo verde de vegetales</li>
-        <li><b>Ruby Heart</b>Betabel y frutas rojas</li>
-        <li><b>Oat &amp; Berry Heart</b>Avena y moras, con fibra</li>
-        <li><b>Calm &amp; Bloom</b>Sin cafeína, para relajarte</li>
-        <li><b>Aguas frescas</b>Bajas en azúcar; si la quieres más dulce, el azúcar va aparte</li>
-        <li><b>Calientes</b>Café de olla, café regular o descafeinado y chocolate caliente</li>
+      <div><h3 data-en="Homemade soups">Sopas caseras</h3><ul><li>Caldo de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
+      <div><h3 data-en="Desserts">Postres</h3><ul><li>Flan</li><li>Arroz con leche</li><li>Barras de proteína</li></ul></div>
+      <div><h3 data-en="Drinks">Bebidas</h3><ul>
+        <li><b>Green Balance</b><span data-en="Green vegetable juice">Jugo verde de vegetales</span></li>
+        <li><b>Ruby Heart</b><span data-en="Beet and red fruits">Betabel y frutas rojas</span></li>
+        <li><b>Oat &amp; Berry Heart</b><span data-en="Oats and berries, with fiber">Avena y moras, con fibra</span></li>
+        <li><b>Calm &amp; Bloom</b><span data-en="Caffeine-free, to help you relax">Sin cafeína, para relajarte</span></li>
+        <li><b>Aguas frescas</b><span data-en="Low in sugar; want it sweeter? Sugar comes on the side">Bajas en azúcar; si la quieres más dulce, el azúcar va aparte</span></li>
+        <li><b data-en="Hot drinks">Calientes</b><span data-en="Café de olla, café regular, café descafeinado and chocolate caliente">Café de olla, café regular o descafeinado y chocolate caliente</span></li>
       </ul></div>
     </div>
-    <p class="pronto">Tamales: muy pronto. <a href="#club">Avísame cuando lleguen</a></p>
+    <p class="pronto" data-en="Tamales: coming soon. &lt;a href=&quot;#club&quot;&gt;Let me know when they're here&lt;/a&gt;">Tamales: muy pronto. <a href="#club">Avísame cuando lleguen</a></p>
   </div>
 </section>
 
 <section class="paquetes" id="paquetes" aria-labelledby="t-paq">
   <div class="wrap">
-    <h2 id="t-paq">Para la familia y la oficina</h2>
-    <p class="lead">Resuelve más comidas de una vez. Los miembros del Club Abu acumulan visitas.</p>
+    <h2 id="t-paq" data-en="For the family and the office">Para la familia y la oficina</h2>
+    <p class="lead" data-en="Take care of more meals at once. Club Abu members earn visits.">Resuelve más comidas de una vez. Los miembros del Club Abu acumulan visitas.</p>
     <div class="cols">
-      <div class="paquete"><h3>Cena familiar</h3><p>Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#club">Avísame</a></div>
-      <div class="paquete"><h3>Combo Día Resuelto</h3><p>Tu desayuno o lonche al momento, y tu cena lista para la noche.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#arma">Armar el mío</a></div>
-      <div class="paquete"><h3>Lonche de oficina</h3><p>Desde 10 personas. Cada quien escoge su plato y llega etiquetado con su nombre.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#club">Cotizar</a></div>
+      <div class="paquete"><h3 data-en="Family dinner">Cena familiar</h3><p data-en="Four complete meals ready to heat, with rice, beans and salsas.">Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#club" data-en="Let me know">Avísame</a></div>
+      <div class="paquete"><h3>Combo Día Resuelto</h3><p data-en="Your breakfast or lunch made to order, and your dinner ready for tonight.">Tu desayuno o lonche al momento, y tu cena lista para la noche.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#arma" data-en="Build mine">Armar el mío</a></div>
+      <div class="paquete"><h3 data-en="Office lunch">Lonche de oficina</h3><p data-en="From 10 people. Everyone picks their plate and it arrives labeled with their name.">Desde 10 personas. Cada quien escoge su plato y llega etiquetado con su nombre.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#club" data-en="Get a quote">Cotizar</a></div>
     </div>
   </div>
 </section>
 
 <section class="abu" id="abu" aria-labelledby="t-abu">
   <div class="wrap">
-    <div class="retrato">Aquí va la foto o el video real de Abu cocinando, con su nombre</div>
+    <div class="retrato" data-en="The real photo or video of Abu cooking goes here, with her name">Aquí va la foto o el video real de Abu cocinando, con su nombre</div>
     <div>
-      <h2 id="t-abu">Abu cocina para ti como cocina para sus nietos</h2>
-      <p>Sabemos lo que es llegar tarde, cansado y sin nada listo para cenar. Por eso la abuela de la casa aprendió a hacer nuestras recetas de siempre con mejores ingredientes y menos azúcar.</p>
-      <p>Tú no tienes que cambiar lo que te gusta comer. Solo dejar que Abu te ayude. Comida completa, no comida de dieta.</p>
+      <h2 id="t-abu" data-en="Abu cooks for you the way she cooks for her grandkids">Abu cocina para ti como cocina para sus nietos</h2>
+      <p data-en="We know what it's like to get home late, tired, with nothing ready for dinner. That's why the grandmother of the house learned to make our everyday recipes with better ingredients and less sugar.">Sabemos lo que es llegar tarde, cansado y sin nada listo para cenar. Por eso la abuela de la casa aprendió a hacer nuestras recetas de siempre con mejores ingredientes y menos azúcar.</p>
+      <p data-en="You don't have to change what you like to eat. Just let Abu help. Real meals, not diet food.">Tú no tienes que cambiar lo que te gusta comer. Solo dejar que Abu te ayude. Comida completa, no comida de dieta.</p>
       <p><b>More Life. Más Vida.</b></p>
     </div>
   </div>
@@ -256,58 +270,58 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="top">
       <div>
-        <h2 id="t-apr">Comer bien también es una forma de querernos</h2>
-        <p class="lead">Te compartimos lo que aprendimos para que tu casa coma mejor, nos compres o no. Guárdalo y compártelo.</p>
+        <h2 id="t-apr" data-en="Eating well is also a way of loving ourselves">Comer bien también es una forma de querernos</h2>
+        <p class="lead" data-en="We share what we've learned so your family eats better, whether you buy from us or not. Save it and share it.">Te compartimos lo que aprendimos para que tu casa coma mejor, nos compres o no. Guárdalo y compártelo.</p>
       </div>
       <div class="consejo" aria-live="polite">
-        <h3>¿Sabías que…?</h3>
-        <blockquote id="tip">Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.</blockquote>
-        <button type="button" id="otro">Otro consejo</button>
+        <h3 data-en="Did you know…?">¿Sabías que…?</h3>
+        <blockquote id="tip"></blockquote>
+        <button type="button" id="otro" data-en="Another tip">Otro consejo</button>
       </div>
     </div>
     <div class="plato-sec" id="plato">
-      <div class="plato" role="img" aria-label="Plato dividido: mitad verduras, un cuarto proteína y un cuarto carbohidratos">
-        <span class="v" aria-hidden="true">Verduras<br>½</span>
-        <span class="p" aria-hidden="true">Proteína<br>¼</span>
-        <span class="c" aria-hidden="true">Carbohi-<br>dratos ¼</span>
+      <div class="plato" role="img" aria-label="Plato dividido: mitad verduras, un cuarto proteína y un cuarto carbohidratos" data-en-aria="Plate divided: half vegetables, a quarter protein and a quarter carbs">
+        <span class="v" aria-hidden="true" data-en="Veggies&lt;br&gt;½">Verduras<br>½</span>
+        <span class="p" aria-hidden="true" data-en="Protein&lt;br&gt;¼">Proteína<br>¼</span>
+        <span class="c" aria-hidden="true" data-en="Carbs&lt;br&gt;¼">Carbohi-<br>dratos ¼</span>
       </div>
       <div>
-        <h3>Así se ve un plato que te nutre</h3>
-        <p>No hace falta contar calorías. Llena la mitad con verduras y reparte el resto entre proteína y carbohidratos. Así armamos nuestros bowls y platos. Sí, la tortilla cabe.</p>
+        <h3 data-en="This is what a nourishing plate looks like">Así se ve un plato que te nutre</h3>
+        <p data-en="No need to count calories. Fill half with vegetables and split the rest between protein and carbs. That's how we build our bowls and plates. Yes, the tortilla fits.">No hace falta contar calorías. Llena la mitad con verduras y reparte el resto entre proteína y carbohidratos. Así armamos nuestros bowls y platos. Sí, la tortilla cabe.</p>
         <ul class="leyenda">
-          <li><i style="background:var(--verde)"></i>Mitad verduras: lechuga, nopal, pico de gallo, elote</li>
-          <li><i style="background:var(--barro)"></i>Un cuarto proteína: pollo, asada, pescado, camarón</li>
-          <li><i style="background:var(--turquesa)"></i>Un cuarto carbohidratos: arroz, frijoles, tortilla</li>
+          <li><i style="background:var(--verde)"></i><span data-en="Half vegetables: lettuce, nopal, pico de gallo, elote">Mitad verduras: lechuga, nopal, pico de gallo, elote</span></li>
+          <li><i style="background:var(--barro)"></i><span data-en="A quarter protein: pollo, asada, pescado, camarón">Un cuarto proteína: pollo, asada, pescado, camarón</span></li>
+          <li><i style="background:var(--turquesa)"></i><span data-en="A quarter carbs: rice, beans, tortilla">Un cuarto carbohidratos: arroz, frijoles, tortilla</span></li>
         </ul>
       </div>
     </div>
     <div class="cols">
-      <article><h3>Lo que tomas también cuenta</h3><p>Un refresco puede traer más azúcar de la que comes en todo el día. Prueba agua fresca sin azúcar añadida.</p></article>
-      <article><h3>Planea dos días, no siete</h3><p>Organizar la semana entera cansa. Empieza con dos comidas planeadas y el resto se acomoda.</p></article>
-      <article><h3>Los frijoles son tus aliados</h3><p>Fibra y proteína en el ingrediente más humilde de la cocina mexicana.</p></article>
-      <article><h3>No hay que limpiar el plato</h3><p>Si tu hijo dice que ya está lleno, escúchalo. Aprender a parar también es salud.</p></article>
-      <article><h3>Revisa antes de sentir algo</h3><p>Muchas condiciones no dan síntomas al principio. Un chequeo a tiempo vale más que cualquier dieta.</p></article>
+      <article><h3 data-en="What you drink counts too">Lo que tomas también cuenta</h3><p data-en="One soda can have more sugar than you eat all day. Try agua fresca with no added sugar.">Un refresco puede traer más azúcar de la que comes en todo el día. Prueba agua fresca sin azúcar añadida.</p></article>
+      <article><h3 data-en="Plan two days, not seven">Planea dos días, no siete</h3><p data-en="Planning the whole week is exhausting. Start with two planned meals and the rest falls into place.">Organizar la semana entera cansa. Empieza con dos comidas planeadas y el resto se acomoda.</p></article>
+      <article><h3 data-en="Beans are your friends">Los frijoles son tus aliados</h3><p data-en="Fiber and protein in the humblest ingredient of Mexican cooking.">Fibra y proteína en el ingrediente más humilde de la cocina mexicana.</p></article>
+      <article><h3 data-en="No need to clean the plate">No hay que limpiar el plato</h3><p data-en="If your child says they're full, listen. Learning to stop is healthy too.">Si tu hijo dice que ya está lleno, escúchalo. Aprender a parar también es salud.</p></article>
+      <article><h3 data-en="Get checked before you feel something">Revisa antes de sentir algo</h3><p data-en="Many conditions show no symptoms at first. A checkup on time is worth more than any diet.">Muchas condiciones no dan síntomas al principio. Un chequeo a tiempo vale más que cualquier dieta.</p></article>
     </div>
     <div class="regalo">
-      <div><h3>Gratis: menú semanal y lista del súper</h3><p>Cada semana, en tu teléfono, para los días que cocinas en casa.</p></div>
-      <a class="btn" href="#club">Quiero recibirlo</a>
+      <div><h3 data-en="Free: weekly menu and grocery list">Gratis: menú semanal y lista del súper</h3><p data-en="Every week, on your phone, for the days you cook at home.">Cada semana, en tu teléfono, para los días que cocinas en casa.</p></div>
+      <a class="btn" href="#club" data-en="Send it to me">Quiero recibirlo</a>
     </div>
   </div>
 </section>
 
 <section class="club" id="club" aria-labelledby="t-club">
   <div class="wrap">
-    <h2 id="t-club">Únete gratis al Club Abu</h2>
+    <h2 id="t-club" data-en="Join the Club Abu for free">Únete gratis al Club Abu</h2>
     <ul>
-      <li>Un consejo de salud a la semana</li>
-      <li>Menú semanal y lista del súper</li>
-      <li>La oferta de gran apertura</li>
-      <li>Cada visita suma</li>
+      <li data-en="A health tip every week">Un consejo de salud a la semana</li>
+      <li data-en="Weekly menu and grocery list">Menú semanal y lista del súper</li>
+      <li data-en="The grand opening offer">La oferta de gran apertura</li>
+      <li data-en="Every visit counts">Cada visita suma</li>
     </ul>
-    <form onsubmit="event.preventDefault();this.querySelector('output').textContent='¡Listo! Ya eres parte del Club Abu.'">
-      <label for="tel4" class="sr">Tu teléfono</label>
-      <input id="tel4" type="tel" placeholder="Tu número de teléfono" required autocomplete="tel">
-      <button class="btn">Unirme gratis</button>
+    <form id="club-form">
+      <label for="tel4" class="sr" data-en="Your phone">Tu teléfono</label>
+      <input id="tel4" type="tel" placeholder="Tu número de teléfono" data-en-ph="Your phone number" required autocomplete="tel">
+      <button class="btn" data-en="Join for free">Unirme gratis</button>
       <output aria-live="polite"></output>
     </form>
   </div>
@@ -315,46 +329,80 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </main>
 
 <footer>
-  <div class="wrap"><span>ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span><span>Recoge en la cocina o pide a domicilio</span></div>
+  <div class="wrap"><span data-en="ABU · Healthy Mexican Kitchen · Opening January 2027">ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span><span data-en="Pick up at the kitchen or get it delivered">Recoge en la cocina o pide a domicilio</span></div>
 </footer>
 
 <script>
 // ponytail: precio único de referencia del docx ("Abu's Solo" desde $8.99); cambiar a precio por platillo cuando haya precios reales
+// Cada opción es "texto" (igual en los dos idiomas: nombres de platillos) o ["español", "inglés"].
 const menu = {
   platillo:["Tacos","Burrito","Omelet roll","Bowl","Plato","Torta"],
   "proteína":["Asada","Pollo","Pastor","Pescado","Camarón","Barbacoa","Vegetales"],
-  arroz:["Blanco","Integral","Rojo","Sin arroz"],
+  arroz:["Blanco","Integral","Rojo",["Sin arroz","No rice"]],
   frijoles:["Pintos enteros","Pintos refritos","Negros enteros","Negros refritos"],
-  salsa:["Sin picante","Media","Muy picante"]
+  salsa:[["Sin picante","Mild"],["Media","Medium"],["Muy picante","Hot"]],
+  extra:[["Sopa","Soup"],"Agua fresca",["Jugo","Juice"],["Postre","Dessert"]]
 };
-const extras = ["Sopa","Agua fresca","Jugo","Postre"];
+const TXT = {
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",extra:"Extras",cena:"Cena",desde:"Desde $",listo:"¡Listo! Ya eres parte del Club Abu.",titulo:"ABU · Healthy Mexican Kitchen",
+      tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",extra:"Extras",cena:"Dinner",desde:"From $",listo:"Done! You're now part of the Club Abu.",titulo:"ABU · Healthy Mexican Kitchen",
+      tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
+};
 const BASE = 8.99;
-const form = document.getElementById("arma-form"), combo = document.getElementById("combo");
-for (const [g, ops] of Object.entries(menu))
-  form.querySelector(`[data-g="${g}"]`).innerHTML = ops.map((o,i) =>
-    `<label><input type="radio" name="${g}" value="${o}" ${i?"":"checked"}><span>${o}</span></label>`).join("");
-form.querySelector("[data-extra]").innerHTML = extras.map(o =>
-  `<label><input type="checkbox" name="extra" value="${o}"><span>+ ${o}</span></label>`).join("");
+let lang = "es", tip = 0;
+const $ = s => document.querySelector(s);
+const form = $("#arma-form"), combo = $("#combo");
+
+for (const [g, ops] of Object.entries(menu)) {
+  const tipo = g === "extra" ? "checkbox" : "radio";
+  form.querySelector(`[data-g="${g}"]`).innerHTML = ops.map((o, i) => {
+    const [es, en] = [].concat(o);
+    return `<label><input type="${tipo}" name="${g}" value="${es}" ${i || tipo === "checkbox" ? "" : "checked"}><span${en ? ` data-en="${en}"` : ""}>${g === "extra" ? "+ " : ""}${es}</span></label>`;
+  }).join("");
+}
+// En las opciones de extras, el "+ " va dentro del texto en los dos idiomas
+form.querySelectorAll('[data-g="extra"] span[data-en]').forEach(s => s.dataset.en = "+ " + s.dataset.en);
+
+const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.textContent.replace("+ ", ""));
 const pintar = () => {
-  const d = new FormData(form), mas = d.getAll("extra");
-  document.getElementById("resumen").innerHTML = Object.keys(menu).map(g =>
-    `<dt>${g[0].toUpperCase()+g.slice(1)}</dt><dd>${d.get(g)}</dd>`).join("")
-    + (mas.length ? `<dt>Extras</dt><dd>${mas.join(", ")}</dd>` : "")
-    + (combo.checked ? "<dt>Cena</dt><dd>Combo Día Resuelto</dd>" : "");
-  document.getElementById("total").textContent = "Desde $" + BASE;
+  const t = TXT[lang], mas = elegido("extra");
+  $("#resumen").innerHTML = ["platillo","proteína","arroz","frijoles","salsa"].map(g => `<dt>${t[g]}</dt><dd>${elegido(g)[0]}</dd>`).join("")
+    + (mas.length ? `<dt>${t.extra}</dt><dd>${mas.join(", ")}</dd>` : "")
+    + (combo.checked ? `<dt>${t.cena}</dt><dd>Combo Día Resuelto</dd>` : "");
+  $("#total").textContent = t.desde + BASE;
 };
+
+const ponerIdioma = l => {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = TXT[l].titulo;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.dataset.es ??= el.innerHTML;
+    el.innerHTML = l === "en" ? el.dataset.en : el.dataset.es;
+  });
+  for (const [attr, key] of [["alt","enAlt"],["placeholder","enPh"],["aria-label","enAria"]])
+    document.querySelectorAll(`[data-${key.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}]`).forEach(el => {
+      el.dataset["es" + key.slice(2)] ??= el.getAttribute(attr);
+      el.setAttribute(attr, l === "en" ? el.dataset[key] : el.dataset["es" + key.slice(2)]);
+    });
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  $("#tip").textContent = TXT[l].tips[tip];
+  $("#club-form output").textContent = "";
+  pintar();
+  try { localStorage.setItem("abu-lang", l); } catch {}
+};
+
 form.addEventListener("change", pintar);
 combo.addEventListener("change", pintar);
-pintar();
+document.querySelectorAll(".idioma button").forEach(b => b.onclick = () => ponerIdioma(b.dataset.lang));
+$("#otro").onclick = () => $("#tip").textContent = TXT[lang].tips[tip = (tip + 1) % TXT[lang].tips.length];
+$("#club-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("output").textContent = TXT[lang].listo; };
 
-const tips = [
-  "Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.",
-  "La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.",
-  "El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.",
-  "Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."
-];
-let i = 0;
-document.getElementById("otro").onclick = () => document.getElementById("tip").textContent = tips[i = (i + 1) % tips.length];
+let guardado = null;
+try { guardado = localStorage.getItem("abu-lang"); } catch {}
+// Primera visita: inglés si el navegador está en inglés; si no, español. Después, el idioma que eligió.
+ponerIdioma(guardado || ((navigator.language || "").startsWith("en") ? "en" : "es"));
 </script>
 </body>
 </html>
