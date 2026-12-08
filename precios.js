@@ -34,10 +34,10 @@ function precioPlato(platillo, proteina, toppings = [], p = PRECIOS) {
   return p.platillo[platillo] + (p.proteina[proteina] || 0) + toppings.reduce((s, t) => s + (p.topping[t] || 0), 0);
 }
 
-// Total del pedido: platillo + cena con descuento (otro igual) + extras
-function totalPedido({ platillo, proteina, toppings = [], extras = [], cena = false }, p = PRECIOS) {
+// Total del pedido: platillos (por cantidad) + una cena con descuento (otro igual) + extras (un nombre por unidad)
+function totalPedido({ platillo, proteina, toppings = [], extras = [], cena = false, cantidad = 1 }, p = PRECIOS) {
   const plato = precioPlato(platillo, proteina, toppings, p);
-  const total = plato + (cena ? plato * (1 - p.descuentoCena) : 0) + extras.reduce((s, n) => s + (p.extra[n] || 0), 0);
+  const total = plato * cantidad + (cena ? plato * (1 - p.descuentoCena) : 0) + extras.reduce((s, n) => s + (p.extra[n] || 0), 0);
   return Math.round(total * 100) / 100;
 }
 
