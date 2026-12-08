@@ -40,6 +40,44 @@ const NUTRI = {
   "acomp:Fruta": { kcal: 34, prot: 0.7, azucar: 7.0 }, // fruta 113 g
   "acomp:Verduras": { kcal: 73, prot: 3.3, azucar: 3.5 }, // verduras 113 g
   "acomp:Ensalada": { kcal: 15, prot: 0.9, azucar: 1.4 }, // lechuga 60 g + jitomate 25 g
+  // Extras (APROXIMADOS, por porción servida): receta típica con los ingredientes del menú de bebidas
+  // y valores de referencia USDA. Las bebidas van sin azúcar añadida (el azúcar va aparte).
+  // Sopas: tazón de 12 oz (~340 g)
+  "extra:Sopa de pollo": { kcal: 140, prot: 20, azucar: 3 },      // caldo 200 g + pollo 60 g + zanahoria, calabacita y papa 80 g
+  "extra:Albóndigas": { kcal: 260, prot: 16, azucar: 4 },         // caldo 180 g + 4 albóndigas de res y arroz 100 g + verduras 100 g
+  "extra:Barbacoa": { kcal: 230, prot: 31, azucar: 2 },           // carne de res deshebrada 90 g + consomé 230 g
+  "extra:Mariscos": { kcal: 165, prot: 26, azucar: 5 },           // camarón 50 g + pescado 50 g + caldo de jitomate 200 g + verduras 40 g
+  // Postres
+  "extra:Barra de proteína": { kcal: 200, prot: 10, azucar: 8 },  // barra casera de avena y nueces, 50 g
+  "extra:Flan": { kcal: 150, prot: 4.5, azucar: 22 },             // rebanada de 100 g con caramelo
+  "extra:Arroz con leche": { kcal: 180, prot: 5, azucar: 20 },    // 150 g
+  // Bebidas calientes: 12 oz, sin azúcar añadida (como dice el docx)
+  "extra:Café de olla": { kcal: 5, prot: 0.3, azucar: 0 },        // café con canela, sin piloncillo
+  "extra:Café regular": { kcal: 2, prot: 0.3, azucar: 0 },
+  "extra:Café descafeinado": { kcal: 2, prot: 0.3, azucar: 0 },
+  "extra:Chocolate caliente": { kcal: 175, prot: 11, azucar: 15 }, // leche 2 % 300 ml + cacao sin azúcar 10 g (el azúcar es de la leche)
+  // Aguas frescas: 16 oz, bajas en azúcar
+  "extra:Jamaica Vital": { kcal: 5, prot: 0, azucar: 0.5 },       // infusión de jamaica + limón
+  "extra:Pepino Fresh": { kcal: 15, prot: 0.5, azucar: 1.5 },     // pepino 80 g + limón + hierbabuena
+  "extra:Chía Vida": { kcal: 52, prot: 1.7, azucar: 0.3 },        // chía 10 g + limón + hierbabuena
+  "extra:Tamarindo Fresh": { kcal: 75, prot: 0.8, azucar: 17 },   // pulpa de tamarindo 30 g (azúcar natural de la fruta)
+  // Jugos de bienestar: 16 oz
+  "extra:Green Balance": { kcal: 45, prot: 2.2, azucar: 4 },      // pepino 150 g + espinaca 30 g + apio 60 g + limón + jengibre
+  "extra:Oat & Berry Heart": { kcal: 190, prot: 9.5, azucar: 8 }, // avena 20 g + arándanos 75 g + leche de soya sin azúcar 200 ml + canela
+  "extra:Ruby Heart": { kcal: 90, prot: 2.4, azucar: 14 },        // betabel 100 g + granada 50 g + limón + hierbabuena
+  "extra:Calm & Bloom": { kcal: 5, prot: 0, azucar: 0.5 },        // infusión de manzanilla y lavanda + limón + hierbabuena
+  // Smoothies: 16 oz (recetas por confirmar)
+  "extra:Verde Detox": { kcal: 80, prot: 1.7, azucar: 12 },       // espinaca 30 g + pepino 100 g + manzana verde 100 g + limón
+  "extra:Berry Vital": { kcal: 165, prot: 6.5, azucar: 19 },      // fresas 100 g + arándanos 75 g + yogurt natural sin azúcar 150 g
+  "extra:Tropical Mango": { kcal: 205, prot: 6.6, azucar: 31 },   // mango 120 g + piña 80 g + yogurt natural sin azúcar 150 g
+  "extra:Con Proteína": { kcal: 450, prot: 37.5, azucar: 26 },    // plátano 100 g + avena 30 g + leche 250 ml + proteína en polvo 30 g
+  // Tamales (todavía no a la venta): 1 tamal de ~130 g, masa con menos manteca
+  "extra:Tamal de pollo": { kcal: 260, prot: 11, azucar: 2 },               // pollo en salsa verde
+  "extra:Tamal de res": { kcal: 290, prot: 12, azucar: 2 },                 // res en salsa roja
+  "extra:Tamal de queso con jalapeños": { kcal: 280, prot: 9, azucar: 2 },
+  "extra:Tamal de desayuno": { kcal: 300, prot: 11, azucar: 1.5 },          // huevo, chorizo o jamón
+  "extra:Tamal dulce": { kcal: 260, prot: 3, azucar: 15 },
+  "extra:Tamal de verduras": { kcal: 220, prot: 5, azucar: 3 },
   // Elegir "sin" no suma nada: estos ceros son reales, no estimados.
   "arroz:Sin arroz": { kcal: 0, prot: 0, azucar: 0 },
   "frijoles:Sin frijoles": { kcal: 0, prot: 0, azucar: 0 },

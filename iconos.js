@@ -16,6 +16,7 @@ const ICONOS = (() => {
   const sopa = (caldo, extra) => svg(tazon(`<ellipse cx="24" cy="24" rx="17" ry="4" fill="${caldo}"/>`) + extra);
   const vaso = (c, extra = "") => svg(`<path d="M12 9h20l-3 31H15z" fill="#fff"/><path d="M13.3 17h17.4l-2.2 22h-13z" fill="${c}"/>${extra}`);
   const licuado = (c, extra = "") => svg(`<path d="M12 12h20l-3 28H15z" fill="#fff"/><path d="M12.4 16h19.2l-2.4 23H14.8z" fill="${c}"/><path d="M12.6 16c3-3 6 0 9-2s7 1 10-1" stroke="#26261F"/><path d="M25 15l4-11h4" stroke="#BE5939" stroke-width="3"/>${extra}`);
+  const tamal = (relleno, extra = "") => svg(`<path d="M10 36c0-11 6-22 14-26 8 4 14 15 14 26-4 4-24 4-28 0z" fill="#E9D8A6"/><path d="M15 33c0-8 4-15 9-17 5 2 9 9 9 17-3 2-15 2-18 0z" fill="#FBF0C4"/><ellipse cx="24" cy="26" rx="5" ry="6" fill="${relleno}"/>${extra}<path d="M13 30l-4 4M35 30l4 4" stroke="#C9A46A"/>`);
   const taza = (c, extra = "", vapor = true) => svg(`<path d="M9 18h24v13a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z" fill="#fff"/><path d="M33 22h3a5 5 0 0 1 0 10h-3"/><ellipse cx="21" cy="19" rx="11" ry="2.5" fill="${c}"/>${extra}`
     + (vapor ? `<path d="M16 13c-2-2 2-4 0-7M22 13c-2-2 2-4 0-7M28 13c-2-2 2-4 0-7" stroke="#8a8a80"/>` : ""));
 
@@ -66,6 +67,13 @@ const ICONOS = (() => {
     "arroz:Sin arroz": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
     "frijoles:Sin frijoles": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
     // Extras (se agregan desde "Más del menú" y "Bebidas saludables"); clave = "extra:Nombre"
+    // Tamales: hoja de maíz abierta con la masa y el relleno de cada uno
+    "extra:Tamal de pollo": tamal("#9DBA5A", `<path d="M21 24c2-1 4 1 6-1" stroke="#F6E7C1" stroke-width="1.5"/>`),
+    "extra:Tamal de res": tamal("#B23A26", `<path d="M21 24c2-1 4 1 6-1" stroke="#6B1E12" stroke-width="1.5"/>`),
+    "extra:Tamal de queso con jalapeños": tamal("#FFF8E1", `<path d="M27 21c3 0 4 3 2 5" stroke="#4E8A2E" stroke-width="3"/>`),
+    "extra:Tamal de desayuno": tamal("#FFFFFF", `<circle cx="24" cy="25" r="2.6" fill="#F5C842" stroke="none"/><circle cx="20" cy="29" r="1.5" fill="#B23A26" stroke="none"/>`),
+    "extra:Tamal dulce": tamal("#F29BB2", `${puntos("#E04B3F", [[22, 24], [26, 27]])}`),
+    "extra:Tamal de verduras": tamal("#F08A2E", `${puntos("#5E8C3A", [[22, 23], [26, 28], [23, 29]])}`),
     // Sopas
     "extra:Sopa de pollo": sopa("#E8B64B", `<path d="M14 24c3-2 5 1 8-1M24 23c3-2 5 1 8-1" stroke="#F6E7C1" stroke-width="2.5"/><circle cx="31" cy="22" r="2.5" fill="#F08A2E"/><circle cx="17" cy="21" r="2" fill="#7FA650"/><path d="M18 15c-2-2 2-4 0-7M26 15c-2-2 2-4 0-7" stroke="#8a8a80"/>`),
     "extra:Albóndigas": sopa("#E07A4F", `<circle cx="17" cy="21" r="4.5" fill="#8B4A2B"/><circle cx="26" cy="20" r="4.5" fill="#8B4A2B"/><circle cx="33" cy="23" r="3.5" fill="#8B4A2B"/><path d="M22 14l3-4 3 4" stroke="#5E8C3A" stroke-width="2.5"/>`),
