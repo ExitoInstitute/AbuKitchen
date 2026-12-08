@@ -7,6 +7,7 @@ Tres propuestas de página web para **ABU, Healthy Mexican Kitchen**. Abre `inde
 | [1. La mesa de Abu](propuesta-1-la-mesa/) | Cálida, la foto de la comida es la protagonista |
 | [2. Arma tu plato](propuesta-2-arma-tu-plato/) | Fast casual: armador de platillo + "llévate la cena" |
 | [3. Más Vida](propuesta-3-mas-vida/) | Educativa: consejos de salud, historia y comunidad |
+| [4. La mezcla (recomendada)](propuesta-4-mezcla/) | Armador de la 2 + foto y abuela de la 1 + consejos de la 3 + paquetes, precio e info nutricional |
 
 Son HTML estático sin dependencias: se pueden publicar tal cual con GitHub Pages.
 

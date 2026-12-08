@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABU · Propuesta 4: La mezcla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#2F3D25; --verde-2:#3E5131; --barro:#C0593A; --naranja:#EE8420;
+  --turquesa:#8DB9B1; --lima:#B5D26A; --maiz:#E8B64B; --hoja:#F5F7F0; --tinta:#1F2619;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--tinta);background:var(--hoja)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;color:var(--verde)}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{padding:80px 0}
+.lead{max-width:56ch;margin:12px 0 36px}
+.btn{display:inline-block;padding:.85em 1.5em;border-radius:14px;background:var(--naranja);color:var(--tinta);font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#ff9a3d}
+.nota{font-size:.85rem;color:#6a705f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* cabecera */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+header img{width:60px}
+header nav{display:flex;gap:22px;font-weight:600}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--barro)}
+
+/* hero: foto (propuesta 1) + promesa clara */
+.hero{position:relative;overflow:hidden;padding:30px 0 90px}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:60%;height:140px;background:var(--turquesa);transform:rotate(-10deg);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero p{font-size:1.2rem;max-width:34ch;margin:18px 0 26px}
+.hero .foto{border-radius:12px;transform:rotate(2deg);box-shadow:0 30px 60px -30px rgba(47,61,37,.6)}
+.datos{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-weight:600;color:var(--verde)}
+
+/* armador (propuesta 2) */
+.armador{background:var(--verde);color:#fff}
+.armador h2{color:var(--lima)}
+.armador .grid{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:800;margin-bottom:10px;color:var(--lima)}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative}
+.ops input{position:absolute;opacity:0;inset:0}
+.ops span{display:block;padding:.5em 1em;border-radius:12px;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-weight:600}
+.ops input:checked+span{background:var(--naranja);border-color:var(--naranja);color:var(--tinta)}
+.ops input:focus-visible+span{outline:3px solid var(--lima);outline-offset:2px}
+.ticket{position:sticky;top:20px;background:#fff;color:var(--tinta);border-radius:20px;padding:26px}
+.ticket h3{font-size:1.5rem;margin-bottom:12px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:16px}
+.ticket dt{color:#6a705f}
+.ticket dd{margin:0;font-weight:600}
+.nutri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border:2px solid var(--hoja);border-radius:12px;margin-bottom:16px}
+.nutri div{padding:10px 4px}
+.nutri div+div{border-left:2px solid var(--hoja)}
+.nutri b{display:block;font-size:1.3rem}
+.cena{display:flex;gap:10px;align-items:flex-start;background:var(--hoja);border-radius:12px;padding:14px;margin-bottom:16px;cursor:pointer}
+.cena input{margin-top:5px;accent-color:var(--barro);width:18px;height:18px}
+.precio{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.ticket .btn{width:100%;text-align:center}
+
+/* paquetes */
+.paquetes .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.paquete{background:#fff;border-radius:22px;padding:28px;border-top:6px solid var(--barro)}
+.paquete:nth-child(2){border-top-color:var(--naranja)}
+.paquete:nth-child(3){border-top-color:var(--turquesa)}
+.paquete h3{font-size:1.5rem;margin-bottom:6px}
+.paquete .desde{font-weight:800;font-size:1.3rem;margin:12px 0}
+
+/* abuela real (propuesta 1, pedido en la simulación) */
+.abu{background:#fff}
+.abu .wrap{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.retrato{aspect-ratio:4/5;border-radius:18px;border:3px dashed var(--barro);display:grid;place-items:center;text-align:center;padding:24px;color:var(--barro);font-weight:600;background:#fdf6f2}
+.abu p{max-width:58ch;margin-top:14px}
+
+/* consejos cortos (propuesta 3) */
+.consejos .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.consejos article{border-left:3px solid var(--lima);padding-left:18px}
+.consejos h3{font-size:1.3rem;margin-bottom:6px}
+
+/* bebidas */
+.bebidas{background:var(--verde-2);color:#fff}
+.bebidas h2{color:#fff}
+.bebidas .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px}
+.bebidas b{display:block;font:1.25rem "Young Serif",serif;color:var(--lima)}
+
+/* club */
+.club{text-align:center}
+.club p{max-width:52ch;margin:12px auto 24px}
+.club form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.club input{padding:.85em 1em;border-radius:14px;border:2px solid #cfd6c0;font:inherit;min-width:240px}
+.club output{flex-basis:100%;color:var(--barro);font-weight:600}
+footer{background:var(--verde);color:#fff;padding:30px 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .hero .wrap,.armador .grid,.abu .wrap{grid-template-columns:1fr}
+  .ticket{position:static}
+  .paquetes .cols,.consejos .cols{grid-template-columns:1fr}
+  .bebidas .cols{grid-template-columns:1fr 1fr}
+  .retrato{max-width:300px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
+    <nav aria-label="Principal"><a href="#arma">Arma tu plato</a><a href="#paquetes">Paquetes</a><a href="#abu">Conoce a Abu</a><a href="#consejos">Consejos</a></nav>
+    <a class="btn" href="#arma">Pedir ahora</a>
+  </header>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div>
+      <h1 id="t-hero">El sabor de la abuela, para llevar.</h1>
+      <p>Comida mexicana de todos los días, cocinada de forma saludable. Tú armas tu plato, nosotros te decimos qué lleva.</p>
+      <a class="btn" href="#arma">Arma tu plato</a>
+      <div class="datos"><span>Abierto de 6 am a 3 pm</span><span>Hecho al momento</span><span>Llévate la cena lista</span></div>
+    </div>
+    <img class="foto" src="../assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada">
+  </div>
+</section>
+
+<section class="armador" id="arma" aria-labelledby="t-arma">
+  <div class="wrap">
+    <h2 id="t-arma">Arma tu plato</h2>
+    <p class="lead">Escoge en cinco pasos. En "Tu pedido" ves el precio y qué lleva.</p>
+    <div class="grid">
+      <form id="arma-form" aria-label="Opciones del platillo">
+        <fieldset><legend>1. Platillo</legend><div class="ops" data-g="platillo"></div></fieldset>
+        <fieldset><legend>2. Proteína</legend><div class="ops" data-g="proteína"></div></fieldset>
+        <fieldset><legend>3. Arroz</legend><div class="ops" data-g="arroz"></div></fieldset>
+        <fieldset><legend>4. Frijoles</legend><div class="ops" data-g="frijoles"></div></fieldset>
+        <fieldset><legend>5. Salsa</legend><div class="ops" data-g="salsa"></div></fieldset>
+      </form>
+      <aside class="ticket" aria-live="polite">
+        <h3>Tu pedido</h3>
+        <dl id="resumen"></dl>
+        <div class="nutri" aria-label="Información nutricional">
+          <div><b>—</b>calorías</div><div><b>—</b>proteína</div><div><b>—</b>azúcar</div>
+        </div>
+        <label class="cena"><input type="checkbox" id="cena"><span><b>Llévate la cena lista</b><br>Agrega otro platillo para la noche con descuento.</span></label>
+        <div class="precio"><span>Total</span><span id="total"></span></div>
+        <a class="btn" href="#arma">Pedir ahora</a>
+        <p class="nota">Precios de referencia y datos nutricionales por confirmar con las recetas finales. Pedidos en línea al abrir en enero.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="paquetes" id="paquetes" aria-labelledby="t-paq">
+  <div class="wrap">
+    <h2 id="t-paq">Paquetes para la familia y la oficina</h2>
+    <p class="lead">Mientras más platillos te llevas, más ahorras. Y los miembros del Club Abu acumulan visitas.</p>
+    <div class="cols">
+      <div class="paquete"><h3>Cena familiar</h3><p>Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#club">Avísame</a></div>
+      <div class="paquete"><h3>Desayuno + cena</h3><p>Llévate tu desayuno en la mañana y tu cena ya hecha, con descuento por los dos.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#arma">Armar el mío</a></div>
+      <div class="paquete"><h3>Lonche de oficina</h3><p>Desde 10 personas. Cada quien escoge su plato y llega etiquetado con su nombre.</p><p class="desde">Precio por confirmar</p><a class="btn" href="#club">Cotizar</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="abu" id="abu" aria-labelledby="t-abu">
+  <div class="wrap">
+    <div class="retrato">Aquí va la foto real de Abu cocinando, con su nombre</div>
+    <div>
+      <h2 id="t-abu">Conoce a Abu, la que cocina</h2>
+      <p>ABU nació en una familia como la tuya, con trabajo, escuela y nunca el tiempo para cocinar sano. La abuela de la casa aprendió a hacer nuestras recetas de siempre con mejores ingredientes y menos azúcar.</p>
+      <p>Hoy cocina para ti con el mismo amor con que cocina para sus nietos. Comida completa, no comida de dieta.</p>
+      <p><b>More Life. Más Vida.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="consejos" id="consejos" aria-labelledby="t-cons">
+  <div class="wrap">
+    <h2 id="t-cons">Consejos de Abu</h2>
+    <p class="lead">Tres cosas simples para comer mejor esta semana. Cada semana compartimos más en el Club Abu.</p>
+    <div class="cols">
+      <article><h3>La regla del plato</h3><p>Mitad verduras, un cuarto proteína y un cuarto arroz, frijol o tortilla.</p></article>
+      <article><h3>Lo que tomas cuenta</h3><p>Cambia el refresco por agua fresca sin azúcar añadida.</p></article>
+      <article><h3>Come despacio</h3><p>Masticar bien cada bocado te ayuda a sentirte satisfecho con menos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bebidas" aria-labelledby="t-beb">
+  <div class="wrap">
+    <h2 id="t-beb">Bebidas sin azúcar añadida</h2>
+    <div class="cols">
+      <div><b>Green Balance</b>Jugo verde de vegetales</div>
+      <div><b>Ruby Heart</b>Betabel y frutas rojas</div>
+      <div><b>Oat &amp; Berry Heart</b>Avena y moras, con fibra</div>
+      <div><b>Calm &amp; Bloom</b>Sin cafeína, para relajarte</div>
+    </div>
+    <p style="margin-top:24px">Aguas frescas bajas en azúcar: si la quieres más dulce, el azúcar va aparte. También café de olla, café y chocolate caliente.</p>
+  </div>
+</section>
+
+<section class="club" id="club" aria-labelledby="t-club">
+  <div class="wrap">
+    <h2 id="t-club">Únete al Club Abu</h2>
+    <p>Acumula visitas, recibe promociones por pedir directo, un consejo a la semana y el menú de temporada.</p>
+    <form onsubmit="event.preventDefault();this.querySelector('output').textContent='¡Listo! Ya eres parte del Club Abu.'">
+      <label for="tel4" class="sr">Tu teléfono</label>
+      <input id="tel4" type="tel" placeholder="Tu número de teléfono" required autocomplete="tel">
+      <button class="btn">Unirme</button>
+      <output aria-live="polite"></output>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span><span>Recoge en la cocina o pide a domicilio</span></div>
+</footer>
+
+<script>
+// ponytail: precio único de referencia del docx ("Abu's Solo" desde $8.99); cambiar a precio por platillo cuando haya precios reales
+const menu = {
+  platillo:["Tacos","Burrito","Omelet roll","Bowl","Plato","Torta"],
+  "proteína":["Asada","Pollo","Pastor","Pescado","Camarón","Barbacoa","Vegetales"],
+  arroz:["Blanco","Integral","Rojo","Sin arroz"],
+  frijoles:["Pintos enteros","Pintos refritos","Negros enteros","Negros refritos"],
+  salsa:["Sin picante","Media","Muy picante"]
+};
+const BASE = 8.99;
+const form = document.getElementById("arma-form"), cena = document.getElementById("cena");
+for (const [g, ops] of Object.entries(menu))
+  form.querySelector(`[data-g="${g}"]`).innerHTML = ops.map((o,i) =>
+    `<label><input type="radio" name="${g}" value="${o}" ${i?"":"checked"}><span>${o}</span></label>`).join("");
+const pintar = () => {
+  const d = new FormData(form);
+  document.getElementById("resumen").innerHTML = Object.keys(menu).map(g =>
+    `<dt>${g[0].toUpperCase()+g.slice(1)}</dt><dd>${d.get(g)}</dd>`).join("")
+    + (cena.checked ? "<dt>Cena</dt><dd>Incluida, con descuento</dd>" : "");
+  document.getElementById("total").textContent = "Desde $" + BASE + (cena.checked ? " + cena con descuento" : "");
+};
+form.addEventListener("change", pintar);
+cena.addEventListener("change", pintar);
+pintar();
+</script>
+</body>
+</html>
