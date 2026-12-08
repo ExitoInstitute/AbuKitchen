@@ -8,8 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#2F3D25; --verde-2:#3E5131; --barro:#C0593A; --naranja:#EE8420;
-  --turquesa:#8DB9B1; --lima:#B5D26A; --maiz:#E8B64B; --hoja:#F5F7F0; --tinta:#1F2619;
+  /* colores tomados del logo: verde de las letras, terracota de la abuela, naranja del corazón */
+  --verde:#3B4930; --barro:#BE5939; --naranja:#EE7E1B;
+  --turquesa:#8DB9B1; --hoja:#F7F7F4; --tinta:#1F2619;
 }
 *{box-sizing:border-box;margin:0}
 body{font:400 1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--tinta);background:var(--hoja)}
@@ -22,7 +23,7 @@ h2{font-size:clamp(2rem,4.2vw,3.1rem)}
 section{padding:80px 0}
 .lead{max-width:56ch;margin:12px 0 36px}
 .btn{display:inline-block;padding:.85em 1.5em;border-radius:14px;background:var(--naranja);color:var(--tinta);font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:#ff9a3d}
+.btn:hover{background:#D96F12}
 .nota{font-size:.85rem;color:#6a705f}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -44,16 +45,16 @@ header nav a:hover{color:var(--barro)}
 
 /* armador (propuesta 2) */
 .armador{background:var(--verde);color:#fff}
-.armador h2{color:var(--lima)}
+.armador h2{color:#fff}
 .armador .grid{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
 fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:800;margin-bottom:10px;color:var(--lima)}
+legend{font-weight:800;margin-bottom:10px;color:var(--turquesa)}
 .ops{display:flex;flex-wrap:wrap;gap:8px}
 .ops label{position:relative}
 .ops input{position:absolute;opacity:0;inset:0}
 .ops span{display:block;padding:.5em 1em;border-radius:12px;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-weight:600}
 .ops input:checked+span{background:var(--naranja);border-color:var(--naranja);color:var(--tinta)}
-.ops input:focus-visible+span{outline:3px solid var(--lima);outline-offset:2px}
+.ops input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .ticket{position:sticky;top:20px;background:#fff;color:var(--tinta);border-radius:20px;padding:26px}
 .ticket h3{font-size:1.5rem;margin-bottom:12px}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:16px}
@@ -71,7 +72,7 @@ legend{font-weight:800;margin-bottom:10px;color:var(--lima)}
 /* paquetes */
 .paquetes .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .paquete{background:#fff;border-radius:22px;padding:28px;border-top:6px solid var(--barro)}
-.paquete:nth-child(2){border-top-color:var(--naranja)}
+.paquete:nth-child(2){border-top-color:var(--verde)}
 .paquete:nth-child(3){border-top-color:var(--turquesa)}
 .paquete h3{font-size:1.5rem;margin-bottom:6px}
 .paquete .desde{font-weight:800;font-size:1.3rem;margin:12px 0}
@@ -84,14 +85,13 @@ legend{font-weight:800;margin-bottom:10px;color:var(--lima)}
 
 /* consejos cortos (propuesta 3) */
 .consejos .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.consejos article{border-left:3px solid var(--lima);padding-left:18px}
+.consejos article{border-left:3px solid var(--turquesa);padding-left:18px}
 .consejos h3{font-size:1.3rem;margin-bottom:6px}
 
 /* bebidas */
-.bebidas{background:var(--verde-2);color:#fff}
-.bebidas h2{color:#fff}
+.bebidas{background:#fff}
 .bebidas .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px}
-.bebidas b{display:block;font:1.25rem "Young Serif",serif;color:var(--lima)}
+.bebidas b{display:block;font:1.25rem "Young Serif",serif;color:var(--barro)}
 
 /* club */
 .club{text-align:center}
