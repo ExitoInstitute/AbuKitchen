@@ -27,25 +27,25 @@ section{padding:80px 0}
 .nota{font-size:.85rem;color:#6a705f}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* franja de apertura */
 html{scroll-padding-top:90px}
-/* franja de arriba: fija al bajar, con la cuenta regresiva */
-.apertura{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;background:var(--verde);color:#fff;text-align:center;padding:8px 16px;font-weight:600;box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
-.apertura .cuenta-tit{color:#fff;margin:0 !important}
-.cuenta-cajas.mini{gap:8px}
-.mini .flip{--alto:40px;--c:#FAF5E9;gap:2px}
-.mini .flip:nth-child(even){--c:var(--barro)}
-.mini .flip:nth-child(odd) .hoja b{color:var(--verde)}
-.mini .hoja{width:38px;margin-top:6px;perspective:160px}
-.mini .hoja b{font-size:1.4rem}
+/* encabezado fijo con la cuenta regresiva */
+.cabecera{position:sticky;top:0;z-index:45;background:var(--hoja);box-shadow:0 6px 18px -14px rgba(0,0,0,.45)}
+.cuenta-cab{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cuenta-txt{font-size:.72rem;font-weight:800;color:var(--verde);white-space:nowrap}
+.cuenta-cab .cuenta-tit{font-size:.9rem !important;color:var(--verde)}
+.cuenta-cajas.mini{gap:6px}
+.mini .flip{--alto:34px;gap:1px}
+.mini .hoja{width:32px;margin-top:6px;perspective:160px}
+.mini .hoja b{font-size:1.2rem}
 .mini .arriba,.mini .giro-arriba{border-radius:6px 6px 0 0}
 .mini .abajo,.mini .giro-abajo{border-radius:0 0 6px 6px}
-.mini .hoja::before,.mini .hoja::after{top:-6px;width:5px;height:10px;border-width:2px;border-radius:4px;border-color:#c9cdd1}
-.mini .hoja::before{left:7px}
-.mini .hoja::after{right:7px}
-.mini .flip small{font-size:.62rem;color:#e7ecdf;font-weight:600}
-@media (max-width:520px){ .apertura{gap:4px 12px;padding:6px 10px;font-size:.82rem} .apertura>a{display:none} }
-.apertura a{color:#fff}
+.mini .hoja::before,.mini .hoja::after{top:-6px;width:5px;height:10px;border-width:2px;border-radius:4px}
+.mini .hoja::before{left:6px}
+.mini .hoja::after{right:6px}
+.mini .flip small{font-size:.58rem;color:#55554b;font-weight:600}
+header nav a,.der .btn{white-space:nowrap}
+@media (max-width:1200px){ header nav{gap:14px;font-size:.92rem} .der .btn{display:none} }
+@media (max-width:520px){ .cuenta-txt{font-size:.62rem} .mini .hoja{width:28px} .mini .flip{--alto:30px} .mini .hoja b{font-size:1.05rem} header img{width:48px} }
 
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
 header img{width:60px}
@@ -374,20 +374,20 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <body>
 <!-- Bilingüe: cada texto en español lleva su versión en inglés en data-en (o data-en-alt / data-en-ph / data-en-aria).
      Los nombres de los platillos no llevan data-en: se quedan igual en los dos idiomas. -->
-<div class="apertura" id="cuenta">
-  <span data-en="We open January 1 at 6 a.m. (California time)">Abrimos el 1 de enero a las 6 a.m. (hora de California)</span>
-  <div class="cuenta-cajas mini">
-    <div class="flip" data-u="d"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="days">días</small></div>
-    <div class="flip" data-u="h"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="hours">horas</small></div>
-    <div class="flip" data-u="m"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="minutes">minutos</small></div>
-    <div class="flip" data-u="s"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="seconds">segundos</small></div>
-  </div>
-  <a href="#club" data-en="Join the ABU Founding Family">Únete a la Familia Fundadora ABU</a>
-</div>
+<div class="cabecera">
 <div class="wrap">
   <header>
     <img src="assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
     <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#bebidas" data-en="Drinks">Bebidas</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
+    <div class="cuenta-cab" id="cuenta" aria-label="Cuenta regresiva para la apertura" data-en-aria="Countdown to opening">
+      <span class="cuenta-txt" data-en="We open Jan 1 · 6 a.m. (CA)">Abrimos el 1 de enero · 6 a.m. (CA)</span>
+      <div class="cuenta-cajas mini">
+        <div class="flip" data-u="d"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="days">días</small></div>
+        <div class="flip" data-u="h"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="hours">horas</small></div>
+        <div class="flip" data-u="m"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="minutes">minutos</small></div>
+        <div class="flip" data-u="s"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="seconds">segundos</small></div>
+      </div>
+    </div>
     <div class="der">
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button>
@@ -396,6 +396,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
     </div>
   </header>
+</div>
 </div>
 
 <main>
