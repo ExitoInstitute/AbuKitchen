@@ -130,6 +130,23 @@ legend{font-weight:800;margin-bottom:10px}
 .mas b{display:block;color:var(--barro);font-weight:800}
 .mas .pronto{margin-top:30px;font-weight:600}
 
+/* bebidas saludables (menú de bebidas oficial) */
+.bebidas{background:var(--hoja)}
+.bebidas .grupo{margin-top:44px}
+.bebidas .grupo>h3{font-size:1.7rem}
+.bebidas .grupo>p{color:#55554b;margin-top:4px}
+.bebidas .items{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
+.bebida{border-top:4px solid var(--turquesa);padding-top:14px}
+.grupo.jugos .bebida{border-top-color:var(--verde)}
+.grupo.smoothies .bebida{border-top-color:var(--barro)}
+.bebida h4{font:1.3rem "Young Serif",Georgia,serif;color:var(--barro);margin-bottom:6px}
+.bebida .ing{font-size:.95rem}
+.bebida ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:4px;font-size:.92rem}
+.bebida li::before{content:"✓ ";color:var(--verde);font-weight:800}
+.avisos{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.88rem;color:#55554b}
+.mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem Figtree,sans-serif;vertical-align:middle}
+.mas .cols{grid-template-columns:repeat(4,1fr)}
+
 /* club */
 .club{text-align:center}
 .club ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 26px;font-weight:600}
@@ -144,6 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hero .wrap,.armador .grid,.abu .wrap,.aprende .top{grid-template-columns:1fr}
   .ticket{position:static}
   .plan ol,.paquetes .cols,.aprende .cols,.mas .cols,.plato-sec{grid-template-columns:1fr}
+  .bebidas .items{grid-template-columns:1fr 1fr}
   .plato{max-width:300px}
   .retrato{max-width:300px}
   .secundario{display:block;margin:14px 0 0}
@@ -159,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <div class="wrap">
   <header>
     <img src="assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
-    <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
+    <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#bebidas" data-en="Drinks">Bebidas</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
     <div class="der">
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button>
@@ -198,14 +216,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="armador" id="arma" aria-labelledby="t-arma">
   <div class="wrap">
     <h2 id="t-arma" data-en="Build your plate">Arma tu plato</h2>
-    <p class="lead" data-en="Choose in five steps. &quot;Your order&quot; shows what's in it and what it costs. &lt;a href=&quot;#plato&quot;&gt;How do we build your plate?&lt;/a&gt;">Escoge en cinco pasos. En "Tu pedido" ves qué lleva y cuánto cuesta. <a href="#plato">¿Cómo armamos tu plato?</a></p>
+    <p class="lead" data-en="Choose in seven steps. &quot;Your order&quot; shows what's in it and what it costs. &lt;a href=&quot;#plato&quot;&gt;How do we build your plate?&lt;/a&gt;">Escoge en siete pasos. En "Tu pedido" ves qué lleva y cuánto cuesta. <a href="#plato">¿Cómo armamos tu plato?</a></p>
     <div class="grid">
       <form id="arma-form" aria-label="Opciones del platillo" data-en-aria="Dish options">
         <fieldset><legend data-en="1. Dish">1. Platillo</legend><div class="ops" data-g="platillo"></div></fieldset>
-        <fieldset><legend data-en="2. Protein">2. Proteína</legend><div class="ops" data-g="proteína"></div></fieldset>
+        <fieldset><legend data-en="2. Protein or filling">2. Proteína o relleno</legend><div class="ops" data-g="proteína"></div></fieldset>
         <fieldset><legend data-en="3. Rice">3. Arroz</legend><div class="ops" data-g="arroz"></div></fieldset>
         <fieldset><legend data-en="4. Beans">4. Frijoles</legend><div class="ops" data-g="frijoles"></div></fieldset>
         <fieldset><legend data-en="5. Salsa">5. Salsa</legend><div class="ops" data-g="salsa"></div></fieldset>
+        <fieldset><legend data-en="6. Toppings (pick as many as you like)">6. Ingredientes adicionales (escoge los que quieras)</legend><div class="ops" data-g="topping"></div></fieldset>
+        <fieldset><legend data-en="7. Side">7. Acompañamiento</legend><div class="ops" data-g="acomp"></div></fieldset>
         <fieldset><legend data-en="Anything else?">¿Algo más?</legend><div class="ops" data-g="extra"></div></fieldset>
       </form>
       <aside class="ticket" aria-live="polite">
@@ -227,18 +247,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <h2 id="t-mas" data-en="More on the menu">Más del menú</h2>
     <div class="cols">
-      <div><h3 data-en="Homemade soups">Sopas caseras</h3><ul><li>Caldo de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
-      <div><h3 data-en="Desserts">Postres</h3><ul><li>Flan</li><li>Arroz con leche</li><li>Barras de proteína</li></ul></div>
-      <div><h3 data-en="Drinks">Bebidas</h3><ul>
-        <li><b>Green Balance</b><span data-en="Vegetable-based">A base de vegetales</span></li>
-        <li><b>Ruby Heart</b><span data-en="With naturally occurring nitrates and plant nutrients">Con nitratos naturales y nutrientes de plantas</span></li>
-        <li><b>Oat &amp; Berry Heart</b><span data-en="Soluble fiber from oats and nutrients from berries">Fibra soluble de la avena y nutrientes de las moras</span></li>
-        <li><b>Calm &amp; Bloom</b><span data-en="A caffeine-free moment of calm">Un momento de calma, sin cafeína</span></li>
-        <li><b>Aguas frescas</b><span data-en="Low in sugar; want it sweeter? Sugar comes on the side">Bajas en azúcar; si la quieres más dulce, el azúcar va aparte</span></li>
-        <li><b data-en="Hot drinks">Calientes</b><span data-en="Café de olla, café regular, café descafeinado and chocolate caliente">Café de olla, café regular o descafeinado y chocolate caliente</span></li>
-      </ul></div>
+      <div><h3><span data-en="Healthy tamales">Tamales saludables</span><span class="pronto-tag" data-en="Coming soon">Muy pronto</span></h3><ul><li>Pollo</li><li>Res</li><li>Queso con jalapeños</li><li><span data-en="De desayuno (egg, chorizo or ham)">De desayuno (huevo, chorizo o jamón)</span></li><li>Dulce</li><li>Verduras</li></ul><p class="nota"><a href="#club" data-en="Let me know when they're here">Avísame cuando lleguen</a></p></div>
+      <div><h3 data-en="Soups">Sopas</h3><ul><li>Sopa de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
+      <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li>Barra de proteína</li><li>Flan</li><li>Arroz con leche</li></ul></div>
+      <div><h3 data-en="Hot drinks">Bebidas calientes</h3><ul><li>Café de olla</li><li>Café regular</li><li>Café descafeinado</li><li>Chocolate caliente</li></ul></div>
     </div>
-    <p class="pronto" data-en="Tamales: coming soon. &lt;a href=&quot;#club&quot;&gt;Let me know when they're here&lt;/a&gt;">Tamales: muy pronto. <a href="#club">Avísame cuando lleguen</a></p>
+  </div>
+</section>
+
+<section class="bebidas" id="bebidas" aria-labelledby="t-beb">
+  <div class="wrap">
+    <h2 id="t-beb" data-en="Healthy drinks">Bebidas saludables</h2>
+    <div class="grupo aguas"><h3>Aguas frescas</h3><p data-en="Low in sugar. Sugar on the side, to taste.">Bajas en azúcar. Azúcar aparte, al gusto.</p><div class="items" data-bebidas="aguas"></div></div>
+    <div class="grupo jugos"><h3 data-en="Wellness juices">Jugos de bienestar</h3><p data-en="Functional juices.">Jugos funcionales.</p><div class="items" data-bebidas="jugos"></div></div>
+    <div class="grupo smoothies"><h3 data-en="Healthy smoothies">Smoothies saludables</h3><p data-en="Smoothie recipes to be confirmed.">Recetas de smoothies por confirmar.</p><div class="items" data-bebidas="smoothies"></div></div>
+    <div class="avisos">
+      <span data-en="Nutritional benefits, not medical treatments.">Beneficios nutricionales, no tratamientos médicos.</span>
+      <span data-en="Fruit contains natural sugars; check carbohydrates per serving.">Las frutas contienen azúcares naturales; verificar carbohidratos por porción.</span>
+    </div>
   </div>
 </section>
 
@@ -332,41 +358,71 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </footer>
 
 <script>
+// Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
 // Cada opción es "texto" (igual en los dos idiomas: nombres de platillos) o ["español", "inglés"].
 const menu = {
-  platillo:["Tacos","Burrito","Omelet roll","Bowl","Plato","Torta"],
-  "proteína":["Asada","Pollo","Pastor","Pescado","Camarón","Barbacoa","Vegetales"],
-  arroz:["Blanco","Integral","Rojo",["Sin arroz","No rice"]],
-  frijoles:["Pintos enteros","Pintos refritos","Negros enteros","Negros refritos"],
-  salsa:[["Sin picante","Mild"],["Media","Medium"],["Muy picante","Hot"]],
-  extra:[["Sopa","Soup"],"Agua fresca",["Jugo","Juice"],["Postre","Dessert"]]
+  platillo:["Tacos","Burrito","Omelet enrollado","Bowl","Plato","Torta"],
+  "proteína":["Bistec (asada)","Pollo","Al pastor","Pescado","Camarón","Verduras","Barbacoa"],
+  arroz:["Arroz blanco","Arroz integral","Arroz rojo mexicano",["Sin arroz","No rice"]],
+  frijoles:["Pintos enteros","Pintos refritos","Negros enteros","Negros refritos",["Sin frijoles","No beans"]],
+  salsa:[["Sin picante","Mild"],["Picante media","Medium"],["Muy picante","Hot"]],
+  topping:[["Cebolla","Onion"],"Cilantro",["Lechuga","Lettuce"],["Queso","Cheese"],"Guacamole","Pico de gallo","Pico de gallo con nopal","Elote",["Crema agria","Sour cream"]],
+  acomp:[["Fruta","Fruit"],["Verduras","Veggies"],["Ensalada","Salad"]],
+  extra:[["Sopa","Soup"],"Agua fresca",["Jugo","Juice"],"Smoothie",["Postre","Dessert"]]
 };
+const MULTI = ["topping","extra"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",extra:"Extras",cena:"Cena",precio:"Precios muy pronto",conDesc:"Incluida, con descuento",listo:"¡Listo! Ya eres parte del programa de lealtad.",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",precio:"Precios muy pronto",conDesc:"Incluida, con descuento",listo:"¡Listo! Ya eres parte del programa de lealtad.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",extra:"Extras",cena:"Dinner",precio:"Prices coming soon",conDesc:"Included, discounted",listo:"Done! You're now part of our loyalty program.",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",precio:"Prices coming soon",conDesc:"Included, discounted",listo:"Done! You're now part of our loyalty program.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
+};
+// Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
+const BEBIDAS = {
+  aguas:[
+    ["Jamaica Vital","Jamaica, agua, limón.","Hibiscus, water, lime.",[["Control de glucosa (alternativa sin azúcar)","Glucose control (sugar-free alternative)"],["Salud del corazón (antioxidantes naturales, polifenoles)","Heart health (natural antioxidants, polyphenols)"]]],
+    ["Pepino Fresh","Pepino, agua, limón, hierbabuena.","Cucumber, water, lime, mint.",[["Hidratación","Hydration"],["Control de glucosa (alternativa sin azúcar)","Glucose control (sugar-free alternative)"]]],
+    ["Chía Vida","Chía, agua, limón, hierbabuena.","Chia, water, lime, mint.",[["Salud digestiva (fibra)","Digestive health (fiber)"],["Saciedad (control del apetito)","Satiety (appetite control)"],["Salud del corazón (omega-3 vegetal)","Heart health (plant omega-3)"]]],
+    ["Tamarindo Fresh","Tamarindo, agua, limón.","Tamarind, water, lime.",[["Hidratación","Hydration"],["Antioxidantes (bienestar general)","Antioxidants (general wellness)"]]]
+  ],
+  jugos:[
+    ["Green Balance","Pepino, espinaca, apio, limón, jengibre y agua.","Cucumber, spinach, celery, lime, ginger and water.",[["Control de glucosa (sin azúcar añadida)","Glucose control (no added sugar)"],["Salud digestiva (fibra y nutrientes naturales)","Digestive health (fiber and natural nutrients)"]]],
+    ["Oat & Berry Heart","Avena integral, arándanos, canela, leche de soya sin azúcar y agua.","Whole oats, blueberries, cinnamon, unsweetened soy milk and water.",[["Colesterol saludable (fibra soluble, avena)","Healthy cholesterol (soluble fiber, oats)"],["Salud del corazón (antioxidantes)","Heart health (antioxidants)"]]],
+    ["Ruby Heart","Betabel, granada, limón, hierbabuena y agua.","Beet, pomegranate, lime, mint and water.",[["Salud del corazón (circulación)","Heart health (circulation)"],["Presión arterial (nitratos naturales)","Blood pressure (natural nitrates)"]]],
+    ["Calm & Bloom","Manzanilla, lavanda culinaria, limón, hierbabuena y agua.","Chamomile, culinary lavender, lime, mint and water.",[["Relajación y descanso (bienestar general)","Relaxation and rest (general wellness)"],["Sin cafeína","Caffeine-free"]]]
+  ],
+  smoothies:[
+    ["Verde Detox","Espinaca, pepino, manzana verde, limón y agua.","Spinach, cucumber, green apple, lime and water.",[["Salud digestiva (fibra natural)","Digestive health (natural fiber)"],["Bienestar general (nutrientes vegetales)","General wellness (plant nutrients)"]]],
+    ["Berry Vital","Fresas, arándanos, yogurt natural sin azúcar y agua.","Strawberries, blueberries, plain unsweetened yogurt and water.",[["Salud del corazón (antioxidantes)","Heart health (antioxidants)"],["Saciedad (apoya el control del apetito)","Satiety (helps control appetite)"]]],
+    ["Tropical Mango","Mango, piña, yogurt natural sin azúcar y agua.","Mango, pineapple, plain unsweetened yogurt and water.",[["Sistema inmunitario (vitamina C natural)","Immune system (natural vitamin C)"],["Energía natural (nutrientes de la fruta)","Natural energy (fruit nutrients)"]]],
+    ["Con Proteína","Plátano, avena, leche y proteína en polvo sin azúcar añadida.","Banana, oats, milk and protein powder with no added sugar.",[["Mantenimiento muscular (proteína)","Muscle maintenance (protein)"],["Saciedad (control del apetito)","Satiety (appetite control)"],["Colesterol saludable (fibra de avena)","Healthy cholesterol (oat fiber)"]]]
+  ]
 };
 let lang = "es", tip = 0;
 const $ = s => document.querySelector(s);
 const form = $("#arma-form"), combo = $("#combo");
+const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 for (const [g, ops] of Object.entries(menu)) {
-  const tipo = g === "extra" ? "checkbox" : "radio";
+  const tipo = MULTI.includes(g) ? "checkbox" : "radio", mas = g === "extra" ? "+ " : "";
   form.querySelector(`[data-g="${g}"]`).innerHTML = ops.map((o, i) => {
     const [es, en] = [].concat(o);
-    return `<label><input type="${tipo}" name="${g}" value="${es}" ${i || tipo === "checkbox" ? "" : "checked"}><span${en ? ` data-en="${en}"` : ""}>${g === "extra" ? "+ " : ""}${es}</span></label>`;
+    return `<label><input type="${tipo}" name="${g}" value="${esc(es)}" ${i || tipo === "checkbox" ? "" : "checked"}><span${en ? ` data-en="${esc(mas + en)}"` : ""}>${mas}${es}</span></label>`;
   }).join("");
 }
-// En las opciones de extras, el "+ " va dentro del texto en los dos idiomas
-form.querySelectorAll('[data-g="extra"] span[data-en]').forEach(s => s.dataset.en = "+ " + s.dataset.en);
+for (const [g, lista] of Object.entries(BEBIDAS))
+  $(`[data-bebidas="${g}"]`).innerHTML = lista.map(([n, ies, ien, apoya]) =>
+    `<article class="bebida"><h4>${esc(n)}</h4>
+      <p class="ing"><b data-en="Ingredients:">Ingredientes:</b> <span data-en="${esc(ien)}">${ies}</span></p>
+      <ul>${apoya.map(([a, b]) => `<li data-en="${esc(b)}">${a}</li>`).join("")}</ul></article>`).join("");
 
 const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.textContent.replace("+ ", ""));
 const pintar = () => {
-  const t = TXT[lang], mas = elegido("extra");
-  $("#resumen").innerHTML = ["platillo","proteína","arroz","frijoles","salsa"].map(g => `<dt>${t[g]}</dt><dd>${elegido(g)[0]}</dd>`).join("")
-    + (mas.length ? `<dt>${t.extra}</dt><dd>${mas.join(", ")}</dd>` : "")
-    + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
+  const t = TXT[lang];
+  $("#resumen").innerHTML = Object.keys(menu).map(g => {
+    const v = elegido(g);
+    return v.length ? `<dt>${t[g]}</dt><dd>${v.join(", ")}</dd>` : "";
+  }).join("") + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
   $("#total").textContent = t.precio;
 };
 
