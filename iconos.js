@@ -12,6 +12,12 @@ const ICONOS = (() => {
   const salsa = (c, chiles = 0) => svg(`<path d="M11 20h26l-3 17H14z" fill="#fff"/><ellipse cx="24" cy="20" rx="13" ry="4" fill="${c}"/>`
     + [0, 1].slice(0, chiles).map(i => `<path d="M${30 + i * 6} 8c3 2 3 7 0 9" stroke="#C0392B" stroke-width="3"/>`).join(""));
   const hojas = c => `<path d="M10 25c2-6 6-9 10-7 2-5 8-6 11-2 4-2 8 2 7 9" fill="${c}"/>`;
+  // Extras: sopa en tazón, vaso de agua o jugo, vaso de smoothie con popote, taza caliente
+  const sopa = (caldo, extra) => svg(tazon(`<ellipse cx="24" cy="24" rx="17" ry="4" fill="${caldo}"/>`) + extra);
+  const vaso = (c, extra = "") => svg(`<path d="M12 9h20l-3 31H15z" fill="#fff"/><path d="M13.3 17h17.4l-2.2 22h-13z" fill="${c}"/>${extra}`);
+  const licuado = (c, extra = "") => svg(`<path d="M12 12h20l-3 28H15z" fill="#fff"/><path d="M12.4 16h19.2l-2.4 23H14.8z" fill="${c}"/><path d="M12.6 16c3-3 6 0 9-2s7 1 10-1" stroke="#26261F"/><path d="M25 15l4-11h4" stroke="#BE5939" stroke-width="3"/>${extra}`);
+  const taza = (c, extra = "", vapor = true) => svg(`<path d="M9 18h24v13a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z" fill="#fff"/><path d="M33 22h3a5 5 0 0 1 0 10h-3"/><ellipse cx="21" cy="19" rx="11" ry="2.5" fill="${c}"/>${extra}`
+    + (vapor ? `<path d="M16 13c-2-2 2-4 0-7M22 13c-2-2 2-4 0-7M28 13c-2-2 2-4 0-7" stroke="#8a8a80"/>` : ""));
 
   return {
     // Platillos
@@ -59,12 +65,36 @@ const ICONOS = (() => {
     // "Sin" arroz o frijoles: tazón vacío tachado, para que la cuadrícula siempre tenga 6
     "arroz:Sin arroz": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
     "frijoles:Sin frijoles": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
-    // Extras
-    "extra:Sopa": svg(tazon(`<ellipse cx="24" cy="24" rx="17" ry="4" fill="#E8B64B"/>`) + `<path d="M18 16c-2-3 2-5 0-8M24 16c-2-3 2-5 0-8M30 16c-2-3 2-5 0-8" stroke="#8a8a80"/>`),
-    "extra:Agua fresca": svg(`<path d="M13 10h22l-3 30H16z" fill="#fff"/><path d="M14.5 18h19l-2 21h-15z" fill="#C2185B"/><circle cx="34" cy="11" r="6" fill="#B5D26A"/><path d="M34 5v12M28 11h12" stroke="#7FA650" stroke-width="1.3"/>`),
-    "extra:Jugo": svg(`<path d="M13 10h22l-3 30H16z" fill="#fff"/><path d="M14.5 17h19l-2 22h-15z" fill="#7FA650"/><path d="M30 10c2-5 6-6 9-5-1 4-4 6-9 5" fill="#5E8C3A"/>`),
-    "extra:Smoothie": svg(`<path d="M13 12h22l-3 28H16z" fill="#fff"/><path d="M13.6 16h20.8l-2.6 23h-15.6z" fill="#F29BB2"/><path d="M14 16c3-3 6 0 9-2s7 1 11-1" stroke="#26261F"/><path d="M27 16l5-12h4" stroke="#BE5939" stroke-width="3"/>`),
-    "extra:Postre": svg(`<path d="M12 36l4-18h16l4 18z" fill="#F5D35C"/><path d="M16 18h16l1 4c-3 2-15 2-18 0z" fill="#B5651D"/><path d="M8 38h32" stroke-width="3"/>`),
+    // Extras (se agregan desde "Más del menú" y "Bebidas saludables"); clave = "extra:Nombre"
+    // Sopas
+    "extra:Sopa de pollo": sopa("#E8B64B", `<path d="M14 24c3-2 5 1 8-1M24 23c3-2 5 1 8-1" stroke="#F6E7C1" stroke-width="2.5"/><circle cx="31" cy="22" r="2.5" fill="#F08A2E"/><circle cx="17" cy="21" r="2" fill="#7FA650"/><path d="M18 15c-2-2 2-4 0-7M26 15c-2-2 2-4 0-7" stroke="#8a8a80"/>`),
+    "extra:Albóndigas": sopa("#E07A4F", `<circle cx="17" cy="21" r="4.5" fill="#8B4A2B"/><circle cx="26" cy="20" r="4.5" fill="#8B4A2B"/><circle cx="33" cy="23" r="3.5" fill="#8B4A2B"/><path d="M22 14l3-4 3 4" stroke="#5E8C3A" stroke-width="2.5"/>`),
+    "extra:Barbacoa": sopa("#9E2B1E", `<path d="M14 22c3-2 6 1 9-2M23 24c3-2 6 0 9-3M17 25c3-1 5 0 7-1" stroke="#5A1E14" stroke-width="2.5"/><circle cx="35" cy="14" r="4" fill="#B5D26A"/>`),
+    "extra:Mariscos": sopa("#D85A30", `<path d="M17 22c-2-4 1-9 6-9 3 0 5 2 4 5" stroke="#26261F" stroke-width="6"/><path d="M17 22c-2-4 1-9 6-9 3 0 5 2 4 5" stroke="#F4A27A" stroke-width="3.5"/><path d="M30 21c2-2 5-2 6 0" stroke="#FBE7A1" stroke-width="3"/>`),
+    // Postres
+    "extra:Barra de proteína": svg(`<rect x="7" y="17" width="34" height="14" rx="4" fill="#C9A46A" transform="rotate(-12 24 24)"/>${puntos("#7A5230", [[14, 25], [19, 21], [25, 24], [31, 19], [35, 22], [21, 27]])}${puntos("#FFF4D6", [[17, 23], [28, 21], [33, 17]])}`),
+    "extra:Flan": svg(`<path d="M12 36l4-18h16l4 18z" fill="#F5D35C"/><path d="M16 18h16l1 4c-3 2-15 2-18 0z" fill="#B5651D"/><path d="M8 38h32" stroke-width="3"/>`),
+    "extra:Arroz con leche": svg(tazon(`<path d="M8 25c0-11 32-11 32 0" fill="#FBF6EA"/>`) + `${puntos("#C98A5E", [[17, 20], [24, 18], [30, 20], [21, 22]])}<path d="M18 15l14-5" stroke="#8B4A2B" stroke-width="3.5"/>`),
+    // Bebidas calientes
+    "extra:Café de olla": svg(`<path d="M14 16h20l-2 18a8 8 0 0 1-8 7 8 8 0 0 1-8-7z" fill="#C0643C"/><path d="M14 20c-5 0-6 8-1 9" stroke="#C0643C" stroke-width="3"/><ellipse cx="24" cy="16" rx="10" ry="2.5" fill="#3B2314"/><path d="M17 29c2-1 4 1 7 0s5-1 7 0" stroke="#F4E3B5" stroke-width="1.5"/><path d="M20 11c-2-2 2-4 0-6M27 11c-2-2 2-4 0-6" stroke="#8a8a80"/>`),
+    "extra:Café regular": taza("#4A2C1A"),
+    "extra:Café descafeinado": taza("#7A5238", `<path d="M9.5 27h23" stroke="#EE7E1B" stroke-width="3"/>`),
+    "extra:Chocolate caliente": taza("#6B3F26", `<path d="M14 19c2-2 4 1 7-1s5 1 8 0" stroke="#F4E3B5" stroke-width="2"/><path d="M29 8l-5 9" stroke="#8B4A2B" stroke-width="3"/>`, false),
+    // Aguas frescas
+    "extra:Jamaica Vital": vaso("#B0124A", `<path d="M33 10c-3-3-8 0-6 4 4 1 7-1 6-4zM33 10c3-3 7 1 4 4-3 1-5-1-4-4z" fill="#E04B7A"/>`),
+    "extra:Pepino Fresh": vaso("#D9EBA0", `<circle cx="22" cy="27" r="5" fill="#B5D26A"/><circle cx="22" cy="27" r="2.5" fill="#EEF6D2"/><path d="M28 9l4-5" stroke="#5E8C3A" stroke-width="2.5"/>`),
+    "extra:Chía Vida": vaso("#F3F6E4", `${puntos("#26261F", [[18, 22], [22, 26], [26, 21], [20, 31], [25, 33], [27, 27]])}<circle cx="31" cy="11" r="5" fill="#B5D26A"/>`),
+    "extra:Tamarindo Fresh": vaso("#A8673A", `<path d="M30 7c5 0 9 4 8 10-1 2-3 2-3 0 0-4-3-6-6-6" fill="#8B5A2B"/>`),
+    // Jugos de bienestar
+    "extra:Green Balance": vaso("#5E9C3A", `<path d="M30 4v14M30 6c-3 0-5 2-5 5M30 6c3 0 5 2 5 5" stroke="#7FA650" stroke-width="2.5"/>`),
+    "extra:Oat & Berry Heart": vaso("#8E5BA6", `<circle cx="32" cy="10" r="3" fill="#3F3D8F"/><circle cx="36" cy="14" r="3" fill="#3F3D8F"/><circle cx="29" cy="14" r="3" fill="#3F3D8F"/>`),
+    "extra:Ruby Heart": vaso("#9B1B30", `<path d="M33 7c4 0 7 3 6 7-1 3-4 5-6 5s-5-2-6-5c-1-4 2-7 6-7z" fill="#7A1730"/><path d="M33 7c0-2 1-4 3-5M33 7c-1-2-3-3-5-3" stroke="#5E8C3A" stroke-width="2"/>`),
+    "extra:Calm & Bloom": taza("#E8C66A", `<circle cx="36" cy="9" r="2" fill="#F2C94C"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="36" cy="5" rx="1.6" ry="3" fill="#fff" stroke-width="1" transform="rotate(${a} 36 9)"/>`).join("")}<circle cx="36" cy="9" r="2" fill="#F2C94C"/>`, false),
+    // Smoothies
+    "extra:Verde Detox": licuado("#7FB24A", `<path d="M33 30c4-4 9-3 10 0-3 4-7 4-10 0z" fill="#5E8C3A"/>`),
+    "extra:Berry Vital": licuado("#E8789A", `<path d="M35 28c4 0 6 3 5 6-1 3-3 5-5 5s-4-2-5-5c-1-3 1-6 5-6z" fill="#E04B3F"/><path d="M33 28l2-2 2 2" stroke="#5E8C3A" stroke-width="2"/>`),
+    "extra:Tropical Mango": licuado("#F2B02E", `<rect x="33" y="29" width="8" height="8" rx="2" fill="#F5C842" transform="rotate(10 37 33)"/>`),
+    "extra:Con Proteína": licuado("#E3CBA8", `<circle cx="37" cy="33" r="5" fill="#FBF0C4"/>${puntos("#B8A06A", [[36, 32], [38, 34], [37, 31]])}`),
   };
 })();
 
