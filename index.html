@@ -147,13 +147,20 @@ legend{font-weight:800;margin-bottom:10px}
 .mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem Figtree,sans-serif;vertical-align:middle}
 .mas .cols{grid-template-columns:repeat(4,1fr)}
 
-/* imágenes del menú (ilustrativas) */
+/* imágenes del menú */
 .foto-plato{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:16px;background:var(--hoja)}
 .mas ul li{display:flex;align-items:center;gap:12px}
 .mas ul li img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
 .mas .portada{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:14px}
 .bebida img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:12px}
-.ilustrativas{margin-top:24px;font-size:.85rem;color:#6a705f}
+
+/* íconos de lo que va eligiendo (iconos.js) */
+.mi-plato{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed #e4e4dc;border-radius:16px;margin-bottom:16px}
+.mi-plato figure{margin:0;width:64px;text-align:center;font-size:.72rem;line-height:1.15;color:#55554b}
+.mi-plato svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.mi-plato .nuevo{animation:entra .35s ease-out}
+@keyframes entra{from{transform:scale(.3) translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.mi-plato .nuevo{animation:none}}
 
 /* club */
 .club{text-align:center}
@@ -238,6 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </form>
       <aside class="ticket" aria-live="polite">
         <img id="foto-plato" class="foto-plato" src="assets/menu/tacos.jpg" alt="Tacos" width="640" height="640">
+        <div class="mi-plato" aria-hidden="true"></div>
         <h3 data-en="Your order">Tu pedido</h3>
         <dl id="resumen"></dl>
         <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
@@ -246,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, and get a discount."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
-        <p class="nota" data-en="Prices and nutrition facts coming soon. Online ordering opens in January. Illustrative images.">Precios y datos nutricionales muy pronto. Pedidos en línea al abrir en enero. Imágenes ilustrativas.</p>
+        <p class="nota" data-en="Prices and nutrition facts coming soon. Online ordering opens in January.">Precios y datos nutricionales muy pronto. Pedidos en línea al abrir en enero.</p>
       </aside>
     </div>
   </div>
@@ -261,7 +269,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li><img src="assets/menu/barra-de-proteina.jpg" alt="Barra de proteína" width="64" height="64" loading="lazy">Barra de proteína</li><li><img src="assets/menu/flan.jpg" alt="Flan" width="64" height="64" loading="lazy">Flan</li><li><img src="assets/menu/arroz-con-leche.jpg" alt="Arroz con leche" width="64" height="64" loading="lazy">Arroz con leche</li></ul></div>
       <div><h3 data-en="Hot drinks">Bebidas calientes</h3><img class="portada" src="assets/menu/bebidas-calientes.jpg" alt="Café de olla y chocolate caliente" data-en-alt="Café de olla and chocolate caliente" width="640" height="427" loading="lazy"><ul><li>Café de olla</li><li>Café regular</li><li>Café descafeinado</li><li>Chocolate caliente</li></ul></div>
     </div>
-    <p class="ilustrativas" data-en="Illustrative images.">Imágenes ilustrativas.</p>
   </div>
 </section>
 
@@ -274,7 +281,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="avisos">
       <span data-en="Nutritional benefits, not medical treatments.">Beneficios nutricionales, no tratamientos médicos.</span>
       <span data-en="Fruit contains natural sugars; check carbohydrates per serving.">Las frutas contienen azúcares naturales; verificar carbohidratos por porción.</span>
-      <span data-en="Illustrative images.">Imágenes ilustrativas.</span>
     </div>
   </div>
 </section>
@@ -369,6 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </footer>
 
 <script src="nutricion.js"></script>
+<script src="iconos.js"></script>
 <script>
 // Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
 // Cada opción es "texto" (igual en los dos idiomas: nombres de platillos) o ["español", "inglés"].
@@ -442,8 +449,19 @@ const pintar = () => {
   const claves = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra").map(i => `${i.name}:${i.value}`);
   const n = totalNutri(claves), b = document.querySelectorAll(".nutri b");
   [n && Math.round(n.kcal), n && `${Math.round(n.prot)} g`, n && `${Math.round(n.azucar)} g`].forEach((v, k) => b[k].textContent = n ? v : "—");
+  pintarIconos();
   const plato = form.querySelector('[name="platillo"]:checked').value;
   Object.assign($("#foto-plato"), { src: `assets/menu/${slug(plato)}.jpg`, alt: plato });
+};
+
+// Íconos dibujados de lo elegido; los recién agregados entran con animación
+let yaVistos = null;
+const pintarIconos = () => {
+  const elegidos = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra")
+    .map(i => ({ k: `${i.name}:${i.value}`, nombre: i.nextElementSibling.textContent })).filter(x => ICONOS[x.k]);
+  $(".mi-plato").innerHTML = elegidos.map(x =>
+    `<figure class="${!yaVistos || yaVistos.has(x.k) ? "" : "nuevo"}">${ICONOS[x.k]}<figcaption>${x.nombre}</figcaption></figure>`).join("");
+  yaVistos = new Set(elegidos.map(x => x.k));
 };
 
 const ponerIdioma = l => {
