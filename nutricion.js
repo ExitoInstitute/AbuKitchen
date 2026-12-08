@@ -64,8 +64,8 @@ const NUTRI = {
   // Jugos de bienestar: 16 oz
   "extra:Green Balance": { kcal: 45, prot: 2.2, azucar: 4 },      // pepino 150 g + espinaca 30 g + apio 60 g + limón + jengibre
   "extra:Oat & Berry Heart": { kcal: 190, prot: 9.5, azucar: 8 }, // avena 20 g + arándanos 75 g + leche de soya sin azúcar 200 ml + canela
-  "extra:Ruby Heart": { kcal: 90, prot: 2.4, azucar: 14 },        // betabel 100 g + granada 50 g + limón + hierbabuena
-  "extra:Calm & Bloom": { kcal: 5, prot: 0, azucar: 0.5 },        // infusión de manzanilla y lavanda + limón + hierbabuena
+  "extra:Ruby Heart": { kcal: 140, prot: 2.8, azucar: 22 },       // betabel 100 g + zanahoria 100 g + manzana 100 g + limón (receta confirmada)
+  "extra:Calm & Bloom": { kcal: 160, prot: 2.3, azucar: 30 },     // piña 120 g + mango 100 g + maracuyá 40 g + infusión de manzanilla (receta confirmada)
   // Smoothies: 16 oz (recetas por confirmar)
   "extra:Verde Detox": { kcal: 80, prot: 1.7, azucar: 12 },       // espinaca 30 g + pepino 100 g + manzana verde 100 g + limón
   "extra:Berry Vital": { kcal: 165, prot: 6.5, azucar: 19 },      // fresas 100 g + arándanos 75 g + yogurt natural sin azúcar 150 g

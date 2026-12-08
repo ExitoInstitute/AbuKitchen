@@ -96,8 +96,8 @@ const ICONOS = (() => {
     // Jugos de bienestar
     "extra:Green Balance": vaso("#5E9C3A", `<path d="M30 4v14M30 6c-3 0-5 2-5 5M30 6c3 0 5 2 5 5" stroke="#7FA650" stroke-width="2.5"/>`),
     "extra:Oat & Berry Heart": vaso("#8E5BA6", `<circle cx="32" cy="10" r="3" fill="#3F3D8F"/><circle cx="36" cy="14" r="3" fill="#3F3D8F"/><circle cx="29" cy="14" r="3" fill="#3F3D8F"/>`),
-    "extra:Ruby Heart": vaso("#9B1B30", `<path d="M33 7c4 0 7 3 6 7-1 3-4 5-6 5s-5-2-6-5c-1-4 2-7 6-7z" fill="#7A1730"/><path d="M33 7c0-2 1-4 3-5M33 7c-1-2-3-3-5-3" stroke="#5E8C3A" stroke-width="2"/>`),
-    "extra:Calm & Bloom": taza("#E8C66A", `<circle cx="36" cy="9" r="2" fill="#F2C94C"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="36" cy="5" rx="1.6" ry="3" fill="#fff" stroke-width="1" transform="rotate(${a} 36 9)"/>`).join("")}<circle cx="36" cy="9" r="2" fill="#F2C94C"/>`, false),
+    "extra:Ruby Heart": vaso("#C2412E", `<path d="M33 7c4 0 7 3 6 7-1 3-4 5-6 5s-5-2-6-5c-1-4 2-7 6-7z" fill="#7A1730"/><path d="M33 7c0-2 1-4 3-5M33 7c-1-2-3-3-5-3" stroke="#5E8C3A" stroke-width="2"/><path d="M38 18l-5 13" stroke="#F08A2E" stroke-width="4"/>`),
+    "extra:Calm & Bloom": vaso("#F5C238", `<path d="M30 6l4 6 4-6M31 14h6v6h-6z" fill="#F2C94C"/><path d="M30 6l4 6 4-6" stroke="#5E8C3A" stroke-width="2"/><circle cx="21" cy="27" r="3" fill="#fff" stroke-width="1"/><circle cx="21" cy="27" r="1.2" fill="#F2C94C" stroke="none"/>`),
     // Smoothies
     "extra:Verde Detox": licuado("#7FB24A", `<path d="M33 30c4-4 9-3 10 0-3 4-7 4-10 0z" fill="#5E8C3A"/>`),
     "extra:Berry Vital": licuado("#E8789A", `<path d="M35 28c4 0 6 3 5 6-1 3-3 5-5 5s-4-2-5-5c-1-3 1-6 5-6z" fill="#E04B3F"/><path d="M33 28l2-2 2 2" stroke="#5E8C3A" stroke-width="2"/>`),
