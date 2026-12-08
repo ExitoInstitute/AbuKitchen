@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABU · Healthy Mexican Kitchen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* colores tomados del logo: verde de las letras, terracota de la abuela, naranja del corazón */
   --verde:#3B4930; --barro:#BE5939; --naranja:#EE7E1B;
-  --turquesa:#8DB9B1; --turquesa-cl:#DCEBE7; --hoja:#F8F8F6; --tinta:#26261F;
+  --turquesa:#8DB9B1; --turquesa-cl:#DCEBE7; --hoja:#FAF5E9; --tinta:#26261F;
 }
 *{box-sizing:border-box;margin:0}
-body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--hoja)}
+body{font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--hoja)}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;color:var(--verde)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.1;color:var(--verde)}
 h2{font-size:clamp(2rem,4.2vw,3.1rem)}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
 section{padding:80px 0}
@@ -38,7 +38,7 @@ header nav a{text-decoration:none}
 header nav a:hover{color:var(--barro)}
 .der{display:flex;align-items:center;gap:14px}
 .idioma{display:flex;border:2px solid var(--verde);border-radius:999px;overflow:hidden}
-.idioma button{background:none;border:0;padding:.4em .8em;font:800 .9rem Figtree,sans-serif;color:var(--verde);cursor:pointer}
+.idioma button{background:none;border:0;padding:.4em .8em;font:800 .9rem "Nunito Sans",sans-serif;color:var(--verde);cursor:pointer}
 .idioma button[aria-pressed="true"]{background:var(--verde);color:#fff}
 
 /* hero: foto girada y camino de mesa turquesa (alma de la propuesta 1) */
@@ -47,7 +47,7 @@ header nav a:hover{color:var(--barro)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.7rem,6.2vw,4.8rem)}
 .hero p{font-size:1.2rem;max-width:36ch;margin:18px 0 26px}
-.hero .lema{font:1.5rem "Young Serif",Georgia,serif;color:var(--barro);margin:14px 0 0}
+.hero .lema{font:1.5rem "Fraunces",Georgia,serif;color:var(--barro);margin:14px 0 0}
 .hero .foto{border-radius:12px;transform:rotate(2deg);box-shadow:0 30px 60px -30px rgba(47,61,37,.6)}
 .secundario{display:inline-block;margin-left:18px;font-weight:600;color:var(--verde)}
 
@@ -55,7 +55,7 @@ header nav a:hover{color:var(--barro)}
 .plan{padding-top:20px}
 .plan ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:p}
 .plan li{counter-increment:p;border-top:4px solid var(--barro);padding-top:16px}
-.plan li::before{content:counter(p);font:2.4rem "Young Serif",serif;color:var(--barro)}
+.plan li::before{content:counter(p);font:2.4rem "Fraunces",Georgia,serif;color:var(--barro)}
 .plan h3{font-size:1.4rem;margin:4px 0 6px}
 
 /* armador sobre mantel de barro (textura de la propuesta 1) */
@@ -101,9 +101,9 @@ legend{font-weight:800;margin-bottom:10px}
 /* educación generosa (propuesta 3) */
 .aprende .top{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;margin-bottom:50px}
 .consejo{background:#fff;border-radius:28px 28px 28px 4px;padding:30px}
-.consejo h3{font:600 1.05rem Figtree,sans-serif;color:var(--barro);margin-bottom:8px}
-.consejo blockquote{font:1.55rem/1.25 "Young Serif",serif;color:var(--verde);margin:0 0 16px}
-.consejo button{background:none;border:2px solid var(--verde);border-radius:999px;padding:.45em 1.1em;font:600 .95rem Figtree,sans-serif;color:var(--verde);cursor:pointer}
+.consejo h3{font:600 1.05rem "Nunito Sans",sans-serif;color:var(--barro);margin-bottom:8px}
+.consejo blockquote{font:1.55rem/1.25 "Fraunces",Georgia,serif;color:var(--verde);margin:0 0 16px}
+.consejo button{background:none;border:2px solid var(--verde);border-radius:999px;padding:.45em 1.1em;font:600 .95rem "Nunito Sans",sans-serif;color:var(--verde);cursor:pointer}
 .consejo button:hover{background:var(--verde);color:#fff}
 /* el plato que te nutre (pieza de la propuesta 2, con paleta del logo) */
 .plato-sec{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center;margin-bottom:56px}
@@ -139,12 +139,12 @@ legend{font-weight:800;margin-bottom:10px}
 .bebida{border-top:4px solid var(--turquesa);padding-top:14px}
 .grupo.jugos .bebida{border-top-color:var(--verde)}
 .grupo.smoothies .bebida{border-top-color:var(--barro)}
-.bebida h4{font:1.3rem "Young Serif",Georgia,serif;color:var(--barro);margin-bottom:6px}
+.bebida h4{font:1.3rem "Fraunces",Georgia,serif;color:var(--barro);margin-bottom:6px}
 .bebida .ing{font-size:.95rem}
 .bebida ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:4px;font-size:.92rem}
 .bebida li::before{content:"✓ ";color:var(--verde);font-weight:800}
 .avisos{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.88rem;color:#55554b}
-.mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem Figtree,sans-serif;vertical-align:middle}
+.mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem "Nunito Sans",sans-serif;vertical-align:middle}
 .mas .cols{grid-template-columns:repeat(4,1fr)}
 
 /* imágenes del menú */
@@ -197,10 +197,10 @@ legend{font-weight:800;margin-bottom:10px}
 
 /* agregar sopas, postres y bebidas al pedido */
 .mas ul li .mas-add{margin-left:auto}
-.mas-add{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1.1rem/1 Figtree,sans-serif;cursor:pointer}
+.mas-add{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1.1rem/1 "Nunito Sans",sans-serif;cursor:pointer}
 .mas-add:hover{background:var(--hoja)}
 .mas-add.on,.add-btn.on{background:var(--verde);border-color:var(--verde);color:#fff}
-.add-btn{margin-top:12px;padding:.45em 1.1em;border-radius:999px;border:2px solid var(--barro);background:#fff;color:var(--barro);font:800 .88rem Figtree,sans-serif;cursor:pointer}
+.add-btn{margin-top:12px;padding:.45em 1.1em;border-radius:999px;border:2px solid var(--barro);background:#fff;color:var(--barro);font:800 .88rem "Nunito Sans",sans-serif;cursor:pointer}
 .add-btn:hover{background:#fdf1ec}
 /* botones de las bebidas alineados al fondo de cada tarjeta */
 .bebida{display:flex;flex-direction:column;align-items:center}
@@ -213,6 +213,17 @@ legend{font-weight:800;margin-bottom:10px}
 .aviso.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .aviso a{color:#fff;font-weight:800;margin-left:8px}
 @media (prefers-reduced-motion:reduce){.aviso{transition:none}}
+
+/* cuenta regresiva a la apertura */
+.cuenta{margin-top:26px}
+.cuenta-tit{font-weight:800;color:var(--verde);margin:0 auto 10px !important;max-width:none !important;font-size:1rem !important}
+.cuenta-cajas{display:flex;justify-content:center;gap:10px}
+.cuenta-cajas div{min-width:84px;padding:10px 8px;background:#fff;border-radius:14px;box-shadow:0 0 0 2px #ebe4d2;text-align:center}
+.cuenta-cajas b{display:block;font:800 2rem/1 "Fraunces",Georgia,serif;color:var(--barro)}
+.cuenta-cajas span{font-size:.8rem;color:#55554b}
+/* formulario de la Familia Fundadora */
+.club form{max-width:720px;margin:0 auto}
+.club input,.club select{padding:.85em 1.1em;border-radius:999px;border:2px solid #cfd6c0;font:inherit;background:#fff;min-width:200px}
 
 /* club */
 .club{text-align:center}
@@ -276,7 +287,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <body>
 <!-- Bilingüe: cada texto en español lleva su versión en inglés en data-en (o data-en-alt / data-en-ph / data-en-aria).
      Los nombres de los platillos no llevan data-en: se quedan igual en los dos idiomas. -->
-<p class="apertura" data-en="We open in January 2027. &lt;a href=&quot;#club&quot;&gt;Join our loyalty program&lt;/a&gt;">Abrimos en enero de 2027. <a href="#club">Únete a nuestro programa de lealtad</a></p>
+<p class="apertura" data-en="We open January 1 at 6 a.m. &lt;a href=&quot;#club&quot;&gt;Join the ABU Founding Family&lt;/a&gt;">Abrimos el 1 de enero a las 6 a.m. <a href="#club">Únete a la Familia Fundadora ABU</a></p>
 <div class="wrap">
   <header>
     <img src="assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
@@ -297,9 +308,17 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
     <div>
       <h1 id="t-hero" data-en="The taste of home, to go.">El sabor de casa, para llevar.</h1>
       <p class="lema">More Life. Más Vida.</p>
-      <p data-en="Grandma's cooking, made healthy. Mexican food for working parents, made to order from 6 am to 3 pm.">La cocina de la abuela, ahora saludable. Comida mexicana para padres que trabajan, hecha al momento de 6 am a 3 pm.</p>
+      <p data-en="Grandma's cooking, made healthy. Mexican food for working parents, made to order from 6 a.m. to 3 p.m.">La cocina de la abuela, ahora saludable. Comida mexicana para padres que trabajan, hecha al momento de 6 a.m. a 3 p.m.</p>
       <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
-      <a class="secundario" href="#club" data-en="or join our loyalty program">o únete a nuestro programa de lealtad</a>
+      <a class="secundario" href="#club" data-en="or join the ABU Founding Family">o únete a la Familia Fundadora ABU</a>
+      <div class="cuenta" id="cuenta">
+        <p class="cuenta-tit" data-en="We open January 1 at 6 a.m. (California time)">Abrimos el 1 de enero a las 6 a.m. (hora de California)</p>
+        <div class="cuenta-cajas">
+          <div><b id="cd-d">--</b><span data-en="days">días</span></div>
+          <div><b id="cd-h">--</b><span data-en="hours">horas</span></div>
+          <div><b id="cd-m">--</b><span data-en="minutes">minutos</span></div>
+        </div>
+      </div>
     </div>
     <img class="foto" src="assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada" data-en-alt="Table with tacos de asada, burritos, sopa de albóndigas, black beans, agua de jamaica and lemonade">
   </div>
@@ -342,7 +361,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
         <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, and get a discount."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
-        <p class="nota" data-en="Prices coming soon. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens in January.">Precios muy pronto. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea al abrir en enero.</p>
+        <p class="nota" data-en="Prices coming soon. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens January 1.">Precios muy pronto. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea desde el 1 de enero.</p>
       </aside>
     </div>
   </div>
@@ -376,7 +395,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <section class="paquetes" id="paquetes" aria-labelledby="t-paq">
   <div class="wrap">
     <h2 id="t-paq" data-en="For the family and the office">Para la familia y la oficina</h2>
-    <p class="lead" data-en="Take care of more meals at once. With our loyalty program, every visit counts.">Resuelve más comidas de una vez. Con nuestro programa de lealtad, cada visita suma.</p>
+    <p class="lead" data-en="Take care of more meals at once. Every direct order counts in your ABU program.">Resuelve más comidas de una vez. Cada pedido directo suma en tu programa ABU.</p>
     <div class="cols">
       <div class="paquete"><h3 data-en="Family dinner">Cena familiar</h3><p data-en="Four complete meals ready to heat, with rice, beans and salsas.">Cuatro platillos completos listos para calentar, con arroz, frijoles y salsas.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#club" data-en="Let me know">Avísame</a></div>
       <div class="paquete"><h3 data-en="Breakfast + dinner">Desayuno + cena</h3><p data-en="Your breakfast or lunch made to order, and your dinner ready for tonight, with a discount.">Tu desayuno o lonche al momento y tu cena lista para la noche, con descuento.</p><p class="desde" data-en="Price to be confirmed">Precio por confirmar</p><a class="btn" href="#arma" data-en="Build mine">Armar el mío</a></div>
@@ -391,8 +410,8 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
     <div>
       <h2 id="t-abu" data-en="Abu cooks for you the way she cooks for her grandkids">Abu cocina para ti como cocina para sus nietos</h2>
       <p data-en="We know what it's like to get home late, tired, with nothing ready for dinner. That's why the grandmother of the house learned to make our everyday recipes with better ingredients and less sugar.">Sabemos lo que es llegar tarde, cansado y sin nada listo para cenar. Por eso la abuela de la casa aprendió a hacer nuestras recetas de siempre con mejores ingredientes y menos azúcar.</p>
-      <p data-en="You don't have to change what you like to eat. Just let Abu help. Real meals, not diet food.">Tú no tienes que cambiar lo que te gusta comer. Solo dejar que Abu te ayude. Comida completa, no comida de dieta.</p>
-      <p><b>More Life. Más Vida.</b></p>
+      <p data-en="You don't have to change what you like to eat. Just let Abu help. Real, everyday meals, cooked a healthier way.">Tú no tienes que cambiar lo que te gusta comer. Solo dejar que Abu te ayude. Comida completa y de todos los días, cocinada de forma más sana.</p>
+      <p><b>More Life. Más Vida.</b><br><span data-en="Made with Love. Made for Life.">Hecho con amor. Hecho para la vida.</span></p>
     </div>
   </div>
 </section>
@@ -419,6 +438,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       <div>
         <h3 data-en="This is what a nourishing plate looks like">Así se ve un plato que te nutre</h3>
         <p data-en="No need to count calories. Fill half with vegetables and split the rest between protein and carbs. That's how we build our bowls and plates. Yes, the tortilla fits.">No hace falta contar calorías. Llena la mitad con verduras y reparte el resto entre proteína y carbohidratos. Así armamos nuestros bowls y platos. Sí, la tortilla cabe.</p>
+        <p class="nota" data-en="Source: MyPlate, USDA.">Fuente: MyPlate, USDA.</p>
         <ul class="leyenda">
           <li><i style="background:var(--verde)"></i><span data-en="Half vegetables: lettuce, nopal, pico de gallo, elote">Mitad verduras: lechuga, nopal, pico de gallo, elote</span></li>
           <li><i style="background:var(--barro)"></i><span data-en="A quarter protein: pollo, asada, pescado, camarón">Un cuarto proteína: pollo, asada, pescado, camarón</span></li>
@@ -427,11 +447,11 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       </div>
     </div>
     <div class="cols">
-      <article><h3 data-en="What you drink counts too">Lo que tomas también cuenta</h3><p data-en="One soda can have more sugar than you eat all day. Try agua fresca with no added sugar.">Un refresco puede traer más azúcar de la que comes en todo el día. Prueba agua fresca sin azúcar añadida.</p></article>
+      <article><h3 data-en="What you drink counts too">Lo que tomas también cuenta</h3><p data-en="A 12 oz can of soda has 8 to 10 teaspoons of sugar; the American Heart Association recommends at most 6 a day for women and children. Try agua fresca with no added sugar.">Una lata de refresco de 12 oz trae entre 8 y 10 cucharaditas de azúcar; la American Heart Association recomienda máximo 6 al día para mujeres y niños. Prueba agua fresca sin azúcar añadida.</p></article>
       <article><h3 data-en="Plan two days, not seven">Planea dos días, no siete</h3><p data-en="Planning the whole week is exhausting. Start with two planned meals and the rest falls into place.">Organizar la semana entera cansa. Empieza con dos comidas planeadas y el resto se acomoda.</p></article>
       <article><h3 data-en="Beans are your friends">Los frijoles son tus aliados</h3><p data-en="Fiber and protein in the humblest ingredient of Mexican cooking.">Fibra y proteína en el ingrediente más humilde de la cocina mexicana.</p></article>
       <article><h3 data-en="No need to clean the plate">No hay que limpiar el plato</h3><p data-en="If your child says they're full, listen. Learning to stop is healthy too.">Si tu hijo dice que ya está lleno, escúchalo. Aprender a parar también es salud.</p></article>
-      <article><h3 data-en="Get checked before you feel something">Revisa antes de sentir algo</h3><p data-en="Many conditions show no symptoms at first. A checkup on time is worth more than any diet.">Muchas condiciones no dan síntomas al principio. Un chequeo a tiempo vale más que cualquier dieta.</p></article>
+      <article><h3 data-en="Get checked before you feel something">Revisa antes de sentir algo</h3><p data-en="Often there are no symptoms. That is why it is worth getting your checkups and caring for what you eat starting today.">Muchas veces no hay síntomas. Por eso vale la pena hacerte tus análisis y cuidar lo que comes desde hoy.</p></article>
     </div>
     <div class="regalo">
       <div><h3 data-en="Free: weekly menu and grocery list">Gratis: menú semanal y lista del súper</h3><p data-en="Every week, on your phone, for the days you cook at home.">Cada semana, en tu teléfono, para los días que cocinas en casa.</p></div>
@@ -442,15 +462,25 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 
 <section class="club" id="club" aria-labelledby="t-club">
   <div class="wrap">
-    <h2 id="t-club" data-en="Join our loyalty program">Únete a nuestro programa de lealtad</h2>
+    <h2 id="t-club" data-en="Join the ABU Founding Family">Únete a la Familia Fundadora ABU</h2>
     <ul>
-      <li data-en="A health tip every week">Un consejo de salud a la semana</li>
-      <li data-en="Weekly menu and grocery list">Menú semanal y lista del súper</li>
-      <li data-en="Every visit counts">Cada visita suma</li>
+      <li data-en="The menu before anyone else">El menú antes que nadie</li>
+      <li data-en="Your founder's gift on your first order">Tu regalo de fundadora en el primer pedido</li>
+      <li data-en="A health tip and a weekly menu with grocery list">Un consejo y un menú semanal con lista del súper</li>
+      <li data-en="Every direct order counts">Cada pedido directo suma</li>
     </ul>
     <form id="club-form">
-      <label for="tel4" class="sr" data-en="Your phone">Tu teléfono</label>
-      <input id="tel4" type="tel" placeholder="Tu número de teléfono" data-en-ph="Your phone number" required autocomplete="tel">
+      <label for="nom4" class="sr" data-en="Your name">Tu nombre</label>
+      <input id="nom4" type="text" placeholder="Tu nombre" data-en-ph="Your name" required autocomplete="given-name">
+      <label for="tel4" class="sr" data-en="WhatsApp or cell phone">WhatsApp o celular</label>
+      <input id="tel4" type="tel" placeholder="WhatsApp o celular" data-en-ph="WhatsApp or cell phone" required autocomplete="tel">
+      <label for="para4" class="sr" data-en="Who do you usually cook for?">¿Para quién cocinas casi siempre?</label>
+      <select id="para4" required>
+        <option value="" data-en="Who do you usually cook for?">¿Para quién cocinas casi siempre?</option>
+        <option value="solo" data-en="Just for me">Solo para mí</option>
+        <option value="pareja" data-en="For my partner and me">En pareja</option>
+        <option value="familia" data-en="Family with kids">Familia con niños</option>
+      </select>
       <button class="btn" data-en="Join">Unirme</button>
       <output aria-live="polite"></output>
     </form>
@@ -459,7 +489,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 </main>
 
 <footer>
-  <div class="wrap"><span data-en="ABU · Healthy Mexican Kitchen · Opening January 2027">ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span><span data-en="Pick up at the kitchen or get it delivered">Recoge en la cocina o pide a domicilio</span></div>
+  <div class="wrap"><span data-en="ABU · Healthy Mexican Kitchen · Opening January 1, 2027">ABU · Healthy Mexican Kitchen · Abrimos el 1 de enero de 2027</span><span data-en="Delivery only: you order, we bring it. 6 a.m. to 3 p.m.">Solo a domicilio: tú pides y te llega. De 6 a.m. a 3 p.m.</span><span data-en="Made with Love. Made for Life.">Hecho con amor. Hecho para la vida.</span></div>
 </footer>
 
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
@@ -480,30 +510,30 @@ const menu = {
 };
 const MULTI = ["topping"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con descuento",listo:"¡Listo! Ya eres parte del programa de lealtad.",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, discounted",listo:"Done! You're now part of our loyalty program.",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, discounted",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
 };
 // Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
 const BEBIDAS = {
   aguas:[
-    ["Jamaica Vital","Jamaica, agua, limón.","Hibiscus, water, lime.",[["Control de glucosa (alternativa sin azúcar)","Glucose control (sugar-free alternative)"],["Salud del corazón (antioxidantes naturales, polifenoles)","Heart health (natural antioxidants, polyphenols)"]]],
-    ["Pepino Fresh","Pepino, agua, limón, hierbabuena.","Cucumber, water, lime, mint.",[["Hidratación","Hydration"],["Control de glucosa (alternativa sin azúcar)","Glucose control (sugar-free alternative)"]]],
-    ["Chía Vida","Chía, agua, limón, hierbabuena.","Chia, water, lime, mint.",[["Salud digestiva (fibra)","Digestive health (fiber)"],["Saciedad (control del apetito)","Satiety (appetite control)"],["Salud del corazón (omega-3 vegetal)","Heart health (plant omega-3)"]]],
-    ["Tamarindo Fresh","Tamarindo, agua, limón.","Tamarind, water, lime.",[["Hidratación","Hydration"],["Antioxidantes (bienestar general)","Antioxidants (general wellness)"]]]
+    ["Jamaica Vital","Jamaica, agua, limón.","Hibiscus, water, lime.",[["Sin azúcar añadida; azúcar aparte si la quieres","No added sugar; sugar on the side if you want it"],["Flor de jamaica, con polifenoles naturales","Hibiscus flower, with natural polyphenols"]]],
+    ["Pepino Fresh","Pepino, agua, limón, hierbabuena.","Cucumber, water, lime, mint.",[["Hidratación","Hydration"],["Sin azúcar añadida","No added sugar"]]],
+    ["Chía Vida","Chía, agua, limón, hierbabuena.","Chia, water, lime, mint.",[["La chía aporta fibra","Chia adds fiber"],["Te ayuda a sentirte satisfecho","Helps you feel full"],["Con omega-3 de origen vegetal","With plant-based omega-3"]]],
+    ["Tamarindo Fresh","Tamarindo, agua, limón.","Tamarind, water, lime.",[["Hidratación","Hydration"],["Con antioxidantes de la fruta","With antioxidants from the fruit"]]]
   ],
   jugos:[
-    ["Green Balance","Pepino, espinaca, apio, limón, jengibre y agua.","Cucumber, spinach, celery, lime, ginger and water.",[["Control de glucosa (sin azúcar añadida)","Glucose control (no added sugar)"],["Salud digestiva (fibra y nutrientes naturales)","Digestive health (fiber and natural nutrients)"]]],
-    ["Oat & Berry Heart","Avena integral, arándanos, canela, leche de soya sin azúcar y agua.","Whole oats, blueberries, cinnamon, unsweetened soy milk and water.",[["Colesterol saludable (fibra soluble, avena)","Healthy cholesterol (soluble fiber, oats)"],["Salud del corazón (antioxidantes)","Heart health (antioxidants)"]]],
-    ["Ruby Heart","Betabel, granada, limón, hierbabuena y agua.","Beet, pomegranate, lime, mint and water.",[["Salud del corazón (circulación)","Heart health (circulation)"],["Presión arterial (nitratos naturales)","Blood pressure (natural nitrates)"]]],
-    ["Calm & Bloom","Manzanilla, lavanda culinaria, limón, hierbabuena y agua.","Chamomile, culinary lavender, lime, mint and water.",[["Relajación y descanso (bienestar general)","Relaxation and rest (general wellness)"],["Sin cafeína","Caffeine-free"]]]
+    ["Green Balance","Pepino, espinaca, apio, limón, jengibre y agua.","Cucumber, spinach, celery, lime, ginger and water.",[["Sin azúcar añadida","No added sugar"],["Verduras con fibra y nutrientes naturales","Vegetables with fiber and natural nutrients"]]],
+    ["Oat & Berry Heart","Avena integral, arándanos, canela, leche de soya sin azúcar y agua.","Whole oats, blueberries, cinnamon, unsweetened soy milk and water.",[["Con avena integral, fuente de fibra soluble","With whole oats, a source of soluble fiber"],["Arándanos con antioxidantes","Blueberries with antioxidants"]]],
+    ["Ruby Heart","Betabel, granada, limón, hierbabuena y agua.","Beet, pomegranate, lime, mint and water.",[["Con betabel, que trae nitratos naturales","With beet, which has natural nitrates"],["Pensado para acompañar una alimentación que cuida tu corazón","Made to go with a heart-healthy way of eating"]]],
+    ["Calm & Bloom","Manzanilla, lavanda culinaria, limón, hierbabuena y agua.","Chamomile, culinary lavender, lime, mint and water.",[["Una infusión para un momento de calma","An infusion for a calm moment"],["Sin cafeína","Caffeine-free"]]]
   ],
   smoothies:[
-    ["Verde Detox","Espinaca, pepino, manzana verde, limón y agua.","Spinach, cucumber, green apple, lime and water.",[["Salud digestiva (fibra natural)","Digestive health (natural fiber)"],["Bienestar general (nutrientes vegetales)","General wellness (plant nutrients)"]]],
-    ["Berry Vital","Fresas, arándanos, yogurt natural sin azúcar y agua.","Strawberries, blueberries, plain unsweetened yogurt and water.",[["Salud del corazón (antioxidantes)","Heart health (antioxidants)"],["Saciedad (apoya el control del apetito)","Satiety (helps control appetite)"]]],
-    ["Tropical Mango","Mango, piña, yogurt natural sin azúcar y agua.","Mango, pineapple, plain unsweetened yogurt and water.",[["Sistema inmunitario (vitamina C natural)","Immune system (natural vitamin C)"],["Energía natural (nutrientes de la fruta)","Natural energy (fruit nutrients)"]]],
-    ["Con Proteína","Plátano, avena, leche y proteína en polvo sin azúcar añadida.","Banana, oats, milk and protein powder with no added sugar.",[["Mantenimiento muscular (proteína)","Muscle maintenance (protein)"],["Saciedad (control del apetito)","Satiety (appetite control)"],["Colesterol saludable (fibra de avena)","Healthy cholesterol (oat fiber)"]]]
+    ["Verde Detox","Espinaca, pepino, manzana verde, limón y agua.","Spinach, cucumber, green apple, lime and water.",[["Con fibra natural de verduras y manzana","With natural fiber from vegetables and apple"],["Con nutrientes vegetales","With plant nutrients"]]],
+    ["Berry Vital","Fresas, arándanos, yogurt natural sin azúcar y agua.","Strawberries, blueberries, plain unsweetened yogurt and water.",[["Fresas y arándanos con antioxidantes","Strawberries and blueberries with antioxidants"],["El yogurt aporta proteína","The yogurt adds protein"]]],
+    ["Tropical Mango","Mango, piña, yogurt natural sin azúcar y agua.","Mango, pineapple, plain unsweetened yogurt and water.",[["Vitamina C de la fruta, que apoya el funcionamiento normal del sistema inmune","Vitamin C from the fruit, which supports the normal function of the immune system"],["Fruta natural, sin azúcar añadida","Real fruit, no added sugar"]]],
+    ["Con Proteína","Plátano, avena, leche y proteína en polvo sin azúcar añadida.","Banana, oats, milk and protein powder with no added sugar.",[["Aporta proteína","Adds protein"],["Te ayuda a llegar satisfecho a tu siguiente comida","Helps you stay full until your next meal"],["Con avena, fuente de fibra","With oats, a source of fiber"]]]
   ]
 };
 let lang = "es", tip = 0;
@@ -612,6 +642,22 @@ combo.addEventListener("change", pintar);
 document.querySelectorAll(".idioma button").forEach(b => b.onclick = () => ponerIdioma(b.dataset.lang));
 $("#otro").onclick = () => $("#tip").textContent = TXT[lang].tips[tip = (tip + 1) % TXT[lang].tips.length];
 $("#club-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("output").textContent = TXT[lang].listo; };
+
+// Cuenta regresiva: 1 de enero de 2027, 6:00 a.m. en California.
+// En enero California usa la hora estándar del Pacífico (UTC−8), así que son las 14:00 UTC.
+const APERTURA = Date.UTC(2027, 0, 1, 14, 0, 0);
+const contar = () => {
+  const falta = APERTURA - Date.now();
+  if (falta <= 0) {
+    $("#cuenta").innerHTML = `<p class="cuenta-tit">${lang === "en" ? "We're open! Order from 6 a.m. to 3 p.m." : "¡Ya abrimos! Pide de 6 a.m. a 3 p.m."}</p>`;
+    return;
+  }
+  $("#cd-d").textContent = Math.floor(falta / 86400000);
+  $("#cd-h").textContent = Math.floor(falta % 86400000 / 3600000);
+  $("#cd-m").textContent = Math.floor(falta % 3600000 / 60000);
+};
+contar();
+setInterval(contar, 30000);
 
 let guardado = null;
 try { guardado = localStorage.getItem("abu-lang"); } catch {}
