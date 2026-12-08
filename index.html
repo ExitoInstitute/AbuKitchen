@@ -368,6 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap"><span data-en="ABU · Healthy Mexican Kitchen · Opening January 2027">ABU · Healthy Mexican Kitchen · Abrimos en enero de 2027</span><span data-en="Pick up at the kitchen or get it delivered">Recoge en la cocina o pide a domicilio</span></div>
 </footer>
 
+<script src="nutricion.js"></script>
 <script>
 // Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
 // Cada opción es "texto" (igual en los dos idiomas: nombres de platillos) o ["español", "inglés"].
@@ -437,6 +438,10 @@ const pintar = () => {
     return v.length ? `<dt>${t[g]}</dt><dd>${v.join(", ")}</dd>` : "";
   }).join("") + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
   $("#total").textContent = t.precio;
+  // Nutrición del plato (sin los extras, que son productos aparte); "—" mientras falten datos
+  const claves = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra").map(i => `${i.name}:${i.value}`);
+  const n = totalNutri(claves), b = document.querySelectorAll(".nutri b");
+  [n && Math.round(n.kcal), n && `${Math.round(n.prot)} g`, n && `${Math.round(n.azucar)} g`].forEach((v, k) => b[k].textContent = n ? v : "—");
   const plato = form.querySelector('[name="platillo"]:checked').value;
   Object.assign($("#foto-plato"), { src: `assets/menu/${slug(plato)}.jpg`, alt: plato });
 };
