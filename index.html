@@ -155,10 +155,18 @@ legend{font-weight:800;margin-bottom:10px}
 .bebida img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:12px}
 
 /* íconos de lo que va eligiendo (iconos.js) */
-.mi-plato{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;padding:14px 10px;border:2px dashed #e4e4dc;border-radius:16px;margin-bottom:16px}
+.mi-plato{padding:14px 10px;border:2px dashed #e4e4dc;border-radius:16px;margin-bottom:16px}
+/* base: siempre 6 (platillo, proteína, arroz, frijoles, salsa, acompañamiento) en 3 × 2 */
+.mi-plato .base{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4px}
+/* ingredientes adicionales y extras: íconos chicos, filas centradas */
+.mi-plato p{margin:12px 0 6px;padding-top:10px;border-top:1px solid #eee;font-size:.72rem;font-weight:800;color:var(--verde);text-align:center}
+.mi-plato .chicos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px}
+.mi-plato .chicos figure{width:62px}
+.mi-plato .chicos svg{width:28px;height:28px}
+.mi-plato .chicos figcaption{min-height:0}
 .mi-plato:empty{display:none}
 .mi-plato figure{margin:0;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;font-size:.72rem;line-height:1.15;color:#55554b}
-.mi-plato svg{width:44px;height:44px;display:block}
+.mi-plato svg{display:block}
 .mi-plato figcaption{min-height:2.3em}
 .mi-plato .nuevo{animation:entra .35s ease-out}
 @keyframes entra{from{transform:scale(.3) translateY(-12px);opacity:0}to{transform:none;opacity:1}}
@@ -175,8 +183,8 @@ legend{font-weight:800;margin-bottom:10px}
 .armador .ops span{display:flex;align-items:center;justify-content:center;height:100%;padding:.35em .6em;font-size:.88rem;line-height:1.2;text-align:center;white-space:nowrap}
 .ticket{padding:18px}
 .foto-plato{aspect-ratio:16/10;margin-bottom:12px}
-.mi-plato{gap:10px 4px;padding:10px 8px;margin-bottom:12px}
-.mi-plato svg{width:36px;height:36px}
+.mi-plato{padding:10px 8px;margin-bottom:12px}
+.mi-plato .base svg{width:36px;height:36px}
 .mi-plato figure{font-size:.68rem}
 .ticket h3{font-size:1.25rem;margin-bottom:6px}
 .ticket dl{margin-bottom:10px;font-size:.92rem}
@@ -206,6 +214,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .retrato{max-width:300px}
   .secundario{display:block;margin:14px 0 0}
 }
+/* textos centrados: inicio, pasos del plan y "Más del menú" */
+.hero .wrap>div:first-child{text-align:center}
+.hero .wrap>div:first-child p{margin-inline:auto}
+.plan li{text-align:center}
+.mas .cols>div{text-align:center}
+.mas ul li{justify-content:center}
+/* listas con foto: el bloque va centrado, pero fotos y nombres alineados entre sí */
+.mas ul:has(img){display:inline-grid;text-align:left}
+.mas ul:has(img) li{justify-content:flex-start}
+.mas .portada{margin-inline:auto}
+
 /* celular: fotos de portada del menú más bajas y pasos del plan alineados */
 @media (max-width:900px){ .mas .portada{aspect-ratio:16/9;max-height:200px} }
 .plan h3{min-height:2.3em}
@@ -469,10 +488,7 @@ for (const [g, lista] of Object.entries(BEBIDAS))
 const elegido = g => [...form.querySelectorAll(`[name="${g}"]:checked`)].map(i => i.nextElementSibling.textContent.replace("+ ", ""));
 const pintar = () => {
   const t = TXT[lang];
-  $("#resumen").innerHTML = ["extra"].map(g => {
-    const v = elegido(g);
-    return v.length ? `<dt>${t[g]}</dt><dd>${v.join(", ")}</dd>` : "";
-  }).join("") + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
+  $("#resumen").innerHTML = combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "";
   $("#total").textContent = t.precio;
   // Nutrición del plato (sin los extras, que son productos aparte); "—" mientras falten datos
   const claves = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra").map(i => `${i.name}:${i.value}`);
@@ -486,11 +502,15 @@ const pintar = () => {
 // Íconos dibujados de lo elegido; los recién agregados entran con animación
 let yaVistos = null;
 const pintarIconos = () => {
-  const elegidos = [...form.querySelectorAll("input:checked")].filter(i => i.name !== "extra")
-    .map(i => ({ k: `${i.name}:${i.value}`, nombre: i.nextElementSibling.textContent })).filter(x => ICONOS[x.k]);
-  $(".mi-plato").innerHTML = elegidos.map(x =>
-    `<figure class="${!yaVistos || yaVistos.has(x.k) ? "" : "nuevo"}">${ICONOS[x.k]}<figcaption>${x.nombre}</figcaption></figure>`).join("");
-  yaVistos = new Set(elegidos.map(x => x.k));
+  const t = TXT[lang];
+  const sel = g => [...form.querySelectorAll(`[name="${g}"]:checked`)]
+    .map(i => ({ k: `${g}:${i.value}`, nombre: i.nextElementSibling.textContent.replace("+ ", "") }));
+  const fig = x => `<figure class="${!yaVistos || yaVistos.has(x.k) ? "" : "nuevo"}">${ICONOS[x.k] || ""}<figcaption>${x.nombre}</figcaption></figure>`;
+  const base = ["platillo", "proteína", "arroz", "frijoles", "salsa", "acomp"].flatMap(sel);
+  const grupo = (titulo, lista) => lista.length ? `<p>${titulo}</p><div class="chicos">${lista.map(fig).join("")}</div>` : "";
+  const tops = sel("topping"), ext = sel("extra");
+  $(".mi-plato").innerHTML = `<div class="base">${base.map(fig).join("")}</div>` + grupo(t.topping, tops) + grupo(t.extra, ext);
+  yaVistos = new Set([...base, ...tops, ...ext].map(x => x.k));
 };
 
 const ponerIdioma = l => {

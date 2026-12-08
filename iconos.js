@@ -56,6 +56,15 @@ const ICONOS = (() => {
     "acomp:Fruta": svg(`<path d="M7 18a17 17 0 0 0 34 0z" fill="#E8505B"/><path d="M7 18a17 17 0 0 0 34 0" stroke="#5E8C3A" stroke-width="4"/>${puntos("#26261F", [[18, 24], [24, 27], [30, 24]])}`),
     "acomp:Verduras": svg(`<path d="M27 12c5 0 9 4 8 9L14 40c-3 2-7-2-5-5l13-21c1-1 3-2 5-2z" fill="#F08A2E"/><path d="M30 13c1-5 4-7 8-7-1 4-3 6-6 8M32 15c4-2 8-1 10 2-4 2-7 1-9 0" fill="#5E8C3A"/><path d="M17 30l4 2M21 24l4 2M25 18l3 2" stroke="#C9661F"/>`),
     "acomp:Ensalada": svg(tazon(hojas("#A6C85A") + `<circle cx="30" cy="18" r="4" fill="#E04B3F"/>`)),
+    // "Sin" arroz o frijoles: tazón vacío tachado, para que la cuadrícula siempre tenga 6
+    "arroz:Sin arroz": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
+    "frijoles:Sin frijoles": svg(tazon() + `<path d="M11 38L37 12" stroke="#BE5939" stroke-width="3"/>`),
+    // Extras
+    "extra:Sopa": svg(tazon(`<ellipse cx="24" cy="24" rx="17" ry="4" fill="#E8B64B"/>`) + `<path d="M18 16c-2-3 2-5 0-8M24 16c-2-3 2-5 0-8M30 16c-2-3 2-5 0-8" stroke="#8a8a80"/>`),
+    "extra:Agua fresca": svg(`<path d="M13 10h22l-3 30H16z" fill="#fff"/><path d="M14.5 18h19l-2 21h-15z" fill="#C2185B"/><circle cx="34" cy="11" r="6" fill="#B5D26A"/><path d="M34 5v12M28 11h12" stroke="#7FA650" stroke-width="1.3"/>`),
+    "extra:Jugo": svg(`<path d="M13 10h22l-3 30H16z" fill="#fff"/><path d="M14.5 17h19l-2 22h-15z" fill="#7FA650"/><path d="M30 10c2-5 6-6 9-5-1 4-4 6-9 5" fill="#5E8C3A"/>`),
+    "extra:Smoothie": svg(`<path d="M13 12h22l-3 28H16z" fill="#fff"/><path d="M13.6 16h20.8l-2.6 23h-15.6z" fill="#F29BB2"/><path d="M14 16c3-3 6 0 9-2s7 1 11-1" stroke="#26261F"/><path d="M27 16l5-12h4" stroke="#BE5939" stroke-width="3"/>`),
+    "extra:Postre": svg(`<path d="M12 36l4-18h16l4 18z" fill="#F5D35C"/><path d="M16 18h16l1 4c-3 2-15 2-18 0z" fill="#B5651D"/><path d="M8 38h32" stroke-width="3"/>`),
   };
 })();
 
