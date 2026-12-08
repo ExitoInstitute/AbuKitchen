@@ -664,7 +664,7 @@ for (const [g, ops] of Object.entries(menu)) {
 }
 for (const [g, lista] of Object.entries(BEBIDAS))
   $(`[data-bebidas="${g}"]`).innerHTML = lista.map(([n, ies, ien, apoya]) =>
-    `<article class="bebida"><img src="assets/menu/${slug(n)}.jpg" alt="${esc(n)}" width="640" height="640" loading="lazy"><h4>${esc(n)}</h4><p class="precio-item" data-precio="${esc(n)}"></p>
+    `<article class="bebida"><img src="assets/menu/${slug(n)}.jpg?v=2" alt="${esc(n)}" width="640" height="640" loading="lazy"><h4>${esc(n)}</h4><p class="precio-item" data-precio="${esc(n)}"></p>
       <p class="ing"><b data-en="Ingredients:">Ingredientes:</b> <span data-en="${esc(ien)}">${ies}</span></p>
       <ul>${apoya.map(([a, b]) => `<li data-en="${esc(b)}">${a}</li>`).join("")}</ul>
       <span class="ctl" data-ctl="${esc(n)}" data-tipo="grande"></span></article>`).join("");
