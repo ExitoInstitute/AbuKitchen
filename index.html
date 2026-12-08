@@ -147,6 +147,14 @@ legend{font-weight:800;margin-bottom:10px}
 .mas .pronto-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--turquesa-cl);color:var(--verde);font:800 .8rem Figtree,sans-serif;vertical-align:middle}
 .mas .cols{grid-template-columns:repeat(4,1fr)}
 
+/* imágenes del menú (ilustrativas) */
+.foto-plato{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:16px;background:var(--hoja)}
+.mas ul li{display:flex;align-items:center;gap:12px}
+.mas ul li img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.mas .portada{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:14px}
+.bebida img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.ilustrativas{margin-top:24px;font-size:.85rem;color:#6a705f}
+
 /* club */
 .club{text-align:center}
 .club ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 26px;font-weight:600}
@@ -229,6 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <fieldset><legend data-en="Anything else?">¿Algo más?</legend><div class="ops" data-g="extra"></div></fieldset>
       </form>
       <aside class="ticket" aria-live="polite">
+        <img id="foto-plato" class="foto-plato" src="assets/menu/tacos.jpg" alt="Tacos" width="640" height="640">
         <h3 data-en="Your order">Tu pedido</h3>
         <dl id="resumen"></dl>
         <div class="nutri" aria-label="Información nutricional" data-en-aria="Nutrition facts">
@@ -237,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <label class="combo"><input type="checkbox" id="combo"><span data-en="&lt;b&gt;Take your dinner home&lt;/b&gt;&lt;br&gt;Add another dish for tonight, ready to heat, and get a discount."><b>Llévate tu cena</b><br>Agrega otro platillo para la noche, listo para calentar, y te damos descuento.</span></label>
         <div class="precio"><span>Total</span><span id="total"></span></div>
         <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
-        <p class="nota" data-en="Prices and nutrition facts coming soon. Online ordering opens in January.">Precios y datos nutricionales muy pronto. Pedidos en línea al abrir en enero.</p>
+        <p class="nota" data-en="Prices and nutrition facts coming soon. Online ordering opens in January. Illustrative images.">Precios y datos nutricionales muy pronto. Pedidos en línea al abrir en enero. Imágenes ilustrativas.</p>
       </aside>
     </div>
   </div>
@@ -247,11 +256,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <h2 id="t-mas" data-en="More on the menu">Más del menú</h2>
     <div class="cols">
-      <div><h3><span data-en="Healthy tamales">Tamales saludables</span><span class="pronto-tag" data-en="Coming soon">Muy pronto</span></h3><ul><li>Pollo</li><li>Res</li><li>Queso con jalapeños</li><li><span data-en="De desayuno (egg, chorizo or ham)">De desayuno (huevo, chorizo o jamón)</span></li><li>Dulce</li><li>Verduras</li></ul><p class="nota"><a href="#club" data-en="Let me know when they're here">Avísame cuando lleguen</a></p></div>
-      <div><h3 data-en="Soups">Sopas</h3><ul><li>Sopa de pollo</li><li>Albóndigas</li><li>Barbacoa</li><li>Mariscos</li></ul></div>
-      <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li>Barra de proteína</li><li>Flan</li><li>Arroz con leche</li></ul></div>
-      <div><h3 data-en="Hot drinks">Bebidas calientes</h3><ul><li>Café de olla</li><li>Café regular</li><li>Café descafeinado</li><li>Chocolate caliente</li></ul></div>
+      <div><h3><span data-en="Healthy tamales">Tamales saludables</span><span class="pronto-tag" data-en="Coming soon">Muy pronto</span></h3><img class="portada" src="assets/menu/tamales.jpg" alt="Tamales" width="640" height="427" loading="lazy"><ul><li>Pollo</li><li>Res</li><li>Queso con jalapeños</li><li><span data-en="De desayuno (egg, chorizo or ham)">De desayuno (huevo, chorizo o jamón)</span></li><li>Dulce</li><li>Verduras</li></ul><p class="nota"><a href="#club" data-en="Let me know when they're here">Avísame cuando lleguen</a></p></div>
+      <div><h3 data-en="Soups">Sopas</h3><ul><li><img src="assets/menu/sopa-de-pollo.jpg" alt="Sopa de pollo" width="64" height="64" loading="lazy">Sopa de pollo</li><li><img src="assets/menu/albondigas.jpg" alt="Albóndigas" width="64" height="64" loading="lazy">Albóndigas</li><li><img src="assets/menu/barbacoa.jpg" alt="Barbacoa" width="64" height="64" loading="lazy">Barbacoa</li><li><img src="assets/menu/mariscos.jpg" alt="Mariscos" width="64" height="64" loading="lazy">Mariscos</li></ul></div>
+      <div><h3 data-en="Healthy desserts">Postres saludables</h3><ul><li><img src="assets/menu/barra-de-proteina.jpg" alt="Barra de proteína" width="64" height="64" loading="lazy">Barra de proteína</li><li><img src="assets/menu/flan.jpg" alt="Flan" width="64" height="64" loading="lazy">Flan</li><li><img src="assets/menu/arroz-con-leche.jpg" alt="Arroz con leche" width="64" height="64" loading="lazy">Arroz con leche</li></ul></div>
+      <div><h3 data-en="Hot drinks">Bebidas calientes</h3><img class="portada" src="assets/menu/bebidas-calientes.jpg" alt="Café de olla y chocolate caliente" data-en-alt="Café de olla and chocolate caliente" width="640" height="427" loading="lazy"><ul><li>Café de olla</li><li>Café regular</li><li>Café descafeinado</li><li>Chocolate caliente</li></ul></div>
     </div>
+    <p class="ilustrativas" data-en="Illustrative images.">Imágenes ilustrativas.</p>
   </div>
 </section>
 
@@ -264,6 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="avisos">
       <span data-en="Nutritional benefits, not medical treatments.">Beneficios nutricionales, no tratamientos médicos.</span>
       <span data-en="Fruit contains natural sugars; check carbohydrates per serving.">Las frutas contienen azúcares naturales; verificar carbohidratos por porción.</span>
+      <span data-en="Illustrative images.">Imágenes ilustrativas.</span>
     </div>
   </div>
 </section>
@@ -402,6 +413,8 @@ let lang = "es", tip = 0;
 const $ = s => document.querySelector(s);
 const form = $("#arma-form"), combo = $("#combo");
 const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+// "Oat & Berry Heart" -> "oat-berry-heart", "Chía Vida" -> "chia-vida": nombre del archivo en assets/menu
+const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 for (const [g, ops] of Object.entries(menu)) {
   const tipo = MULTI.includes(g) ? "checkbox" : "radio", mas = g === "extra" ? "+ " : "";
@@ -412,7 +425,7 @@ for (const [g, ops] of Object.entries(menu)) {
 }
 for (const [g, lista] of Object.entries(BEBIDAS))
   $(`[data-bebidas="${g}"]`).innerHTML = lista.map(([n, ies, ien, apoya]) =>
-    `<article class="bebida"><h4>${esc(n)}</h4>
+    `<article class="bebida"><img src="assets/menu/${slug(n)}.jpg" alt="${esc(n)}" width="640" height="640" loading="lazy"><h4>${esc(n)}</h4>
       <p class="ing"><b data-en="Ingredients:">Ingredientes:</b> <span data-en="${esc(ien)}">${ies}</span></p>
       <ul>${apoya.map(([a, b]) => `<li data-en="${esc(b)}">${a}</li>`).join("")}</ul></article>`).join("");
 
@@ -424,6 +437,8 @@ const pintar = () => {
     return v.length ? `<dt>${t[g]}</dt><dd>${v.join(", ")}</dd>` : "";
   }).join("") + (combo.checked ? `<dt>${t.cena}</dt><dd>${t.conDesc}</dd>` : "");
   $("#total").textContent = t.precio;
+  const plato = form.querySelector('[name="platillo"]:checked').value;
+  Object.assign($("#foto-plato"), { src: `assets/menu/${slug(plato)}.jpg`, alt: plato });
 };
 
 const ponerIdioma = l => {
