@@ -14,9 +14,9 @@
 }
 *{box-sizing:border-box;margin:0}
 body{font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--hoja)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 2px #fff}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.1;color:var(--verde)}
 h2{font-size:clamp(2rem,4.2vw,3.1rem)}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
@@ -39,13 +39,13 @@ html{scroll-padding-top:90px}
 .mini .hoja b{font-size:1.2rem}
 .mini .arriba,.mini .giro-arriba{border-radius:6px 6px 0 0}
 .mini .abajo,.mini .giro-abajo{border-radius:0 0 6px 6px}
-.mini .flip small{font-size:.58rem;color:#55554b;font-weight:600}
+.mini .flip small{font-size:.68rem;color:#55554b;font-weight:600}
 header nav a,.der .btn{white-space:nowrap}
 @media (max-width:1200px){ header nav{gap:14px;font-size:.92rem} .der .btn{display:none} }
-@media (max-width:520px){ .cuenta-txt{font-size:.62rem} .mini .hoja{width:28px} .mini .flip{--alto:30px} .mini .hoja b{font-size:1.05rem} header img{width:48px} }
+@media (max-width:520px){ .cuenta-txt{font-size:.7rem;white-space:normal;text-align:center;line-height:1.2} .mini .flip small{font-size:.62rem} .mini .hoja{width:28px} .mini .flip{--alto:30px} .mini .hoja b{font-size:1.05rem} header img{width:48px} }
 
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-header img{width:60px}
+header img{width:60px;height:auto}
 header nav{display:flex;gap:22px;font-weight:600}
 header nav a{text-decoration:none}
 header nav a:hover{color:var(--barro)}
@@ -80,9 +80,9 @@ legend{font-weight:800;margin-bottom:10px}
 .ops{display:flex;flex-wrap:wrap;gap:8px}
 .ops label{position:relative}
 .ops input{position:absolute;opacity:0;inset:0}
-.ops span{display:block;padding:.5em 1em;border-radius:999px;border:2px solid rgba(255,255,255,.55);cursor:pointer;font-weight:600}
+.ops span{display:block;padding:.5em 1em;border-radius:999px;border:2px solid rgba(255,255,255,.85);cursor:pointer;font-weight:600}
 .ops input:checked+span{background:#fff;border-color:#fff;color:var(--barro)}
-.ops input:focus-visible+span{outline:3px solid var(--verde);outline-offset:2px}
+.ops input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .ticket{position:sticky;top:20px;background:#fff;color:var(--tinta);border-radius:22px;padding:26px}
 .ticket h3{font-size:1.5rem;margin-bottom:12px}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:16px}
@@ -210,7 +210,7 @@ legend{font-weight:800;margin-bottom:10px}
 
 /* agregar sopas, postres y bebidas al pedido */
 .mas ul li .mas-add{margin-left:auto}
-.mas-add{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1.1rem/1 "Nunito Sans",sans-serif;cursor:pointer}
+.mas-add{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1.1rem/1 "Nunito Sans",sans-serif;cursor:pointer}
 .mas-add:hover{background:var(--suave)}
 .mas-add.on,.add-btn.on{background:var(--verde);border-color:var(--verde);color:#fff}
 .add-btn{margin-top:12px;padding:.45em 1.1em;border-radius:999px;border:2px solid var(--barro);background:#fff;color:var(--barro);font:800 .88rem "Nunito Sans",sans-serif;cursor:pointer}
@@ -251,11 +251,11 @@ legend{font-weight:800;margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){ .girando .giro-arriba,.girando .giro-abajo{animation:none;visibility:hidden} }
 /* formulario de la Familia Fundadora */
 .club form{max-width:720px;margin:0 auto}
-.club input,.club select{padding:.85em 1.1em;border-radius:999px;border:2px solid #cfd6c0;font:inherit;background:#fff;min-width:200px}
+.club input,.club select{padding:.85em 1.1em;border-radius:999px;border:2px solid #858a79;font:inherit;background:#fff;min-width:200px}
 
 /* precios */
 .ops span .n{font-style:normal}
-.ops span small{margin-left:6px;font-weight:600;opacity:.85}
+.ops span small{margin-left:6px;font-weight:600}
 .precio-item{font-weight:800;color:var(--verde)}
 .mas ul li .precio-item{margin-left:auto;padding-left:10px}
 .mas ul li .ctl{margin-left:10px}
@@ -263,7 +263,7 @@ legend{font-weight:800;margin-bottom:10px}
 
 /* cantidades, aviso de lo ya elegido, envío y barra del celular */
 .paso{display:inline-flex;align-items:center;gap:8px}
-.paso button{width:30px;height:30px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1rem/1 "Nunito Sans",sans-serif;cursor:pointer}
+.paso button{width:40px;height:40px;border-radius:50%;border:2px solid var(--verde);background:#fff;color:var(--verde);font:800 1rem/1 "Nunito Sans",sans-serif;cursor:pointer}
 .paso button:hover{background:var(--suave)}
 .paso b{min-width:1.4em;text-align:center;font-weight:800}
 .bebida .paso{margin-top:12px}
@@ -286,9 +286,9 @@ legend{font-weight:800;margin-bottom:10px}
 .para{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
 .para label{position:relative}
 .para input{position:absolute;opacity:0;inset:0}
-.para span{display:block;text-align:center;padding:.5em .3em;border-radius:12px;border:2px solid #e4e4dc;font-weight:700;font-size:.82rem;white-space:nowrap;cursor:pointer}
+.para span{display:block;text-align:center;padding:.5em .3em;border-radius:12px;border:2px solid #858a79;font-weight:700;font-size:.82rem;white-space:nowrap;cursor:pointer}
 .para input:checked+span{border-color:var(--verde);background:var(--turquesa-cl);color:var(--verde)}
-.para input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
+.para input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
 .agregar-plato{width:100%;text-align:center;margin-bottom:16px;background:var(--verde);color:#fff}
 .agregar-plato:hover{background:#2f3b26}
 .lista-pedido{border-top:2px dashed #e4e4dc;padding-top:12px;margin-bottom:12px}
@@ -302,12 +302,12 @@ legend{font-weight:800;margin-bottom:10px}
 #lista .li-txt small{color:#6a705f;font-size:.76rem}
 #lista .li-precio{grid-area:precio;justify-self:end;font-weight:800}
 #lista .paso{grid-area:paso;justify-self:end}
-#lista .paso button{width:26px;height:26px;font-size:.9rem}
+#lista .paso button{width:36px;height:36px;font-size:.95rem}
 .vacio{text-align:center}
 
 /* cada platillo del pedido es una tarjeta que se puede editar */
 .quien{display:grid;gap:4px;margin-bottom:12px;font-size:.82rem;font-weight:700;color:#55554b}
-.quien input{padding:.55em .9em;border-radius:12px;border:2px solid #e4e4dc;font:inherit;font-weight:600;background:#fff}
+.quien input{padding:.55em .9em;border-radius:12px;border:2px solid #858a79;font:inherit;font-weight:600;background:#fff}
 .otro-plato{width:100%;text-align:center;margin-top:12px;background:#fff;color:var(--verde);border:2px solid var(--verde)}
 .otro-plato:hover{background:var(--turquesa-cl)}
 .otro-plato-form{display:block;margin:6px auto 14px;background:#fff;color:var(--verde)}
@@ -320,17 +320,26 @@ legend{font-weight:800;margin-bottom:10px}
 .paquete,.consejo{box-shadow:0 0 0 1px var(--linea),0 12px 28px -20px rgba(0,0,0,.35)}
 .bebidas{border-top:1px solid var(--linea)}
 
+button.li-txt{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.aviso button{background:none;border:0;color:#fff;font:inherit;font-weight:800;text-decoration:underline;margin-left:8px;cursor:pointer}
+@media (max-width:520px){ .armador .ops{grid-template-columns:1fr 1fr} .armador .ops span{white-space:normal;min-height:40px} }
+
 /* club */
 .club{text-align:center}
 .club ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 26px;font-weight:600}
 .club form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.club input{padding:.85em 1.1em;border-radius:999px;border:2px solid #cfd6c0;font:inherit;min-width:240px}
+.club input{padding:.85em 1.1em;border-radius:999px;border:2px solid #858a79;font:inherit;min-width:240px}
+.club .campo{display:grid;gap:4px;text-align:left;font-weight:700;font-size:.9rem}
+.club form{align-items:end}
 .club output{flex-basis:100%;color:var(--barro);font-weight:600}
 footer{background:var(--verde);color:#fff;padding:30px 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:900px){
-  header nav{display:none}
+  header{display:grid;grid-template-columns:auto 1fr auto;row-gap:6px;padding-bottom:6px}
+  header nav{grid-row:2;grid-column:1/-1;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);overflow-x:auto;justify-content:space-between;gap:16px;font-size:.88rem;padding:4px 0 2px;border-top:1px solid var(--linea)}
+  header nav a{padding:8px 0}
+  html{scroll-padding-top:150px;scroll-padding-bottom:90px}
   .hero .wrap,.armador .grid,.abu .wrap,.aprende .top{grid-template-columns:1fr}
   .ticket{position:static}
   .plan ol,.paquetes .cols,.aprende .cols,.mas .cols,.plato-sec{grid-template-columns:1fr}
@@ -385,10 +394,10 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 <div class="cabecera">
 <div class="wrap">
   <header>
-    <img src="assets/logo.png" alt="ABU, Healthy Mexican Kitchen">
+    <img src="assets/logo.png" width="60" height="64" alt="ABU, Healthy Mexican Kitchen">
     <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#bebidas" data-en="Drinks">Bebidas</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
     <div class="cuenta-cab" id="cuenta" aria-label="Cuenta regresiva para la apertura" data-en-aria="Countdown to opening">
-      <span class="cuenta-txt" data-en="We open Jan 1 · 6 a.m. (CA)">Abrimos el 1 de enero · 6 a.m. (CA)</span>
+      <span class="cuenta-txt" data-en="We open Jan 1 · 6 a.m. California time">Abrimos el 1 de enero · 6 a.m. hora de California</span>
       <div class="cuenta-cajas mini">
         <div class="flip" data-u="d"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="days">días</small></div>
         <div class="flip" data-u="h"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="hours">horas</small></div>
@@ -417,7 +426,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
       <a class="secundario" href="#club" data-en="or join the ABU Founding Family">o únete a la Familia Fundadora ABU</a>
     </div>
-    <img class="foto" src="assets/mesa.jpg" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada" data-en-alt="Table with tacos de asada, burritos, sopa de albóndigas, black beans, agua de jamaica and lemonade">
+    <img class="foto" src="assets/mesa.jpg" width="1200" height="960" fetchpriority="high" alt="Mesa con tacos de asada, burritos, sopa de albóndigas, frijoles negros, agua de jamaica y limonada" data-en-alt="Table with tacos de asada, burritos, sopa de albóndigas, black beans, agua de jamaica and lemonade">
   </div>
 </section>
 
@@ -449,7 +458,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
         <button type="button" class="btn otro-plato-form" data-otro data-en="Done. + Add another dish">Listo. + Agregar otro platillo</button>
         <p class="algo-mas"><span data-en="Anything else?">¿Algo más?</span> <a href="#menu" data-en="Add soups, desserts and drinks from the menu">Agrega sopas, postres y bebidas desde el menú</a></p>
       </form>
-      <aside class="ticket" id="pedido" aria-live="polite">
+      <aside class="ticket" id="pedido">
         <img id="foto-plato" class="foto-plato" src="assets/menu/tacos.jpg" alt="Tacos" width="640" height="640">
         <h3 id="editando-tit"></h3>
         <div class="mi-plato" aria-hidden="true"></div>
@@ -468,9 +477,9 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
           <button type="button" class="btn otro-plato" data-otro data-en="+ Add another dish">+ Agregar otro platillo</button>
           <p class="nota vacio" id="vacio" data-en="Add your first dish. You can add as many as you want, each one different.">Agrega tu primer platillo. Puedes agregar todos los que quieras, cada uno distinto.</p>
         </div>
-        <div class="precio"><span>Total</span><span id="total"></span></div>
+        <div class="precio" aria-live="polite" aria-atomic="true"><span>Total</span><span id="total"></span></div>
         <p class="envio" data-en="We deliver from our kitchen in Hayward (1025 A St) to Hayward and the Bay Area. The delivery fee depends on your area; you'll see it before you confirm.">Entregamos desde nuestra cocina en Hayward (1025 A St) a Hayward y el Área de la Bahía. El envío depende de tu zona y lo ves antes de confirmar.</p>
-        <a class="btn" href="#arma" data-en="Order now">Pedir ahora</a>
+        <button type="button" class="btn" id="pedir" data-en="Orders from January 1">Pedidos desde el 1 de enero</button>
         <p class="nota" data-en="Direct-order prices; delivery apps may cost more. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens January 1.">Precios de pedido directo; en apps de reparto pueden ser mayores. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea desde el 1 de enero.</p>
       </aside>
     </div>
@@ -580,17 +589,17 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       <li data-en="Every direct order counts">Cada pedido directo suma</li>
     </ul>
     <form id="club-form">
-      <label for="nom4" class="sr" data-en="Your name">Tu nombre</label>
-      <input id="nom4" type="text" placeholder="Tu nombre" data-en-ph="Your name" required autocomplete="given-name">
-      <label for="tel4" class="sr" data-en="WhatsApp or cell phone">WhatsApp o celular</label>
-      <input id="tel4" type="tel" placeholder="WhatsApp o celular" data-en-ph="WhatsApp or cell phone" required autocomplete="tel">
-      <label for="para4" class="sr" data-en="Who do you usually cook for?">¿Para quién cocinas casi siempre?</label>
+      <div class="campo"><label for="nom4" data-en="Your name">Tu nombre</label>
+      <input id="nom4" type="text" placeholder="Ej.: María" data-en-ph="E.g.: Maria" required autocomplete="given-name"></div>
+      <div class="campo"><label for="tel4" data-en="WhatsApp or cell phone">WhatsApp o celular</label>
+      <input id="tel4" type="tel" placeholder="Ej.: (510) 555-0123" data-en-ph="E.g.: (510) 555-0123" required autocomplete="tel"></div>
+      <div class="campo"><label for="para4" data-en="Who do you usually cook for?">¿Para quién cocinas casi siempre?</label>
       <select id="para4" required>
-        <option value="" data-en="Who do you usually cook for?">¿Para quién cocinas casi siempre?</option>
+        <option value="" data-en="Choose one">Elige una opción</option>
         <option value="solo" data-en="Just for me">Solo para mí</option>
         <option value="pareja" data-en="For my partner and me">En pareja</option>
         <option value="familia" data-en="Family with kids">Familia con niños</option>
-      </select>
+      </select></div>
       <button class="btn" data-en="Join">Unirme</button>
       <output aria-live="polite"></output>
     </form>
@@ -622,9 +631,9 @@ const menu = {
 };
 const MULTI = ["topping"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",platilloN:"Platillo",editandoTxt:"Editando",agregarPlato:"Agregar al pedido",paraCena:"Para la cena (−15 %)",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"¡Ya eres parte de la Familia Fundadora de ABU! 💚 Te mandamos el menú antes que nadie.",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",platilloN:"Platillo",editandoTxt:"Editando",agregarPlato:"Agregar al pedido",paraCena:"Para la cena (−15 %)",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"Gracias. El registro todavía no está activo: tus datos no se enviaron. Muy pronto podrás unirte aquí.",pedirPronto:"Los pedidos en línea abren el 1 de enero a las 6 a.m. Tu pedido queda guardado en este dispositivo.",recuperado:"Recuperamos tu pedido.",quitado:"se quitó del pedido.",deshacer:"Deshacer",unoMenos:"Uno menos",unoMas:"Uno más",editar:"Editar",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",platilloN:"Dish",editandoTxt:"Editing",agregarPlato:"Add to order",paraCena:"For dinner (−15%)",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"You're now part of the ABU Founding Family! 💚 We'll send you the menu before anyone else.",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",platilloN:"Dish",editandoTxt:"Editing",agregarPlato:"Add to order",paraCena:"For dinner (−15%)",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"Thank you. Sign-up isn't active yet: your details were not sent. Soon you'll be able to join here.",pedirPronto:"Online ordering opens January 1 at 6 a.m. Your order stays saved on this device.",recuperado:"We restored your order.",quitado:"was removed from your order.",deshacer:"Undo",unoMenos:"One less",unoMas:"One more",editar:"Edit",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
 };
 // Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
@@ -688,6 +697,7 @@ const pintar = () => {
   const n = totalNutri(claves), b = document.querySelectorAll(".nutri b");
   [n && `≈${Math.round(n.kcal)}`, n && `≈${Math.round(n.prot)} g`, n && `≈${Math.round(n.azucar)} g`].forEach((v, k) => b[k].textContent = n ? v : "—");
   pintarIconos();
+  try { localStorage.setItem("abu-pedido", JSON.stringify({ platos: pedido, extras: [...extras] })); } catch {}
   const plato = form.querySelector('[name="platillo"]:checked').value;
   Object.assign($("#foto-plato"), { src: `assets/menu/${slug(plato)}.jpg`, alt: plato });
 };
@@ -705,13 +715,14 @@ const pintarControles = () => document.querySelectorAll("[data-ctl]").forEach(el
       : `<button type="button" class="mas-add" data-mas="${a}" aria-label="${en ? "Add" : "Agregar"} ${a}">+</button>`;
 });
 let avisoTimer;
-const avisar = nombre => {
-  const t = TXT[lang], a = $("#aviso");
-  a.innerHTML = `<b>${nombre}</b> ${t.enPedido} <a href="#arma">${t.verPedido}</a>`;
+const mostrar = (html, ms = 3200) => {
+  const a = $("#aviso");
+  a.innerHTML = html;
   a.classList.add("visible");
   clearTimeout(avisoTimer);
-  avisoTimer = setTimeout(() => a.classList.remove("visible"), 3200);
+  avisoTimer = setTimeout(() => a.classList.remove("visible"), ms);
 };
+const avisar = nombre => mostrar(`<b>${nombre}</b> ${TXT[lang].enPedido} <a href="#arma">${TXT[lang].verPedido}</a>`);
 document.addEventListener("click", e => {
   const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
   if (!mas && !menos) return;
@@ -730,7 +741,7 @@ const actual = () => ({
   cena: document.querySelector('[name="para"]:checked').value === "cena",
 });
 const pedido = [{ ...actual(), cant: 1, quien: "" }];
-let editando = 0;
+let editando = 0, deshacer = null;
 const guardar = () => Object.assign(pedido[editando], actual(), { quien: $("#para-quien").value.trim() });
 // Pone en el armador lo que tiene una tarjeta, para editarla
 const cargar = i => {
@@ -751,9 +762,9 @@ const pintarLista = () => {
     const detalle = [x.arroz, x.frijoles, x.salsa, x.acomp, ...x.toppings].map((v, k) => etiqueta(["arroz", "frijoles", "salsa", "acomp"][k] || "topping", v)).join(", ");
     const quien = x.quien || `${t.platilloN} ${i + 1}`;
     return `<li class="li-plato${i === editando ? " activo" : ""}" data-editar="${i}"><span class="li-ico" aria-hidden="true">${ICONOS["platillo:" + x.platillo] || ""}</span>
-      <div class="li-txt"><b>${esc(quien)}: ${x.platillo} · ${etiqueta("proteína", x.proteina)}${i === editando ? `<span class="editando">${t.editandoTxt}</span>` : ""}</b><small>${detalle}${x.cena ? ` · ${t.paraCena}` : ""}</small></div>
+      <button type="button" class="li-txt" aria-label="${t.editar}: ${esc(quien)}, ${x.platillo}"><b>${esc(quien)}: ${x.platillo} · ${etiqueta("proteína", x.proteina)}${i === editando ? `<span class="editando">${t.editandoTxt}</span>` : ""}</b><small>${detalle}${x.cena ? ` · ${t.paraCena}` : ""}</small></button>
       <span class="li-precio">${dinero(precioLinea(x, hayAhora))}</span>
-      ${filaPaso(`data-pmenos="${i}" aria-label="${lang === "en" ? "One less" : "Uno menos"}"`, `data-pmas="${i}" aria-label="${lang === "en" ? "One more" : "Uno más"}"`, x.cant)}</li>`;
+      ${filaPaso(`data-pmenos="${i}" aria-label="${t.unoMenos}: ${esc(quien)}"`, `data-pmas="${i}" aria-label="${t.unoMas}: ${esc(quien)}"`, x.cant)}</li>`;
   });
   const extrasHtml = [...extras].map(([n, c]) => `<li><span class="li-ico" aria-hidden="true">${ICONOS["extra:" + n] || ""}</span>
       <div class="li-txt"><b>${n}</b></div><span class="li-precio">${dinero((PRECIOS.extra[n] || 0) * c)}</span>
@@ -778,12 +789,22 @@ document.addEventListener("click", e => {
   const mas = e.target.closest("[data-pmas]"), menos = e.target.closest("[data-pmenos]");
   if (mas || menos) {
     const i = +(mas || menos).dataset[mas ? "pmas" : "pmenos"];
+    const antes = { platos: structuredClone(pedido), editando }, quien = pedido[i].quien || `${TXT[lang].platilloN} ${i + 1}`;
     pedido[i].cant += mas ? 1 : -1;
     if (pedido[i].cant < 1) {
+      deshacer = antes;
+      mostrar(`<b>${esc(quien)}</b> ${TXT[lang].quitado} <button type="button" data-deshacer>${TXT[lang].deshacer}</button>`, 7000);
       pedido.splice(i, 1);
       if (!pedido.length) { form.reset(); $("#para-quien").value = ""; pedido.push({ ...actual(), cant: 1, quien: "" }); }
       cargar(Math.min(i < editando ? editando - 1 : editando, pedido.length - 1));
     } else pintar();
+    return;
+  }
+  if (e.target.closest("[data-deshacer]") && deshacer) {
+    pedido.splice(0, pedido.length, ...deshacer.platos);
+    cargar(deshacer.editando);
+    deshacer = null;
+    $("#aviso").classList.remove("visible");
     return;
   }
   const fila = e.target.closest("[data-editar]");
@@ -841,6 +862,7 @@ const ponerIdioma = l => {
 form.addEventListener("change", pintar);
 document.querySelectorAll(".idioma button").forEach(b => b.onclick = () => ponerIdioma(b.dataset.lang));
 $("#otro").onclick = () => $("#tip").textContent = TXT[lang].tips[tip = (tip + 1) % TXT[lang].tips.length];
+$("#pedir").onclick = () => mostrar(TXT[lang].pedirPronto, 7000);
 $("#club-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("output").textContent = TXT[lang].listo; };
 
 // Cuenta regresiva: 1 de enero de 2027, 6:00 a.m. en California.
@@ -874,10 +896,24 @@ const voltear = (u, nuevo) => {
 contar();
 setInterval(contar, 1000);
 
+// Si la persona recarga o vuelve después, recupera el pedido que estaba armando
+const inicial = JSON.stringify({ platos: pedido, extras: [] });
+let recuperado = false;
+try {
+  const g = localStorage.getItem("abu-pedido");
+  if (g && g !== inicial) {
+    const { platos, extras: ex } = JSON.parse(g);
+    pedido.splice(0, pedido.length, ...platos);
+    ex.forEach(([n, c]) => PRECIOS.extra[n] && extras.set(n, c));
+    cargar(0);
+    recuperado = true;
+  }
+} catch { pedido.splice(0, pedido.length, JSON.parse(inicial).platos[0]); extras.clear(); form.reset(); cargar(0); }
 let guardado = null;
 try { guardado = localStorage.getItem("abu-lang"); } catch {}
 // Primera visita: inglés si el navegador está en inglés; si no, español. Después, el idioma que eligió.
 ponerIdioma(guardado || ((navigator.language || "").startsWith("en") ? "en" : "es"));
+if (recuperado) mostrar(`${TXT[lang].recuperado} <a href="#pedido">${TXT[lang].verPedido}</a>`, 6000);
 </script>
 </body>
 </html>
