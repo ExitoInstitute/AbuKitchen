@@ -99,7 +99,7 @@ const ICONOS = (() => {
     "extra:Ruby Heart": vaso("#C2412E", `<path d="M33 7c4 0 7 3 6 7-1 3-4 5-6 5s-5-2-6-5c-1-4 2-7 6-7z" fill="#7A1730"/><path d="M33 7c0-2 1-4 3-5M33 7c-1-2-3-3-5-3" stroke="#5E8C3A" stroke-width="2"/><path d="M38 18l-5 13" stroke="#F08A2E" stroke-width="4"/>`),
     "extra:Calm & Bloom": vaso("#F5C238", `<path d="M30 6l4 6 4-6M31 14h6v6h-6z" fill="#F2C94C"/><path d="M30 6l4 6 4-6" stroke="#5E8C3A" stroke-width="2"/><circle cx="21" cy="27" r="3" fill="#fff" stroke-width="1"/><circle cx="21" cy="27" r="1.2" fill="#F2C94C" stroke="none"/>`),
     // Smoothies
-    "extra:Verde Detox": licuado("#7FB24A", `<path d="M33 30c4-4 9-3 10 0-3 4-7 4-10 0z" fill="#5E8C3A"/>`),
+    "extra:Verde Vital": licuado("#7FB24A", `<path d="M33 30c4-4 9-3 10 0-3 4-7 4-10 0z" fill="#5E8C3A"/>`),
     "extra:Berry Vital": licuado("#E8789A", `<path d="M35 28c4 0 6 3 5 6-1 3-3 5-5 5s-4-2-5-5c-1-3 1-6 5-6z" fill="#E04B3F"/><path d="M33 28l2-2 2 2" stroke="#5E8C3A" stroke-width="2"/>`),
     "extra:Tropical Mango": licuado("#F2B02E", `<rect x="33" y="29" width="8" height="8" rx="2" fill="#F5C842" transform="rotate(10 37 33)"/>`),
     "extra:Con Proteína": licuado("#E3CBA8", `<circle cx="37" cy="33" r="5" fill="#FBF0C4"/>${puntos("#B8A06A", [[36, 32], [38, 34], [37, 31]])}`),

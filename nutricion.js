@@ -62,12 +62,12 @@ const NUTRI = {
   "extra:Chía Vida": { kcal: 52, prot: 1.7, azucar: 0.3 },        // chía 10 g + limón + hierbabuena
   "extra:Tamarindo Fresh": { kcal: 75, prot: 0.8, azucar: 17 },   // pulpa de tamarindo 30 g (azúcar natural de la fruta)
   // Jugos de bienestar: 16 oz
-  "extra:Green Balance": { kcal: 45, prot: 2.2, azucar: 4 },      // pepino 150 g + espinaca 30 g + apio 60 g + limón + jengibre
-  "extra:Oat & Berry Heart": { kcal: 190, prot: 9.5, azucar: 8 }, // avena 20 g + arándanos 75 g + leche de soya sin azúcar 200 ml + canela
+  "extra:Green Balance": { kcal: 100, prot: 2.8, azucar: 13 },    // espinaca 30 g + pepino 150 g + apio 60 g + manzana verde 100 g + jengibre 5 g
+  "extra:Oat & Berry Heart": { kcal: 205, prot: 6.4, azucar: 6 }, // frutos rojos 100 g + avena 20 g + chía 10 g + linaza 7 g
   "extra:Ruby Heart": { kcal: 140, prot: 2.8, azucar: 22 },       // betabel 100 g + zanahoria 100 g + manzana 100 g + limón (receta confirmada)
   "extra:Calm & Bloom": { kcal: 160, prot: 2.3, azucar: 30 },     // piña 120 g + mango 100 g + maracuyá 40 g + infusión de manzanilla (receta confirmada)
   // Smoothies: 16 oz (recetas por confirmar)
-  "extra:Verde Detox": { kcal: 80, prot: 1.7, azucar: 12 },       // espinaca 30 g + pepino 100 g + manzana verde 100 g + limón
+  "extra:Verde Vital": { kcal: 80, prot: 1.7, azucar: 12 },       // espinaca 30 g + pepino 100 g + manzana verde 100 g + limón
   "extra:Berry Vital": { kcal: 165, prot: 6.5, azucar: 19 },      // fresas 100 g + arándanos 75 g + yogurt natural sin azúcar 150 g
   "extra:Tropical Mango": { kcal: 205, prot: 6.6, azucar: 31 },   // mango 120 g + piña 80 g + yogurt natural sin azúcar 150 g
   "extra:Con Proteína": { kcal: 450, prot: 37.5, azucar: 26 },    // plátano 100 g + avena 30 g + leche 250 ml + proteína en polvo 30 g

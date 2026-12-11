@@ -17,7 +17,7 @@ const PRECIOS = {
     "Café de olla": 3.99, "Café regular": 2.99, "Café descafeinado": 2.99, "Chocolate caliente": 4.49,
     "Jamaica Vital": 4.49, "Pepino Fresh": 4.49, "Chía Vida": 4.49, "Tamarindo Fresh": 4.49,
     "Green Balance": 8.99, "Oat & Berry Heart": 8.99, "Ruby Heart": 8.99, "Calm & Bloom": 8.99,
-    "Verde Detox": 8.49, "Berry Vital": 8.49, "Tropical Mango": 8.49, "Con Proteína": 9.99,
+    "Verde Vital": 8.49, "Berry Vital": 8.49, "Tropical Mango": 8.49, "Con Proteína": 9.99,
     "Tamal de pollo": 3.99, "Tamal de res": 3.99, "Tamal de queso con jalapeños": 3.99,
     "Tamal de desayuno": 3.99, "Tamal dulce": 3.99, "Tamal de verduras": 3.99,
   },

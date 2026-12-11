@@ -28,21 +28,13 @@ section{padding:80px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 html{scroll-padding-top:90px}
-/* encabezado fijo con la cuenta regresiva */
+/* encabezado fijo */
 .cabecera{position:sticky;top:0;z-index:45;background:var(--hoja);box-shadow:0 6px 18px -14px rgba(0,0,0,.45)}
-.cuenta-cab{display:flex;flex-direction:column;align-items:center;gap:2px}
-.cuenta-txt{font-size:.72rem;font-weight:800;color:var(--verde);white-space:nowrap}
-.cuenta-cab .cuenta-tit{font-size:.9rem !important;color:var(--verde)}
-.cuenta-cajas.mini{gap:6px}
-.mini .flip{--alto:34px;gap:1px}
-.mini .hoja{width:32px;margin-top:2px;perspective:160px}
-.mini .hoja b{font-size:1.2rem}
-.mini .arriba,.mini .giro-arriba{border-radius:6px 6px 0 0}
-.mini .abajo,.mini .giro-abajo{border-radius:0 0 6px 6px}
-.mini .flip small{font-size:.68rem;color:#55554b;font-weight:600}
+.pronto-cab{display:flex;align-items:center;gap:10px;font:italic 600 1.2rem "Fraunces",Georgia,serif;color:var(--barro);white-space:nowrap}
+.pronto-cab::before,.pronto-cab::after{content:"";width:22px;height:2px;border-radius:2px;background:var(--turquesa)}
 header nav a,.der .btn{white-space:nowrap}
 @media (max-width:1200px){ header nav{gap:14px;font-size:.92rem} .der .btn{display:none} }
-@media (max-width:520px){ .cuenta-txt{font-size:.7rem;white-space:normal;text-align:center;line-height:1.2} .mini .flip small{font-size:.62rem} .mini .hoja{width:28px} .mini .flip{--alto:30px} .mini .hoja b{font-size:1.05rem} header img{width:48px} }
+@media (max-width:520px){ .pronto-cab{font-size:1rem;gap:6px} .pronto-cab::before,.pronto-cab::after{width:12px} header img{width:48px} }
 
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
 header img{width:60px;height:auto}
@@ -60,7 +52,7 @@ header nav a:hover{color:var(--barro)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.7rem,6.2vw,4.8rem)}
 .hero p{font-size:1.2rem;max-width:36ch;margin:18px 0 26px}
-.hero .lema{font:1.5rem "Fraunces",Georgia,serif;color:var(--barro);margin:14px 0 0}
+.hero .lema,.abu .lema{font:italic 600 1.5rem "Fraunces",Georgia,serif;color:var(--barro);margin:14px 0 0}
 .hero .foto{border-radius:12px;transform:rotate(2deg);box-shadow:0 30px 60px -30px rgba(47,61,37,.6)}
 .secundario{display:inline-block;margin-left:18px;font-weight:600;color:var(--verde)}
 
@@ -227,28 +219,6 @@ legend{font-weight:800;margin-bottom:10px}
 .aviso a{color:#fff;font-weight:800;margin-left:8px}
 @media (prefers-reduced-motion:reduce){.aviso{transition:none}}
 
-/* cuenta regresiva a la apertura */
-.cuenta{margin-top:26px}
-.cuenta-tit{font-weight:800;color:var(--verde);margin:0 auto 10px !important;max-width:none !important;font-size:1rem !important}
-/* marcador de hojas: cada unidad es una tarjeta con aros que se voltea al cambiar */
-.cuenta-cajas{display:flex;justify-content:center;gap:12px}
-.flip{--alto:92px;--c:var(--verde);display:flex;flex-direction:column;align-items:center;gap:6px}
-.flip:nth-child(even){--c:var(--barro)}
-.flip small{font-size:.8rem;color:#55554b;font-weight:600}
-.hoja{position:relative;width:78px;height:var(--alto);perspective:320px;margin-top:10px}
-.hoja>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--c);backface-visibility:hidden}
-.hoja b{position:absolute;left:0;right:0;height:var(--alto);line-height:var(--alto);text-align:center;font:800 2.6rem/var(--alto) "Fraunces",Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
-.arriba,.giro-arriba{top:0;border-radius:12px 12px 0 0;transform-origin:bottom}
-.abajo,.giro-abajo{bottom:0;border-radius:0 0 12px 12px;transform-origin:top}
-.abajo b,.giro-abajo b{top:calc(var(--alto) / -2)}
-.arriba{box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
-.giro-arriba,.giro-abajo{visibility:hidden}
-.girando .giro-arriba{visibility:visible;animation:baja-arriba .28s ease-in forwards}
-.girando .giro-abajo{visibility:visible;transform:rotateX(90deg);animation:baja-abajo .28s .28s ease-out forwards}
-@keyframes baja-arriba{to{transform:rotateX(-90deg)}}
-@keyframes baja-abajo{to{transform:rotateX(0)}}
-
-@media (prefers-reduced-motion:reduce){ .girando .giro-arriba,.girando .giro-abajo{animation:none;visibility:hidden} }
 /* formulario de la Familia Fundadora */
 .club form{max-width:720px;margin:0 auto}
 .club input,.club select{padding:.85em 1.1em;border-radius:999px;border:2px solid #858a79;font:inherit;background:#fff;min-width:200px}
@@ -331,6 +301,8 @@ button.li-txt{background:none;border:0;padding:0;font:inherit;color:inherit;text
 .club input{padding:.85em 1.1em;border-radius:999px;border:2px solid #858a79;font:inherit;min-width:240px}
 .club .campo{display:grid;gap:4px;text-align:left;font-weight:700;font-size:.9rem}
 .club form{align-items:end}
+.club .permiso{flex-basis:100%;display:flex;justify-content:center;align-items:center;gap:8px;font-size:.92rem}
+.club .permiso input{min-width:0;padding:0;width:20px;height:20px;accent-color:var(--verde)}
 .club output{flex-basis:100%;color:var(--barro);font-weight:600}
 footer{background:var(--verde);color:#fff;padding:30px 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -396,15 +368,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
   <header>
     <img src="assets/logo.png" width="60" height="64" alt="ABU, Healthy Mexican Kitchen">
     <nav aria-label="Principal" data-en-aria="Main"><a href="#arma" data-en="Build your plate">Arma tu plato</a><a href="#menu" data-en="Menu">Menú</a><a href="#bebidas" data-en="Drinks">Bebidas</a><a href="#paquetes" data-en="Packages">Paquetes</a><a href="#abu" data-en="Meet Abu">Conoce a Abu</a><a href="#aprende" data-en="Tips">Consejos</a></nav>
-    <div class="cuenta-cab" id="cuenta" aria-label="Cuenta regresiva para la apertura" data-en-aria="Countdown to opening">
-      <span class="cuenta-txt" data-en="We open Jan 1 · 6 a.m. California time">Abrimos el 1 de enero · 6 a.m. hora de California</span>
-      <div class="cuenta-cajas mini">
-        <div class="flip" data-u="d"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="days">días</small></div>
-        <div class="flip" data-u="h"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="hours">horas</small></div>
-        <div class="flip" data-u="m"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="min">min</small></div>
-        <div class="flip" data-u="s"><div class="hoja"><span class="arriba"><b>--</b></span><span class="abajo"><b>--</b></span><span class="giro-arriba"><b></b></span><span class="giro-abajo"><b></b></span></div><small data-en="sec">seg</small></div>
-      </div>
-    </div>
+    <p class="pronto-cab" data-en="Coming soon">Próximamente</p>
     <div class="der">
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button>
@@ -421,8 +385,8 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
   <div class="wrap">
     <div>
       <h1 id="t-hero" data-en="The taste of home, to go.">El sabor de casa, para llevar.</h1>
-      <p class="lema">More Life. Más Vida.</p>
-      <p data-en="Grandma's cooking, made healthy. Mexican food for working parents, made to order from 6 a.m. to 3 p.m.">La cocina de la abuela, ahora saludable. Comida mexicana para padres que trabajan, hecha al momento de 6 a.m. a 3 p.m.</p>
+      <p class="lema">More Life · Más Vida</p>
+      <p data-en="Grandma's cooking, made healthy. Healthy Mexican food for busy families, made to order from 6 a.m. to 3 p.m.">La cocina de la abuela, ahora saludable. Comida mexicana saludable para familias ocupadas, hecha al momento de 6 a.m. a 3 p.m.</p>
       <a class="btn" href="#arma" data-en="Build your plate">Arma tu plato</a>
       <a class="secundario" href="#club" data-en="or join the ABU Founding Family">o únete a la Familia Fundadora ABU</a>
     </div>
@@ -479,8 +443,8 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
         </div>
         <div class="precio" aria-live="polite" aria-atomic="true"><span>Total</span><span id="total"></span></div>
         <p class="envio" data-en="We deliver from our kitchen in Hayward (1025 A St) to Hayward and the Bay Area. The delivery fee depends on your area; you'll see it before you confirm.">Entregamos desde nuestra cocina en Hayward (1025 A St) a Hayward y el Área de la Bahía. El envío depende de tu zona y lo ves antes de confirmar.</p>
-        <button type="button" class="btn" id="pedir" data-en="Orders from January 1">Pedidos desde el 1 de enero</button>
-        <p class="nota" data-en="Direct-order prices; delivery apps may cost more. Calories, protein and sugar are approximate, based on typical portions. Online ordering opens January 1.">Precios de pedido directo; en apps de reparto pueden ser mayores. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea desde el 1 de enero.</p>
+        <button type="button" class="btn" id="pedir" data-en="Online orders: coming soon">Pedidos en línea: próximamente</button>
+        <p class="nota" data-en="Direct-order prices; delivery apps may cost more. Calories, protein and sugar are approximate, based on typical portions. Online ordering coming soon.">Precios de pedido directo; en apps de reparto pueden ser mayores. Calorías, proteína y azúcar aproximados, calculados con porciones típicas. Pedidos en línea: próximamente.</p>
       </aside>
     </div>
   </div>
@@ -530,7 +494,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
       <h2 id="t-abu" data-en="Abu cooks for you the way she cooks for her grandkids">Abu cocina para ti como cocina para sus nietos</h2>
       <p data-en="We know what it's like to get home late, tired, with nothing ready for dinner. That's why the grandmother of the house learned to make our everyday recipes with better ingredients and less sugar.">Sabemos lo que es llegar tarde, cansado y sin nada listo para cenar. Por eso la abuela de la casa aprendió a hacer nuestras recetas de siempre con mejores ingredientes y menos azúcar.</p>
       <p data-en="You don't have to change what you like to eat. Just let Abu help. Real, everyday meals, cooked a healthier way.">Tú no tienes que cambiar lo que te gusta comer. Solo dejar que Abu te ayude. Comida completa y de todos los días, cocinada de forma más sana.</p>
-      <p><b>More Life. Más Vida.</b><br><span data-en="Made with Love. Made for Life.">Hecho con amor. Hecho para la vida.</span></p>
+      <p class="lema">More Life · Más Vida</p>
     </div>
   </div>
 </section>
@@ -600,6 +564,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
         <option value="pareja" data-en="For my partner and me">En pareja</option>
         <option value="familia" data-en="Family with kids">Familia con niños</option>
       </select></div>
+      <label class="permiso"><input type="checkbox" required> <span data-en="I agree that ABU may send me messages by WhatsApp or text.">Acepto que ABU me mande mensajes por WhatsApp o SMS.</span></label>
       <button class="btn" data-en="Join">Unirme</button>
       <output aria-live="polite"></output>
     </form>
@@ -608,15 +573,15 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}
 </main>
 
 <footer>
-  <div class="wrap"><span data-en="ABU · Healthy Mexican Kitchen · Opening January 1, 2027">ABU · Healthy Mexican Kitchen · Abrimos el 1 de enero de 2027</span><span data-en="Delivery only: you order, we bring it. 6 a.m. to 3 p.m.">Solo a domicilio: tú pides y te llega. De 6 a.m. a 3 p.m.</span><span data-en="ABU kitchen: 1025 A St, Hayward, CA 94541 (delivery only)">Cocina ABU: 1025 A St, Hayward, CA 94541 (solo a domicilio)</span><span data-en="Made with Love. Made for Life.">Hecho con amor. Hecho para la vida.</span></div>
+  <div class="wrap"><span>ABU · Healthy Mexican Kitchen · More Life · Más Vida</span><span data-en="Coming soon to Hayward">Próximamente en Hayward</span><span data-en="Delivery only: you order, we bring it. 6 a.m. to 3 p.m.">Solo a domicilio: tú pides y te llega. De 6 a.m. a 3 p.m.</span><span data-en="ABU kitchen: 1025 A St, Hayward, CA 94541 (delivery only)">Cocina ABU: 1025 A St, Hayward, CA 94541 (solo a domicilio)</span><span data-en="Made with Love. Made for Life.">Hecho con amor. Hecho para la vida.</span></div>
 </footer>
 
 <div class="barra-pedido oculta" id="barra"><span><span data-en="Your order:">Tu pedido:</span> <b id="barra-total"></b></span><a href="#pedido" class="btn" data-en="View my order">Ver mi pedido</a></div>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
-<script src="nutricion.js?v=7"></script>
-<script src="precios.js?v=6"></script>
-<script src="iconos.js?v=6"></script>
+<script src="nutricion.js?v=8"></script>
+<script src="precios.js?v=7"></script>
+<script src="iconos.js?v=7"></script>
 <script>
 // Menú oficial de ABU (menú en imagen que pasó el equipo, dic-2026).
 // Cada opción es "texto" (igual en los dos idiomas: nombres de platillos) o ["español", "inglés"].
@@ -631,9 +596,9 @@ const menu = {
 };
 const MULTI = ["topping"];
 const TXT = {
-  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",platilloN:"Platillo",editandoTxt:"Editando",agregarPlato:"Agregar al pedido",paraCena:"Para la cena (−15 %)",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"Gracias. El registro todavía no está activo: tus datos no se enviaron. Muy pronto podrás unirte aquí.",pedirPronto:"Los pedidos en línea abren el 1 de enero a las 6 a.m. Tu pedido queda guardado en este dispositivo.",recuperado:"Recuperamos tu pedido.",quitado:"se quitó del pedido.",deshacer:"Deshacer",unoMenos:"Uno menos",unoMas:"Uno más",editar:"Editar",titulo:"ABU · Healthy Mexican Kitchen",
+  es:{platillo:"Platillo","proteína":"Proteína",arroz:"Arroz",frijoles:"Frijoles",salsa:"Salsa",topping:"Ingredientes",acomp:"Acompañamiento",extra:"Extras",cena:"Cena",platilloN:"Platillo",editandoTxt:"Editando",agregarPlato:"Agregar al pedido",paraCena:"Para la cena (−15 %)",agregar:"+ Agregar",agregado:"✓ Agregado",enPedido:"se agregó a tu pedido.",verPedido:"Ver pedido",precio:"Precios muy pronto",conDesc:"Incluida, con 15 % de descuento",listo:"Gracias. El registro todavía no está activo: tus datos no se enviaron. Muy pronto podrás unirte aquí.",pedirPronto:"Próximamente podrás pedir en línea. Tu pedido queda guardado en este dispositivo.",recuperado:"Recuperamos tu pedido.",quitado:"se quitó del pedido.",deshacer:"Deshacer",unoMenos:"Uno menos",unoMas:"Uno más",editar:"Editar",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Comer despacio y masticar bien cada bocado te ayuda a sentirte satisfecho con menos.","La mitad de tu plato en verduras es la regla más fácil para comer mejor sin contar calorías.","El agua de jamaica sin azúcar refresca igual que un refresco, sin el azúcar del refresco.","Los niños copian lo que ven: si tú comes verduras en la mesa, ellos también se animan."]},
-  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",platilloN:"Dish",editandoTxt:"Editing",agregarPlato:"Add to order",paraCena:"For dinner (−15%)",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"Thank you. Sign-up isn't active yet: your details were not sent. Soon you'll be able to join here.",pedirPronto:"Online ordering opens January 1 at 6 a.m. Your order stays saved on this device.",recuperado:"We restored your order.",quitado:"was removed from your order.",deshacer:"Undo",unoMenos:"One less",unoMas:"One more",editar:"Edit",titulo:"ABU · Healthy Mexican Kitchen",
+  en:{platillo:"Dish","proteína":"Protein",arroz:"Rice",frijoles:"Beans",salsa:"Salsa",topping:"Toppings",acomp:"Side",extra:"Extras",cena:"Dinner",platilloN:"Dish",editandoTxt:"Editing",agregarPlato:"Add to order",paraCena:"For dinner (−15%)",agregar:"+ Add",agregado:"✓ Added",enPedido:"was added to your order.",verPedido:"View order",precio:"Prices coming soon",conDesc:"Included, 15% off",listo:"Thank you. Sign-up isn't active yet: your details were not sent. Soon you'll be able to join here.",pedirPronto:"Online ordering is coming soon. Your order stays saved on this device.",recuperado:"We restored your order.",quitado:"was removed from your order.",deshacer:"Undo",unoMenos:"One less",unoMas:"One more",editar:"Edit",titulo:"ABU · Healthy Mexican Kitchen",
       tips:["Eating slowly and chewing each bite well helps you feel full with less.","Half your plate in vegetables is the easiest way to eat better without counting calories.","Unsweetened agua de jamaica is as refreshing as a soda, without the soda's sugar.","Kids copy what they see: if you eat vegetables at the table, they'll want to try them too."]}
 };
 // Menú de bebidas oficial: [nombre, ingredientes es, ingredientes en, [[apoya es, apoya en], ...]]
@@ -645,13 +610,13 @@ const BEBIDAS = {
     ["Tamarindo Fresh","Tamarindo, agua, limón.","Tamarind, water, lime.",[["Hidratación","Hydration"],["Con antioxidantes de la fruta","With antioxidants from the fruit"]]]
   ],
   jugos:[
-    ["Green Balance","Pepino, espinaca, apio, limón, jengibre y agua.","Cucumber, spinach, celery, lime, ginger and water.",[["Sin azúcar añadida","No added sugar"],["Verduras con fibra y nutrientes naturales","Vegetables with fiber and natural nutrients"]]],
-    ["Oat & Berry Heart","Avena integral, arándanos, canela, leche de soya sin azúcar y agua.","Whole oats, blueberries, cinnamon, unsweetened soy milk and water.",[["Con avena integral, fuente de fibra soluble","With whole oats, a source of soluble fiber"],["Arándanos con antioxidantes","Blueberries with antioxidants"]]],
+    ["Green Balance","Espinaca, pepino, apio, manzana verde y jengibre.","Spinach, cucumber, celery, green apple and ginger.",[["Sin azúcar añadida","No added sugar"],["Verduras con fibra y nutrientes naturales","Vegetables with fiber and natural nutrients"]]],
+    ["Oat & Berry Heart","Frutos rojos, avena, chía y linaza.","Berries, oats, chia and flaxseed.",[["Con avena, fuente de fibra soluble","With oats, a source of soluble fiber"],["Chía y linaza aportan fibra","Chia and flaxseed add fiber"],["Frutos rojos con antioxidantes","Berries with antioxidants"]]],
     ["Ruby Heart","Betabel, zanahoria, manzana y limón.","Beet, carrot, apple and lime.",[["Con betabel, que trae nitratos naturales","With beet, which has natural nitrates"],["Zanahoria, manzana y limón: energía natural de la fruta y la verdura","Carrot, apple and lime: natural energy from fruit and vegetables"]]],
     ["Calm & Bloom","Piña, mango, maracuyá y manzanilla.","Pineapple, mango, passion fruit and chamomile.",[["Con manzanilla, para un momento de calma y bienestar","With chamomile, for a calm moment and well-being"],["Fruta natural, sin azúcar añadida y sin cafeína","Real fruit, no added sugar, caffeine-free"]]]
   ],
   smoothies:[
-    ["Verde Detox","Espinaca, pepino, manzana verde, limón y agua.","Spinach, cucumber, green apple, lime and water.",[["Con fibra natural de verduras y manzana","With natural fiber from vegetables and apple"],["Con nutrientes vegetales","With plant nutrients"]]],
+    ["Verde Vital","Espinaca, pepino, manzana verde, limón y agua.","Spinach, cucumber, green apple, lime and water.",[["Con fibra natural de verduras y manzana","With natural fiber from vegetables and apple"],["Con nutrientes vegetales","With plant nutrients"]]],
     ["Berry Vital","Fresas, arándanos, yogurt natural sin azúcar y agua.","Strawberries, blueberries, plain unsweetened yogurt and water.",[["Fresas y arándanos con antioxidantes","Strawberries and blueberries with antioxidants"],["El yogurt aporta proteína","The yogurt adds protein"]]],
     ["Tropical Mango","Mango, piña, yogurt natural sin azúcar y agua.","Mango, pineapple, plain unsweetened yogurt and water.",[["Vitamina C de la fruta, que apoya el funcionamiento normal del sistema inmune","Vitamin C from the fruit, which supports the normal function of the immune system"],["Fruta natural, sin azúcar añadida","Real fruit, no added sugar"]]],
     ["Con Proteína","Plátano, avena, leche y proteína en polvo sin azúcar añadida.","Banana, oats, milk and protein powder with no added sugar.",[["Aporta proteína","Adds protein"],["Te ayuda a llegar satisfecho a tu siguiente comida","Helps you stay full until your next meal"],["Con avena, fuente de fibra","With oats, a source of fiber"]]]
@@ -865,36 +830,8 @@ $("#otro").onclick = () => $("#tip").textContent = TXT[lang].tips[tip = (tip + 1
 $("#pedir").onclick = () => mostrar(TXT[lang].pedirPronto, 7000);
 $("#club-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("output").textContent = TXT[lang].listo; };
 
-// Cuenta regresiva: 1 de enero de 2027, 6:00 a.m. en California.
-// En enero California usa la hora estándar del Pacífico (UTC−8), así que son las 14:00 UTC.
-const APERTURA = Date.UTC(2027, 0, 1, 14, 0, 0);
-const contar = () => {
-  const falta = APERTURA - Date.now();
-  if (falta <= 0) {
-    $("#cuenta").innerHTML = `<p class="cuenta-tit">${lang === "en" ? "We're open! Order from 6 a.m. to 3 p.m." : "¡Ya abrimos! Pide de 6 a.m. a 3 p.m."}</p>`;
-    return;
-  }
-  const valores = { d: falta / 86400000, h: falta % 86400000 / 3600000, m: falta % 3600000 / 60000, s: falta % 60000 / 1000 };
-  for (const [u, v] of Object.entries(valores)) voltear(u, String(Math.floor(v)).padStart(2, "0"));
-};
-// Voltea la hoja de una unidad: la mitad de arriba del número viejo cae y deja ver el nuevo
+// Movimiento reducido: sin desplazamiento suave
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-const voltear = (u, nuevo) => {
-  const f = document.querySelector(`.flip[data-u="${u}"] .hoja`);
-  const [arriba, abajo, giroArriba, giroAbajo] = f.querySelectorAll("b");
-  const viejo = arriba.textContent;
-  if (viejo === nuevo) return;
-  if (viejo === "--" || quieto.matches) { arriba.textContent = abajo.textContent = nuevo; return; }
-  arriba.textContent = nuevo;
-  giroArriba.textContent = viejo;
-  giroAbajo.textContent = nuevo;
-  f.classList.remove("girando");
-  void f.offsetWidth; // reinicia la animación
-  f.classList.add("girando");
-  setTimeout(() => { abajo.textContent = nuevo; f.classList.remove("girando"); }, 560);
-};
-contar();
-setInterval(contar, 1000);
 
 // Si la persona recarga o vuelve después, recupera el pedido que estaba armando
 const inicial = JSON.stringify({ platos: pedido, extras: [] });
