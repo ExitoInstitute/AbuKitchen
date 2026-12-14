@@ -18,4 +18,9 @@ assert.strictEqual(totalPedido({ platos: [{ platillo: "Tacos", proteina: "Pollo"
 assert.strictEqual(dinero(4.5), "$4.50");
 // Todo extra tiene precio positivo
 for (const [k, v] of Object.entries(PRECIOS.extra)) assert.ok(v > 0, k);
+// El menú para buscadores (datos estructurados en index.html) tiene los mismos precios que esta tabla
+const html = require("fs").readFileSync(__dirname + "/index.html", "utf8");
+const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+for (const sec of ld.hasMenu.hasMenuSection) for (const it of sec.hasMenuItem)
+  assert.strictEqual(it.offers.price, (PRECIOS.platillo[it.name] ?? PRECIOS.extra[it.name]).toFixed(2), it.name);
 console.log("ok");
